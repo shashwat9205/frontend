@@ -10,7 +10,7 @@ const Chatbot = () => {
     {
       id: 1,
       sender: 'bot',
-      text: 'Hello! I am your Biohackerz Longevity & Protocol Guide. ⚡ How can I help you optimize your cellular health, explore clinical stacks, or track your order today?'
+      text: 'Hello! I am your Biohacker Longevity & Protocol Guide. ⚡ How can I help you optimize your cellular health, explore clinical stacks, or track your order today?'
     }
   ]);
   const [input, setInput] = useState('');
@@ -80,7 +80,7 @@ const Chatbot = () => {
       } else if (text.includes('contact') || text.includes('email') || text.includes('phone') || text.includes('support')) {
         botReply += "You can reach our longevity advisory team at support@biohackersfuel.com or call us at +91 98765 43210. You can also visit our Contact page to send an inquiry directly!";
       } else {
-        botReply += "Biohackerz offers clinical-grade, third-party HPLC-tested longevity and cellular optimization protocols. Explore our curated catalog on the Shop page, assess your biological age via our Biohacking Quiz, or reach out anytime!";
+        botReply += "Biohacker offers clinical-grade, third-party HPLC-tested longevity and cellular optimization protocols. Explore our curated catalog on the Shop page, assess your biological age via our Biohacking Quiz, or reach out anytime!";
       }
 
       setMessages(prev => [...prev, {
@@ -104,7 +104,7 @@ const Chatbot = () => {
         <button
           onClick={() => setIsOpen(true)}
           className="w-14 h-14 bg-[#0a192f] hover:bg-[#122849] text-white rounded-full flex items-center justify-center shadow-2xl hover:scale-105 transition-all duration-300 relative group cursor-pointer border border-[#b89047]/40"
-          aria-label="Open Biohackerz AI Assistant"
+          aria-label="Open Biohacker AI Assistant"
         >
           <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth="2" stroke="currentColor" className="w-6 h-6 text-[#b89047]">
             <path strokeLinecap="round" strokeLinejoin="round" d="M8.625 12a.375.375 0 11-.75 0 .375.375 0 01.75 0zm0 0H8.25m4.125 0a.375.375 0 11-.75 0 .375.375 0 01.75 0zm0 0H12m4.125 0a.375.375 0 11-.75 0 .375.375 0 01.75 0zm0 0h-.375M21 12c0 4.556-4.03 8.25-9 8.25a9.764 9.764 0 01-2.555-.337A5.972 5.972 0 015.41 20.97a5.969 5.969 0 01-.474-.065 4.48 4.48 0 00.978-2.025c.09-.457-.133-.901-.467-1.226C3.93 16.178 3 14.189 3 12c0-4.556 4.03-8.25 9-8.25s9 3.694 9 8.25z" />
@@ -115,7 +115,7 @@ const Chatbot = () => {
           </span>
           {/* Tooltip */}
           <span className="absolute right-16 bg-[#0a192f] text-white text-[9px] font-black uppercase tracking-wider py-1.5 px-3 rounded-lg shadow-md border border-white/10 opacity-0 group-hover:opacity-100 transition-opacity duration-300 whitespace-nowrap">
-            Ask Biohackerz AI
+            Ask Biohacker AI
           </span>
         </button>
       )}
@@ -131,7 +131,7 @@ const Chatbot = () => {
                 <span className="font-serif italic font-bold text-[#b89047] text-lg">B</span>
               </div>
               <div>
-                <h4 className="text-xs font-black uppercase tracking-widest text-white leading-none">Biohackerz AI</h4>
+                <h4 className="text-xs font-black uppercase tracking-widest text-white leading-none">Biohacker AI</h4>
                 <div className="flex items-center gap-1.5 mt-1">
                   <span className="w-1.5 h-1.5 bg-[#b89047] rounded-full animate-pulse"></span>
                   <span className="text-[9px] font-bold text-[#b89047] uppercase tracking-widest leading-none">Longevity Protocol Guide</span>
@@ -210,7 +210,7 @@ const Chatbot = () => {
           <form onSubmit={handleSendMessage} className="p-4 bg-[#0a192f] border-t border-white/10 flex gap-2">
             <input
               type="text"
-              placeholder="Ask a question about Biohackerz..."
+              placeholder="Ask a question about Biohacker..."
               value={input}
               onChange={(e) => setInput(e.target.value)}
               className="flex-1 bg-white/5 border border-white/15 focus:border-[#b89047] focus:bg-white/10 px-4 py-3 rounded-full outline-none transition-all text-xs font-medium text-white placeholder:text-slate-400"

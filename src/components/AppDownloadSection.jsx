@@ -16,7 +16,7 @@ const AppDownloadSection = () => {
             <div className="absolute -inset-4 bg-gradient-to-r from-[#b89047]/20 to-[#0a192f]/40 rounded-[2.5rem] blur-xl opacity-75 group-hover:opacity-100 transition-opacity"></div>
             <img
               src={app}
-              alt="Biohackerz Mobile App"
+              alt="Biohacker Mobile App"
               className="
                 relative
                 w-[190px]
@@ -40,7 +40,7 @@ const AppDownloadSection = () => {
         <div className="w-full lg:w-1/2 text-center lg:text-left order-1 lg:order-2">
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#b89047]/10 border border-[#b89047]/25 text-[#b89047] font-bold uppercase tracking-[0.22em] text-[9px] sm:text-[10px] mb-4">
             <span className="w-1.5 h-1.5 rounded-full bg-[#b89047] animate-pulse"></span>
-            Biohackerz Mobile Companion
+            Biohacker Mobile Companion
           </div>
 
           <h2 className="text-2xl sm:text-3xl md:text-5xl text-white font-serif font-extrabold uppercase tracking-tight leading-tight mb-4">
@@ -49,7 +49,7 @@ const AppDownloadSection = () => {
           </h2>
 
           <p className="text-slate-300 text-xs sm:text-sm md:text-base leading-relaxed mb-8 max-w-xl mx-auto lg:mx-0 font-sans font-medium">
-            Track daily circadian protocols, log cellular biomarkers, consult your Biohackerz AI wellness guide, and reorder clinical longevity stacks with single-tap express delivery.
+            Track daily circadian protocols, log cellular biomarkers, consult your Biohacker AI wellness guide, and reorder clinical longevity stacks with single-tap express delivery.
           </p>
 
           {/* App Store Buttons */}
