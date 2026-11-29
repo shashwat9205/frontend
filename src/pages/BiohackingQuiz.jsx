@@ -101,12 +101,16 @@ const BiohackingQuiz = () => {
     let filtered = [];
     if (goal === 'energy' || goal === 'metabolic') {
       filtered = allProducts.filter(p => 
-        p.name.toLowerCase().includes('nmn') || 
-        p.category?.toLowerCase().includes('nmn') ||
-        p.category?.toLowerCase().includes('energy')
+        p.name.toLowerCase().includes('astaxanthin') || 
+        p.name.toLowerCase().includes('vitamin c') || 
+        p.name.toLowerCase().includes('glutathione') ||
+        p.category?.toLowerCase().includes('energy') ||
+        p.category?.toLowerCase().includes('metabolic')
       );
     } else if (goal === 'sleep' || goal === 'brain') {
       filtered = allProducts.filter(p => 
+        p.name.toLowerCase().includes('magnesium') || 
+        p.name.toLowerCase().includes('mgd3') || 
         p.name.toLowerCase().includes('sleep') || 
         p.name.toLowerCase().includes('circadian') || 
         p.name.toLowerCase().includes('nootropic')

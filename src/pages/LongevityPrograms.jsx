@@ -17,11 +17,11 @@ const LongevityPrograms = () => {
       priceMonthly: 3999,
       priceAnnual: 3499,
       tier: "Starter",
-      tagline: "NAD+ baseline restoration",
+      tagline: "Cellular antioxidant & longevity baseline",
       desc: "Perfect for individuals looking to neutralize early aging fatigue, optimize sleep cycles, and restore cellular energy markers.",
       features: [
-        "Liposomal NMN (150mg/day active)",
-        "Trans-Resveratrol synergistic activator",
+        "Liposomal Vitamin C + Amla (480mg daily)",
+        "MgD3 Neuromuscular recovery cofactors",
         "Cellular energy tracking guide",
         "Quarterly biological assessment support",
         "Standard email consultations"
@@ -34,12 +34,12 @@ const LongevityPrograms = () => {
       priceMonthly: 7999,
       priceAnnual: 6999,
       tier: "Elite Optimization",
-      tagline: "Hallmarks of aging target",
+      tagline: "Advanced cellular & vascular optimization",
       desc: "Our signature protocol engineered for active professionals and athletes seeking complete metabolic and cellular rejuvenation.",
       features: [
-        "High-dose Liposomal NMN (300mg/day active)",
-        "Trans-Resveratrol + Pterostilbene matrix",
-        "Liposomal L-Glutathione (antioxidant shield)",
+        "Astaxanthin 10mg lipid membrane shield",
+        "Liposomal Glutathione master antioxidant matrix",
+        "Liposomal Vitamin E + L-Arginine vascular support",
         "Bi-monthly biomarker tracking panel",
         "Priority specialist physician consults",
         "Companion mobile app tracking access"
@@ -55,7 +55,7 @@ const LongevityPrograms = () => {
       tagline: "Custom chronological age reversal",
       desc: "A fully personalized, clinic-backed program integrating diagnostic bloodwork analysis with cellular reprogramming stacks.",
       features: [
-        "Custom compounding (NMN + CoQ10 + Senolytics)",
+        "Custom compounding (Glutathione + Quercetin + MgD3)",
         "Full panel biological methylation testing",
         "1-on-1 monthly longevity board consultations",
         "Specialist doctor dashboard management",
@@ -197,9 +197,9 @@ const LongevityPrograms = () => {
               </thead>
               <tbody className="divide-y divide-border font-bold text-center tracking-wider uppercase text-[10px]">
                 <tr>
-                  <td className="p-6 text-left text-white font-sans text-xs">Daily NMN Precursor</td>
-                  <td className="p-6">150mg Liposomal</td>
-                  <td className="p-6 text-primary">300mg Liposomal</td>
+                  <td className="p-6 text-left text-white font-sans text-xs">Core Cellular Matrix</td>
+                  <td className="p-6">Liposomal C + Amla</td>
+                  <td className="p-6 text-primary">Astaxanthin + GSH Matrix</td>
                   <td className="p-6">Custom Compounded</td>
                 </tr>
                 <tr>

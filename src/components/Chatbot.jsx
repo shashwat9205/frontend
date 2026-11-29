@@ -75,7 +75,7 @@ const Chatbot = () => {
         botReply += "If you have a clinical prescription or referral code from your practitioner, you can enter it in the 'Discount Code' input during checkout for preferred pricing!";
       } else if (text.includes('shipping') || text.includes('delivery') || text.includes('days')) {
         botReply += "We offer complimentary expedited shipping across India. Most protocol deliveries arrive within 3-5 business days.";
-      } else if (text.includes('nmn') || text.includes('nad') || text.includes('price') || text.includes('buy') || text.includes('stack') || text.includes('shop')) {
+      } else if (text.includes('astaxanthin') || text.includes('magnesium') || text.includes('vitamin') || text.includes('glutathione') || text.includes('quercetin') || text.includes('price') || text.includes('buy') || text.includes('stack') || text.includes('shop')) {
         botReply += "You can explore our entire catalog of clinical-grade longevity and cellular optimization stacks on our Shop page! Would you like me to guide you there?";
       } else if (text.includes('contact') || text.includes('email') || text.includes('phone') || text.includes('support')) {
         botReply += "You can reach our longevity advisory team at support@biohackersfuel.com or call us at +91 98765 43210. You can also visit our Contact page to send an inquiry directly!";

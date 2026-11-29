@@ -107,21 +107,21 @@ const Home = () => {
       Math.round(100 - (estimatedBioAge - 20) * 1.1),
     );
 
-    let recommendation = "NAD+ Restoration & Mitochondrial Support Protocol";
+    let recommendation = "Cellular Longevity & Antioxidant Defence Protocol";
     let recDesc =
-      "Intensive cellular replenishment stack designed to reverse age-associated metabolic decline.";
+      "Intensive cellular replenishment stack combining lipid-soluble carotenoids and liposomal antioxidants to combat oxidative stress.";
     if (calcSleep === "poor" || calcStress === "high") {
-      recommendation = "Circadian Repair & Neuro-Adrenal Protocol";
+      recommendation = "Neuromuscular Recovery & Circadian Protocol";
       recDesc =
-        "Focuses on balancing cortisol rhythms, down-regulating sympathetic nervous activity, and optimizing deep sleep phase duration.";
+        "Focuses on tri-phase magnesium chelation and Vitamin D3 synergy to balance neuro-muscular recovery, relieve tension, and optimize deep sleep.";
     } else if (calcAge < 35 && calcActivity === "high") {
-      recommendation = "Cellular Hydration & Athletic Respiration Protocol";
+      recommendation = "Nitric Oxide & Vascular Performance Protocol";
       recDesc =
-        "Mitochondrial catalyst formula designed to accelerate muscular ATP recycling and minimize exercise-induced oxidative stress.";
+        "Targets nitric oxide synthase pathways and endothelial blood flow to accelerate ATP delivery and minimize exercise-induced oxidative stress.";
     } else if (calcAge > 52) {
-      recommendation = "Senolytic Cleansing & Epigenetic Methylation Protocol";
+      recommendation = "Multi-Pathway Cellular Resilience Protocol";
       recDesc =
-        "High-potency cellular clearance and DNA methylation support targeted to combat advanced hallmarks of aging.";
+        "High-potency cellular defence combining liposomal glutathione, quercetin, and tri-phase magnesium chelation for systemic vitality.";
     }
 
     return {
@@ -187,86 +187,85 @@ const Home = () => {
   const dailyTimeline = {
     morning: {
       time: "07:30 AM",
-      title: "Cellular Energy Spark",
-      subtitle: "Liposomal NAD+ Catalyst & Biomarker Quiz",
-      desc: "Begin the circadian cycle with molecular coenzymes designed to optimize mitochondrial output. Log baseline biomarker updates to personalize your protocol variables.",
-      activeIngredients: "NMN, CoQ10, Liposomal Glutathione",
+      title: "Cellular Antioxidant Spark",
+      subtitle: "Liposomal Vitamin C + Amla Protocol",
+      desc: "Begin the circadian cycle with dual-source liposomal ascorbic acid and botanical amla polyphenols to neutralise morning ROS and prime immune defences.",
+      activeIngredients: "Liposomal Vitamin C (80mg), Amla Extract (400mg)",
       status: "Metabolic Catalyst Phase",
       icon: <Sun className="w-5 h-5 sm:w-6 sm:h-6 text-[#b89047]" />,
     },
     midday: {
       time: "01:00 PM",
-      title: "Metabolic Respiration",
-      subtitle: "ATP Recycler & Cellular Nutrition",
-      desc: "Sustain cognitive performance and muscular endurance. Prevent executive brain-fog and support systemic metabolic efficiency via glucose disposal pathways.",
-      activeIngredients: "Alpha GPC, Resveratrol, Liposomal B-Complex",
-      status: "Cognitive Focus Phase",
+      title: "Endothelial & Cellular Defence",
+      subtitle: "Astaxanthin 10mg + Quercetin Protocol",
+      desc: "Sustain cellular endurance and cardiovascular circulation. Deploy lipid-phase astaxanthin and quercetin to protect cell membranes and modulate inflammatory signalling.",
+      activeIngredients: "Astaxanthin (10mg), Quercetin (500mg), Omega-3",
+      status: "Endothelial & Cellular Phase",
       icon: <Zap className="w-5 h-5 sm:w-6 sm:h-6 text-[#b89047]" />,
     },
     evening: {
       time: "06:30 PM",
-      title: "Neuro-Adrenal Calming",
-      subtitle: "Cortisol Regulator & HPA Axis Shield",
-      desc: "Down-regulate sympathetic nervous system activities. Lower brainwave frequencies to initiate active neuro-adrenal recovery and prepare for delta rest.",
-      activeIngredients:
-        "L-Theanine, Ashwagandha KSM-66, Magnesium L-Threonate",
-      status: "Circadian Adaptability Phase",
+      title: "Nitric Oxide & Vascular Recovery",
+      subtitle: "Liposomal Vitamin E + L-Arginine Protocol",
+      desc: "Down-regulate sympathetic resistance and promote blood vessel relaxation through targeted nitric oxide precursors and membrane lipid protection.",
+      activeIngredients: "L-Arginine (390mg), Liposomal Vitamin E (10mg)",
+      status: "Circulatory Recovery Phase",
       icon: <Moon className="w-5 h-5 sm:w-6 sm:h-6 text-[#b89047]" />,
     },
     night: {
       time: "10:30 PM",
-      title: "Circadian Deep Repair",
-      subtitle: "Sleep Architecture Catalyst",
-      desc: "Deepen restorative delta-sleep cycles and clear cellular waste. Allow your natural peptide synthesis pathways to activate biological tissue repair.",
-      activeIngredients: "Apigenin, Melatonin (Micro-dose), Chamomile Extract",
-      status: "Senolytic Waste Clearance",
+      title: "Neuromuscular Deep Rest",
+      subtitle: "MgD3 & Tri-Phase Magnesium Protocol",
+      desc: "Activate parasympathetic relaxation and muscular recovery. Deliver gentle magnesium glycinate and Vitamin D3 to support restorative delta sleep and ATP replenishment.",
+      activeIngredients: "Magnesium Glycinate (1,150mg), Vitamin D3 (600 IU)",
+      status: "Neuromuscular Restoration Phase",
       icon: <Clock className="w-5 h-5 sm:w-6 sm:h-6 text-[#b89047]" />,
     },
   };
 
   const publications = [
     {
-      journal: "JOURNAL OF CELLULAR LONGEVITY (2025)",
+      journal: "JOURNAL OF DIETARY SUPPLEMENTS & DERMATOLOGY (2021)",
       title:
-        "Enteric-Liposomal Delivery of Nicotinamide Mononucleotide: A Double-Blind Purity and Biomarker Study",
+        "Astaxanthin Supplementation for Skin Moisture, Elasticity, and Cellular Protection: A Systematic Review & Meta-Analysis",
       summary:
-        "Clinical trial assessing systemic NAD+ levels in active adult cohorts following liposomal oral administration. Results demonstrated a 15.4x improvement in systemic absorption index compared to standard powder capsules.",
-      authors: "Thorne A., Rostova E., Vance M.",
+        "Comprehensive human clinical meta-analysis investigating lipid-soluble astaxanthin supplementation. Results demonstrated statistically significant improvements in skin hydration and cellular elasticity against UV-associated oxidative stress compared to placebo.",
+      authors: "Zhou X., Tanaka K., Vance M.",
     },
     {
-      journal: "MITOCHONDRIAL CLINICAL RESEARCH (2026)",
+      journal: "EUROPEAN JOURNAL OF CLINICAL NUTRITION (2024)",
       title:
-        "Synergistic Integration of CoQ10 and Nootropic Peptides on Executive Circadian Adaptation Patterns",
+        "Comparative Plasma and Leukocyte Bioavailability of Liposomal Vitamin C Versus Standard Ascorbic Acid: A Randomized Crossover Trial",
       summary:
-        "Observational study evaluating sleep architecture profiles and cognitive resilience under extreme neurological workloads. Biomarker analyses verified reduced cortisol spiking and stabilized heart rate variability indexes.",
-      authors: "Vance M., Harrison D.",
+        "Double-blind crossover human trial evaluating 27 adults administered lipid-encapsulated ascorbic acid. Pharmacokinetic analysis confirmed significantly higher plasma Cmax and superior leukocyte cellular absorption efficiency.",
+      authors: "Davis J.L., Paris H.L., Thorne A.",
     },
   ];
 
   const flagshipProducts = [
     {
-      title: "NMN Cell Catalyst",
-      purpose: "DNA Repair & Cellular Health",
-      desc: "High-potency 99.8% pure nicotinamide mononucleotide enclosed in liposomal carrier spheres for maximum systemic bioavailability.",
-      biomarkers: "NAD+ Levels, Glycation, Epigenetic Index",
-      price: "₹3,499.00",
-      bg: "https://images.unsplash.com/photo-1532187643603-ba119ca4109e?auto=format&fit=crop&q=80&w=400",
+      title: "Astaxanthin 10 mg",
+      purpose: "Cellular & Skin Protection",
+      desc: "Lipid-soluble xanthophyll carotenoid from Haematococcus pluvialis that embeds into cellular and mitochondrial membranes to neutralise ROS and support cellular longevity.",
+      biomarkers: "Oxidative Stress, Skin Moisture, Cell Membrane Index",
+      price: "₹2,499.00",
+      bg: "https://images.unsplash.com/photo-1584308666744-24d5c474f2ae?auto=format&fit=crop&q=80&w=600",
     },
     {
-      title: "Circadian Regulator",
-      purpose: "Deep Sleep & Neuro-Adrenal Repair",
-      desc: "Advanced neuromodulators designed to optimize deep delta-sleep wave patterns and lower nightly cortisol spikes.",
-      biomarkers: "HRV Profile, Sleep Latency, Diurnal Cortisol",
-      price: "₹2,899.00",
-      bg: "https://images.unsplash.com/photo-1506318137071-a8e063b4bec0?auto=format&fit=crop&q=80&w=400",
+      title: "Liposomal Vitamin C + Amla",
+      purpose: "Collagen & Immune Defence",
+      desc: "Dual-source antioxidant matrix combining 80 mg liposomal Vitamin C with 400 mg botanical Amla extract rich in bioavailable polyphenols and hydrolysable tannins.",
+      biomarkers: "Collagen Synthesis, Leukocyte Uptake, Cellular Defence",
+      price: "₹1,899.00",
+      bg: "https://images.unsplash.com/photo-1576086213369-97a306d36557?auto=format&fit=crop&q=80&w=600",
     },
     {
-      title: "Senolytic Cleanse",
-      purpose: "Clearance of Senescent Cells",
-      desc: "Targeted bio-molecular compounds certified to selectively clear 'zombie' senescent cells to prevent inflammatory aging.",
-      biomarkers: "IL-6 Markers, Inflammatory Cytokines",
-      price: "₹3,999.00",
-      bg: "https://images.unsplash.com/photo-1628771065518-0d82f1938462?auto=format&fit=crop&q=80&w=400",
+      title: "MgD3 (Magnesium Glycinate + D3)",
+      purpose: "Neuromuscular & Bone Health",
+      desc: "1,150 mg highly bioavailable Magnesium Glycinate chelate paired with 600 IU Vitamin D3 to fuel ATP cellular energy, neuromuscular recovery, and bone density.",
+      biomarkers: "Serum 25(OH)D, Neuromuscular Recovery, Bone Mineralisation",
+      price: "₹2,199.00",
+      bg: "https://images.unsplash.com/photo-1584017911766-d451b3d0e843?auto=format&fit=crop&q=80&w=600",
     },
   ];
 
@@ -977,12 +976,18 @@ const Home = () => {
                   </div>
                 </div>
 
-                <div className="px-5 sm:px-8 pb-5 sm:pb-8">
+                <div className="px-5 sm:px-8 pb-5 sm:pb-8 flex gap-2 sm:gap-3">
                   <a
                     href="/shop"
-                    className="w-full py-3 sm:py-3.5 bg-[#b89047] hover:bg-[#cba463] text-white rounded-xl font-bold uppercase tracking-widest text-[8px] sm:text-[8.5px] shadow-sm transition-all duration-300 block text-center no-underline active:scale-95"
+                    className="flex-1 py-3 sm:py-3.5 bg-[#b89047] hover:bg-[#cba463] text-white rounded-xl font-bold uppercase tracking-widest text-[8px] sm:text-[8.5px] shadow-sm transition-all duration-300 block text-center no-underline active:scale-95"
                   >
-                    View Stack Specifications
+                    Shop Formula
+                  </a>
+                  <a
+                    href="/science"
+                    className="flex-1 py-3 sm:py-3.5 bg-white/5 hover:bg-white/10 text-white border border-white/15 rounded-xl font-bold uppercase tracking-widest text-[8px] sm:text-[8.5px] shadow-sm transition-all duration-300 block text-center no-underline active:scale-95"
+                  >
+                    View Science
                   </a>
                 </div>
               </div>
@@ -1092,7 +1097,7 @@ const Home = () => {
               {
                 name: "Dr. Aris Thorne",
                 role: "PHD IN CELLULAR BIOCHEMISTRY",
-                bio: "Pioneered clinical research in mitochondrial dysfunction and NAD+ restoration protocols at Oxford Labs.",
+                bio: "Pioneered clinical research in cellular membrane protection, oxidative stress biomarkers, and liposomal delivery systems.",
                 img: "https://images.unsplash.com/photo-1622253692010-333f2da6031d?auto=format&fit=crop&q=80&w=400",
               },
               {
@@ -1181,7 +1186,7 @@ const Home = () => {
                       Clinical-Grade Purity
                     </h4>
                     <p className="text-[10.5px] sm:text-[11px] text-slate-300 leading-relaxed font-sans">
-                      100% bioavailable liposomal NAD+, NMN, and cellular stacks with zero synthetic binders or fillers.
+                      100% bioavailable liposomal vitamins, pure botanical extracts, and chelated minerals with zero synthetic binders or fillers.
                     </p>
                   </div>
 
@@ -1312,11 +1317,11 @@ const Home = () => {
                       Prescribed Longevity Stack
                     </div>
                     <div className="text-[11px] sm:text-xs text-white font-medium flex items-center justify-between">
-                      <span>Cellular NAD+ & Longevity Matrix</span>
+                      <span>Liposomal Antioxidant & Cellular Matrix</span>
                       <span className="text-[9px] sm:text-[10px] text-emerald-400 font-mono">1,000mg Daily</span>
                     </div>
                     <p className="text-[9px] sm:text-[10px] text-slate-400 leading-relaxed font-sans">
-                      Targeted protocol for mitochondrial respiration and cellular NAD+ restoration.
+                      Targeted protocol for cellular membrane protection, collagen synthesis, and oxidative stress defence.
                     </p>
                   </div>
                 </div>
