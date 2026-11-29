@@ -1167,7 +1167,7 @@ const Home = () => {
                     </span>
                   </h2>
                   <p className="text-xs sm:text-sm md:text-base text-slate-300 font-medium leading-relaxed max-w-xl font-sans">
-                    Partner with Biohacker to prescribe clinical-grade, third-party verified cellular longevity protocols. Give your patients seamless direct-to-door access while tracking adherence and earning recurring practitioner commissions.
+                    Partner with Biohacker's to prescribe clinical-grade, third-party verified cellular longevity protocols. Give your patients seamless direct-to-door access while tracking adherence and earning recurring practitioner commissions.
                   </p>
                 </div>
 

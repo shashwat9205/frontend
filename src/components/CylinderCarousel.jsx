@@ -6,7 +6,7 @@ import { motion } from "framer-motion";
 export default function CylinderCarousel() {
   const cards = [
     { video: "/videos/video1.mp4", title: "Pure Energy" },
-    { video: "/videos/video2.mp4", title: "Biohacker Power" },
+    { video: "/videos/video2.mp4", title: "Biohacker's Power" },
     { video: "/videos/video3.mp4", title: "Unleashed" },
     { video: "/videos/video4.mp4", title: "Focus" },
     { video: "/videos/video5.mp4", title: "Endurance" },
@@ -84,7 +84,7 @@ export default function CylinderCarousel() {
             CELLULAR ENERGY IN MOTION
           </span>
           <h2 className="text-2xl sm:text-3xl md:text-4xl font-extrabold text-white uppercase tracking-tight font-serif">
-            Biohacker Protocols
+            Biohacker's Protocols
           </h2>
           <p className="text-xs sm:text-sm text-slate-400 font-medium max-w-md mx-auto font-sans leading-relaxed">
             Drag or swipe horizontally to cycle through our active cellular recovery engine.
