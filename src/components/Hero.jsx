@@ -1,14 +1,19 @@
 import { API_BASE_URL } from '../config';
 // src/components/Hero.jsx
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useState, useRef } from 'react';
 import { Link } from 'react-router-dom';
 import { Zap, Layers, Stethoscope, FlaskConical, ArrowRight } from 'lucide-react';
 
+const DEFAULT_VIDEO = "https://api.biohackersfuel.com/backendDR/assets/videos/banner/1795760687_27539-364430966_medium.mp4";
+const DEFAULT_POSTER = "https://api.biohackersfuel.com/backendDR/assets/images/banner/1795760687_tensile-about.png";
+
 const Hero = () => {
   const [heroData, setHeroData] = useState(null);
+  // eslint-disable-next-line no-unused-vars
   const [categories, setCategories] = useState([]);
   // eslint-disable-next-line no-unused-vars
   const [loading, setLoading] = useState(true);
+  const videoRef = useRef(null);
 
   useEffect(() => {
     // Fetch Hero Banner Content
@@ -36,12 +41,61 @@ const Hero = () => {
       .catch(err => console.error('Error fetching categories:', err));
   }, []);
 
+  // Reliable Autoplay Trigger for iOS Safari and Android Chrome
+  useEffect(() => {
+    const videoEl = videoRef.current;
+    if (!videoEl) return;
+
+    // Enforce DOM properties required by iOS WebKit & Android Chrome
+    videoEl.defaultMuted = true;
+    videoEl.muted = true;
+    videoEl.playsInline = true;
+
+    const playVideo = () => {
+      if (videoEl && videoEl.paused) {
+        const promise = videoEl.play();
+        if (promise !== undefined) {
+          promise.catch(() => {
+            // Autoplay policy or low power mode paused video;
+            // Interaction listeners below will resume on first touch/scroll
+          });
+        }
+      }
+    };
+
+    playVideo();
+
+    // User gesture fallback for mobile browsers in Low Power Mode
+    const handleUserInteraction = () => {
+      if (videoEl && videoEl.paused) {
+        videoEl.defaultMuted = true;
+        videoEl.muted = true;
+        videoEl.play().catch(() => {});
+      }
+    };
+
+    window.addEventListener('touchstart', handleUserInteraction, { passive: true });
+    window.addEventListener('touchend', handleUserInteraction, { passive: true });
+    window.addEventListener('scroll', handleUserInteraction, { passive: true });
+    window.addEventListener('click', handleUserInteraction, { passive: true });
+
+    return () => {
+      window.removeEventListener('touchstart', handleUserInteraction);
+      window.removeEventListener('touchend', handleUserInteraction);
+      window.removeEventListener('scroll', handleUserInteraction);
+      window.removeEventListener('click', handleUserInteraction);
+    };
+  }, [heroData?.video]);
+
   const displayData = heroData || {
     title: "Upgrade Human Performance",
     subtitle: "Premium clinical-grade longevity and cellular optimization stacks.",
     btn_text: "Initialize Protocol",
     btn_link: "/shop"
   };
+
+  const videoSource = heroData?.video || DEFAULT_VIDEO;
+  const posterSource = heroData?.image || DEFAULT_POSTER;
 
   const pathways = [
     {
@@ -72,31 +126,36 @@ const Hero = () => {
 
   return (
     <>
-      {/* UNIFIED CINEMATIC HERO (MOBILE & DESKTOP RESPONSIVE WITH VIDEO) */}
+      {/* UNIFIED CINEMATIC HERO (MOBILE & DESKTOP RESPONSIVE WITH RELIABLE VIDEO AUTOPLAY) */}
       <section className="relative min-h-[82vh] md:h-[calc(100vh-80px)] w-full flex items-center justify-center overflow-hidden bg-[#071324] text-center border-b border-white/5 shadow-2xl py-14 sm:py-20 md:py-0">
         
         {/* Background Layer with Autoplaying Video & Dark Luxury Overlays */}
         <div className="absolute inset-0 z-0 overflow-hidden pointer-events-none">
-          {heroData?.video ? (
-            <video
-              autoPlay
-              muted
-              loop
-              playsInline
-              preload="auto"
-              className="w-full h-full object-cover opacity-65 md:opacity-75 scale-102 transition-transform duration-1000"
-            >
-              <source src={heroData.video} type="video/mp4" />
-            </video>
-          ) : heroData?.image ? (
-            <img
-              src={heroData.image}
-              alt="Hero Background"
-              className="w-full h-full object-cover opacity-60 md:opacity-75 scale-102 transition-transform duration-1000"
-            />
-          ) : (
-            <div className="w-full h-full bg-[#071324]"></div>
-          )}
+          <video
+            ref={videoRef}
+            key={videoSource}
+            src={videoSource}
+            autoPlay
+            muted
+            defaultMuted
+            loop
+            playsInline
+            webkit-playsinline="true"
+            x5-playsinline="true"
+            preload="auto"
+            poster={posterSource}
+            onLoadedMetadata={(e) => {
+              e.target.defaultMuted = true;
+              e.target.muted = true;
+              e.target.play().catch(() => {});
+            }}
+            onCanPlay={(e) => {
+              e.target.defaultMuted = true;
+              e.target.muted = true;
+              e.target.play().catch(() => {});
+            }}
+            className="w-full h-full object-cover opacity-65 md:opacity-75 scale-102 transition-transform duration-1000"
+          />
 
           {/* Multi-stage Luxury Dark Gradient Mask */}
           <div className="absolute inset-0 bg-gradient-to-t from-[#071324] via-[#071324]/60 to-black/45"></div>
