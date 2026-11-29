@@ -73,7 +73,7 @@ const MobileBottomNav = () => {
     return location.pathname.startsWith(path) && !isSearchOpen;
   };
 
-  const popularTags = ['NMN', 'Liposomal', 'Longevity', 'Cellular', 'Mitochondria'];
+  const popularTags = ['Astaxanthin', 'Liposomal', 'Magnesium', 'Quercetin', 'Omega 3', 'Glutathione'];
 
   return (
     <>
@@ -203,7 +203,7 @@ const MobileBottomNav = () => {
             <input 
               ref={searchInputRef}
               type="text"
-              placeholder="Search molecular formulas, NMN, stacks..."
+              placeholder="Search molecular formulas, stacks..."
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               className="w-full bg-white/5 border border-white/15 focus:border-[#b89047] focus:bg-white/10 p-4 pl-12 rounded-2xl outline-none transition-all text-sm font-semibold placeholder:text-slate-400 text-white shadow-xs"

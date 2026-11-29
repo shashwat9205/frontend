@@ -38,7 +38,6 @@ const Footer = () => {
             <h4 className="font-sans text-xs font-bold text-primary mb-6 uppercase tracking-wider">Shop Stacks</h4>
             <ul className="space-y-4 text-xs font-bold uppercase tracking-wider">
               <li><a href="/shop" className="text-stone-300 hover:text-primary transition-all no-underline">All Stacks</a></li>
-              <li><a href="/shop?category=NMN" className="text-stone-300 hover:text-primary transition-all no-underline">NMN & NAD+</a></li>
               <li><a href="/shop?category=Liposomal" className="text-stone-300 hover:text-primary transition-all no-underline">Liposomal Range</a></li>
               <li><a href="/shop?category=Performance" className="text-stone-300 hover:text-primary transition-all no-underline">Performance stack</a></li>
             </ul>
