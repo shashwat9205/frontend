@@ -179,3 +179,18 @@
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
 }
+
+/* Hide native iOS/WebKit center play button & controls on background hero video */
+video.hero-bg-video::-webkit-media-controls,
+video.hero-bg-video::-webkit-media-controls-enclosure,
+video.hero-bg-video::-webkit-media-controls-panel,
+video.hero-bg-video::-webkit-media-controls-play-button,
+video.hero-bg-video::-webkit-media-controls-start-playback-button,
+video.hero-bg-video::-webkit-media-controls-overlay-play-button {
+  display: none !important;
+  -webkit-appearance: none !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+  width: 0 !important;
+  height: 0 !important;
+}

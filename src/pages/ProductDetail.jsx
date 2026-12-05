@@ -3,6 +3,7 @@ import React, { useEffect, useState } from 'react';
 import { useParams, Link, useNavigate } from 'react-router-dom';
 import { useCart } from '../context/CartContext';
 import { useWishlist } from '../context/WishlistContext';
+import { getProductPricing } from '../utils/pricing';
 import { motion, AnimatePresence } from 'framer-motion';
 import { FaExpandAlt, FaTimes, FaChevronLeft, FaChevronRight } from 'react-icons/fa';
 import { Heart, ChevronDown } from 'lucide-react';
@@ -144,14 +145,29 @@ const ProductDetail = () => {
                 <h1 className="text-2xl sm:text-3xl md:text-3xl font-bold tracking-tight text-black leading-snug">
                   {product.name}
                 </h1>
-                <div className="flex items-center gap-4">
-                  <p className="text-2xl font-black text-black tracking-tight">
-                    ₹{parseFloat(product.price).toLocaleString('en-IN')}
-                  </p>
-                  <span className="bg-green-50 text-green-600 px-3 py-1 rounded-full text-[8px] font-black uppercase tracking-widest">
-                    Free Shipping
-                  </span>
-                </div>
+                {(() => {
+                  const { sellingPrice, mrp, hasDiscount, discountPercent } = getProductPricing(product);
+                  return (
+                    <div className="flex items-center flex-wrap gap-3">
+                      <p className="text-2xl sm:text-3xl font-black text-black tracking-tight">
+                        ₹{sellingPrice.toLocaleString('en-IN')}
+                      </p>
+                      {hasDiscount && (
+                        <>
+                          <span className="text-base sm:text-lg font-semibold text-gray-400 line-through">
+                            ₹{mrp.toLocaleString('en-IN')}
+                          </span>
+                          <span className="bg-amber-50 text-[#b89047] border border-[#b89047]/30 px-2.5 py-1 rounded-full text-[10px] font-black uppercase tracking-wider">
+                            {discountPercent}% OFF
+                          </span>
+                        </>
+                      )}
+                      <span className="bg-green-50 text-green-600 px-3 py-1 rounded-full text-[8px] font-black uppercase tracking-widest">
+                        Free Shipping
+                      </span>
+                    </div>
+                  );
+                })()}
               </div>
 
               {/* Purchase Actions - Above the fold for instant conversion */}

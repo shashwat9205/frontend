@@ -5,7 +5,6 @@ import { Link } from 'react-router-dom';
 import { Zap, Layers, Stethoscope, FlaskConical, ArrowRight } from 'lucide-react';
 
 const DEFAULT_VIDEO = "https://api.biohackersfuel.com/backendDR/assets/videos/banner/1795760687_27539-364430966_medium.mp4";
-const DEFAULT_POSTER = "https://api.biohackersfuel.com/backendDR/assets/images/banner/1795760687_tensile-about.png";
 
 const Hero = () => {
   const [heroData, setHeroData] = useState(null);
@@ -13,7 +12,7 @@ const Hero = () => {
   const [categories, setCategories] = useState([]);
   // eslint-disable-next-line no-unused-vars
   const [loading, setLoading] = useState(true);
-  const videoRef = useRef(null);
+  const videoContainerRef = useRef(null);
 
   useEffect(() => {
     // Fetch Hero Banner Content
@@ -41,51 +40,66 @@ const Hero = () => {
       .catch(err => console.error('Error fetching categories:', err));
   }, []);
 
-  // Reliable Autoplay Trigger for iOS Safari and Android Chrome
+  const videoSource = heroData?.video || DEFAULT_VIDEO;
+  const safeVideoSrc = encodeURI(videoSource).replace(/"/g, '&quot;');
+
+  // Reliable Autoplay Trigger for iOS Safari and Android Chrome (without fallback poster or native play button)
   useEffect(() => {
-    const videoEl = videoRef.current;
+    const container = videoContainerRef.current;
+    const videoEl = container?.querySelector('video');
     if (!videoEl) return;
 
-    // Enforce DOM properties required by iOS WebKit & Android Chrome
+    videoEl.setAttribute('muted', '');
+    videoEl.setAttribute('playsinline', '');
+    videoEl.setAttribute('webkit-playsinline', 'true');
+    videoEl.setAttribute('x5-playsinline', 'true');
     videoEl.defaultMuted = true;
     videoEl.muted = true;
     videoEl.playsInline = true;
+    videoEl.controls = false;
 
-    const playVideo = () => {
-      if (videoEl && videoEl.paused) {
+    const tryPlay = () => {
+      if (!videoEl) return;
+      videoEl.defaultMuted = true;
+      videoEl.muted = true;
+      if (videoEl.paused) {
         const promise = videoEl.play();
         if (promise !== undefined) {
           promise.catch(() => {
-            // Autoplay policy or low power mode paused video;
-            // Interaction listeners below will resume on first touch/scroll
+            // Autoplay paused by browser battery/data saver; user touch/scroll listener below will resume it
           });
         }
       }
     };
 
-    playVideo();
+    tryPlay();
 
-    // User gesture fallback for mobile browsers in Low Power Mode
-    const handleUserInteraction = () => {
-      if (videoEl && videoEl.paused) {
-        videoEl.defaultMuted = true;
-        videoEl.muted = true;
-        videoEl.play().catch(() => {});
+    const handleVisibility = () => {
+      if (document.visibilityState === 'visible') {
+        tryPlay();
       }
     };
 
-    window.addEventListener('touchstart', handleUserInteraction, { passive: true });
-    window.addEventListener('touchend', handleUserInteraction, { passive: true });
-    window.addEventListener('scroll', handleUserInteraction, { passive: true });
-    window.addEventListener('click', handleUserInteraction, { passive: true });
+    videoEl.addEventListener('loadedmetadata', tryPlay);
+    videoEl.addEventListener('loadeddata', tryPlay);
+    videoEl.addEventListener('canplay', tryPlay);
+    document.addEventListener('visibilitychange', handleVisibility);
+    window.addEventListener('touchstart', tryPlay, { passive: true });
+    window.addEventListener('touchend', tryPlay, { passive: true });
+    window.addEventListener('scroll', tryPlay, { passive: true });
+    window.addEventListener('click', tryPlay, { passive: true });
 
     return () => {
-      window.removeEventListener('touchstart', handleUserInteraction);
-      window.removeEventListener('touchend', handleUserInteraction);
-      window.removeEventListener('scroll', handleUserInteraction);
-      window.removeEventListener('click', handleUserInteraction);
+      videoEl.removeEventListener('loadedmetadata', tryPlay);
+      videoEl.removeEventListener('loadeddata', tryPlay);
+      videoEl.removeEventListener('canplay', tryPlay);
+      document.removeEventListener('visibilitychange', handleVisibility);
+      window.removeEventListener('touchstart', tryPlay);
+      window.removeEventListener('touchend', tryPlay);
+      window.removeEventListener('scroll', tryPlay);
+      window.removeEventListener('click', tryPlay);
     };
-  }, [heroData?.video]);
+  }, [safeVideoSrc]);
 
   const displayData = heroData || {
     title: "Upgrade Human Performance",
@@ -94,73 +108,66 @@ const Hero = () => {
     btn_link: "/shop"
   };
 
-  const videoSource = heroData?.video || DEFAULT_VIDEO;
-  const posterSource = heroData?.image || DEFAULT_POSTER;
-
   const pathways = [
     {
       title: "Biohacking Quiz",
       subtitle: "Biomarker Assessment",
       path: "/quiz",
-      icon: <Zap size={18} className="text-[#b89047]" />
+      icon: <Zap size={18} />
     },
     {
       title: "Science Hub",
       subtitle: "Clinical Trials & Data",
       path: "/science",
-      icon: <FlaskConical size={18} className="text-[#b89047]" />
+      icon: <FlaskConical size={18} />
     },
     {
       title: "Advisory Board",
       subtitle: "Doctor Network",
       path: "/doctor/join",
-      icon: <Stethoscope size={18} className="text-[#b89047]" />
+      icon: <Stethoscope size={18} />
     },
     {
       title: "Longevity Stacks",
       subtitle: "Full Catalog",
       path: "/shop",
-      icon: <Layers size={18} className="text-[#b89047]" />
+      icon: <Layers size={18} />
     }
   ];
+
+  const heroVideoMarkup = `
+    <video
+      autoplay
+      loop
+      muted
+      playsinline
+      webkit-playsinline="true"
+      x5-playsinline="true"
+      preload="auto"
+      disablepictureinpicture
+      disableremoteplayback
+      class="hero-bg-video w-full h-full object-cover opacity-65 md:opacity-75 scale-102 transition-transform duration-1000"
+    >
+      <source src="${safeVideoSrc}" type="video/mp4" />
+    </video>
+  `;
 
   return (
     <>
       {/* UNIFIED CINEMATIC HERO (MOBILE & DESKTOP RESPONSIVE WITH RELIABLE VIDEO AUTOPLAY) */}
       <section className="relative min-h-[82vh] md:h-[calc(100vh-80px)] w-full flex items-center justify-center overflow-hidden bg-[#071324] text-center border-b border-white/5 shadow-2xl py-14 sm:py-20 md:py-0">
         
-        {/* Background Layer with Autoplaying Video & Dark Luxury Overlays */}
-        <div className="absolute inset-0 z-0 overflow-hidden pointer-events-none">
-          <video
-            ref={videoRef}
-            key={videoSource}
-            src={videoSource}
-            autoPlay
-            muted
-            defaultMuted
-            loop
-            playsInline
-            webkit-playsinline="true"
-            x5-playsinline="true"
-            preload="auto"
-            poster={posterSource}
-            onLoadedMetadata={(e) => {
-              e.target.defaultMuted = true;
-              e.target.muted = true;
-              e.target.play().catch(() => {});
-            }}
-            onCanPlay={(e) => {
-              e.target.defaultMuted = true;
-              e.target.muted = true;
-              e.target.play().catch(() => {});
-            }}
-            className="w-full h-full object-cover opacity-65 md:opacity-75 scale-102 transition-transform duration-1000"
-          />
+        {/* Background Layer with Autoplaying Video & Dark Luxury Overlays (no fallback poster image) */}
+        <div
+          ref={videoContainerRef}
+          key={safeVideoSrc}
+          className="absolute inset-0 z-0 overflow-hidden pointer-events-none select-none"
+          dangerouslySetInnerHTML={{ __html: heroVideoMarkup }}
+        />
 
-          {/* Multi-stage Luxury Dark Gradient Mask */}
-          <div className="absolute inset-0 bg-gradient-to-t from-[#071324] via-[#071324]/60 to-black/45"></div>
-          <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(184,144,71,0.14),transparent_70%)]"></div>
-        </div>
+        {/* Multi-stage Luxury Dark Gradient Mask */}
+        <div className="absolute inset-0 z-0 pointer-events-none bg-gradient-to-t from-[#071324] via-[#071324]/60 to-black/45"></div>
+        <div className="absolute inset-0 z-0 pointer-events-none bg-[radial-gradient(circle_at_center,rgba(184,144,71,0.14),transparent_70%)]"></div>
 
         {/* Ambient Glows */}
         <div className="absolute top-1/4 left-1/4 w-72 sm:w-96 h-72 sm:h-96 bg-[#b89047]/10 rounded-full blur-[100px] pointer-events-none animate-pulse"></div>
@@ -242,7 +249,7 @@ const Hero = () => {
                 to={item.path}
                 className="group p-3.5 sm:p-4 rounded-2xl bg-[#0a192f]/70 border border-white/10 hover:border-[#b89047]/40 hover:bg-[#0a192f] transition-all duration-300 flex items-center gap-3 no-underline shadow-sm active:scale-[0.98]"
               >
-                <div className="w-10 h-10 rounded-xl bg-[#b89047]/15 border border-[#b89047]/30 flex items-center justify-center shrink-0 group-hover:bg-[#b89047] group-hover:text-[#071324] transition-all duration-300">
+                <div className="w-10 h-10 rounded-xl bg-[#b89047]/15 border border-[#b89047]/30 text-[#b89047] flex items-center justify-center shrink-0 group-hover:bg-[#b89047] group-hover:text-[#071324] transition-all duration-300">
                   {item.icon}
                 </div>
                 <div className="min-w-0 flex-1">

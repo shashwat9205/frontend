@@ -40,6 +40,7 @@ import CylinderCarousel from "../components/CylinderCarousel";
 import CategoryShowcase from "../components/CategoryShowcase";
 import lady from "../assets/lady.png";
 import { useCart } from "../context/CartContext";
+import { getProductPricing } from "../utils/pricing";
 
 const Home = () => {
   const { addToCart } = useCart();
@@ -316,23 +317,42 @@ const Home = () => {
               </div>
 
               {/* Price Details */}
-              <div className="flex items-baseline flex-wrap gap-3 sm:gap-4 pt-1 sm:pt-2">
-                <span className="text-white font-bold text-2xl sm:text-3xl font-mono">
-                  ₹
-                  {Number(heroProduct.price).toLocaleString("en-IN", {
-                    minimumFractionDigits: 2,
-                  })}
-                </span>
-                {Number(heroProduct.stock) > 0 ? (
-                  <span className="text-[8.5px] sm:text-[9px] font-bold uppercase bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 px-2.5 py-0.5 rounded-full">
-                    In Stock ({heroProduct.stock} units)
-                  </span>
-                ) : (
-                  <span className="text-[8.5px] sm:text-[9px] font-bold uppercase bg-rose-500/15 text-rose-300 border border-rose-500/30 px-2.5 py-0.5 rounded-full">
-                    Out of Stock
-                  </span>
-                )}
-              </div>
+              {(() => {
+                const { sellingPrice, mrp, hasDiscount, discountPercent } =
+                  getProductPricing(heroProduct);
+                return (
+                  <div className="flex items-baseline flex-wrap gap-3 sm:gap-4 pt-1 sm:pt-2">
+                    <span className="text-white font-bold text-2xl sm:text-3xl font-mono">
+                      ₹
+                      {sellingPrice.toLocaleString("en-IN", {
+                        minimumFractionDigits: 2,
+                      })}
+                    </span>
+                    {hasDiscount && (
+                      <>
+                        <span className="text-slate-400 line-through text-base sm:text-lg font-mono">
+                          ₹
+                          {mrp.toLocaleString("en-IN", {
+                            minimumFractionDigits: 2,
+                          })}
+                        </span>
+                        <span className="text-[9px] sm:text-[10px] font-extrabold uppercase bg-[#b89047]/20 text-[#d4af37] border border-[#b89047]/40 px-2.5 py-0.5 rounded-full">
+                          {discountPercent}% OFF
+                        </span>
+                      </>
+                    )}
+                    {Number(heroProduct.stock) > 0 ? (
+                      <span className="text-[8.5px] sm:text-[9px] font-bold uppercase bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 px-2.5 py-0.5 rounded-full">
+                        In Stock ({heroProduct.stock} units)
+                      </span>
+                    ) : (
+                      <span className="text-[8.5px] sm:text-[9px] font-bold uppercase bg-rose-500/15 text-rose-300 border border-rose-500/30 px-2.5 py-0.5 rounded-full">
+                        Out of Stock
+                      </span>
+                    )}
+                  </div>
+                );
+              })()}
 
               {/* CTA Button */}
               <div className="pt-2 sm:pt-4">
@@ -347,7 +367,7 @@ const Home = () => {
 
             {/* Right Image Content Container */}
             <div className="relative z-10 flex-1 flex items-center justify-center select-none group w-full">
-              <div className="relative w-full max-w-[460px] aspect-[4/3] rounded-2xl overflow-hidden border border-white/10 bg-[#071324]/50 shadow-inner">
+              <div className="relative w-full max-w-[480px] h-[340px] sm:h-[420px] md:h-[480px] rounded-2xl overflow-hidden border border-white/10 bg-white p-4 sm:p-6 flex items-center justify-center shadow-inner">
                 <img
                   src={
                     heroProduct.image_url
@@ -357,7 +377,7 @@ const Home = () => {
                       : "https://images.unsplash.com/photo-1608248597279-f99d160bfcbc?auto=format&fit=crop&q=80&w=400"
                   }
                   alt={heroProduct.name}
-                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+                  className="w-full h-full object-contain group-hover:scale-105 transition-transform duration-700"
                 />
               </div>
             </div>
@@ -807,8 +827,8 @@ const Home = () => {
           {/* Cards Grid */}
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6 lg:gap-8">
             {allProducts.slice(0, 3).map((product) => {
-              const originalPrice = parseFloat(product.price) * 1.15;
-              const discountPercent = 15;
+              const { sellingPrice, mrp, hasDiscount, discountPercent } =
+                getProductPricing(product);
               const imageUrl = product.image_url
                 ? product.image_url.startsWith("http")
                   ? product.image_url
@@ -874,14 +894,18 @@ const Home = () => {
                       {/* Price Section */}
                       <div className="flex items-baseline flex-wrap gap-1.5 mb-2 sm:mb-2.5">
                         <span className="text-[#0a192f] font-bold text-sm sm:text-base font-mono">
-                          ₹{parseFloat(product.price).toLocaleString("en-IN")}
+                          ₹{sellingPrice.toLocaleString("en-IN")}
                         </span>
-                        <span className="text-slate-400 line-through text-[9px] sm:text-xs font-mono">
-                          ₹{Math.round(originalPrice).toLocaleString("en-IN")}
-                        </span>
-                        <span className="text-[#b89047] text-[8.5px] sm:text-[9px] font-bold whitespace-nowrap">
-                          ({discountPercent}% OFF)
-                        </span>
+                        {hasDiscount && (
+                          <>
+                            <span className="text-slate-400 line-through text-[9px] sm:text-xs font-mono">
+                              ₹{mrp.toLocaleString("en-IN")}
+                            </span>
+                            <span className="text-[#b89047] text-[8.5px] sm:text-[9px] font-bold whitespace-nowrap">
+                              ({discountPercent}% OFF)
+                            </span>
+                          </>
+                        )}
                       </div>
 
                       {/* Add to Cart button */}

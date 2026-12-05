@@ -5,11 +5,14 @@ import { Heart } from "lucide-react";
 import { Link, useNavigate } from "react-router-dom";
 import { useCart } from "../context/CartContext";
 import { useWishlist } from "../context/WishlistContext";
+import { getProductPricing } from "../utils/pricing";
 
 const ProductCard = ({ product }) => {
   const { addToCart } = useCart();
   const { toggleWishlist, isInWishlist } = useWishlist();
   const navigate = useNavigate();
+  const { sellingPrice, mrp, hasDiscount, discountPercent } =
+    getProductPricing(product);
 
   const imageUrl = product.image_url
     ? product.image_url.startsWith("http")
@@ -99,10 +102,20 @@ const ProductCard = ({ product }) => {
             {product.name}
           </h3>
         </Link>
-        <div className="flex items-center justify-between pt-0.5">
+        <div className="flex items-baseline flex-wrap gap-1.5 pt-0.5">
           <p className="text-primary font-bold text-xs sm:text-sm font-sans">
-            ₹{parseFloat(product.price).toLocaleString("en-IN")}
+            ₹{sellingPrice.toLocaleString("en-IN")}
           </p>
+          {hasDiscount && (
+            <>
+              <span className="text-stone-400 line-through text-[10px] sm:text-xs font-sans">
+                ₹{mrp.toLocaleString("en-IN")}
+              </span>
+              <span className="text-emerald-600 group-hover:text-emerald-400 text-[9px] sm:text-[10px] font-bold uppercase tracking-wide">
+                {discountPercent}% OFF
+              </span>
+            </>
+          )}
         </div>
       </div>
     </div>
