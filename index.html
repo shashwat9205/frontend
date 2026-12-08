@@ -5,6 +5,13 @@
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Biohacker's Fuel - Premium Longevity</title>
+    <link rel="preconnect" href="https://api.biohackersfuel.com" crossorigin />
+    <link rel="dns-prefetch" href="https://api.biohackersfuel.com" />
+    <script>
+      window.__heroDataPromise = fetch("https://api.biohackersfuel.com/backendDR/api/hero.php")
+        .then(function (r) { return r.json(); })
+        .catch(function () { return null; });
+    </script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
   </head>

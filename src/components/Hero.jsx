@@ -4,47 +4,85 @@ import React, { useEffect, useState, useRef } from 'react';
 import { Link } from 'react-router-dom';
 import { Zap, Layers, Stethoscope, FlaskConical, ArrowRight } from 'lucide-react';
 
-const DEFAULT_VIDEO = "https://api.biohackersfuel.com/backendDR/assets/videos/banner/1795760687_27539-364430966_medium.mp4";
+const HERO_CACHE_KEY = 'biohackers_hero_data_v1';
+const FALLBACK_VIDEO = "https://api.biohackersfuel.com/backendDR/assets/videos/banner/1796730543_293082%20(1).mp4";
+
+const readCachedHero = () => {
+  try {
+    const raw = localStorage.getItem(HERO_CACHE_KEY);
+    return raw ? JSON.parse(raw) : null;
+  } catch {
+    return null;
+  }
+};
 
 const Hero = () => {
-  const [heroData, setHeroData] = useState(null);
+  const [heroData, setHeroData] = useState(() => readCachedHero());
   // eslint-disable-next-line no-unused-vars
   const [categories, setCategories] = useState([]);
-  // eslint-disable-next-line no-unused-vars
-  const [loading, setLoading] = useState(true);
+  const [loading, setLoading] = useState(() => !readCachedHero());
   const videoContainerRef = useRef(null);
 
   useEffect(() => {
-    // Fetch Hero Banner Content
-    fetch(API_BASE_URL + 'api/hero.php')
-      .then(res => res.json())
-      .then(data => {
-        if (data.status === 'success' && data.data) {
-          setHeroData(data.data);
+    let active = true;
+
+    const applyHeroResponse = (data) => {
+      if (!active) return;
+      if (data?.status === 'success' && data?.data) {
+        setHeroData(data.data);
+        try {
+          localStorage.setItem(HERO_CACHE_KEY, JSON.stringify(data.data));
+        } catch {
+          // Ignore storage quota/privacy mode errors
         }
-        setLoading(false);
+      }
+      setLoading(false);
+    };
+
+    const usesDefaultApi = API_BASE_URL.startsWith('https://api.biohackersfuel.com/');
+    const heroPromise =
+      usesDefaultApi && typeof window !== 'undefined' && window.__heroDataPromise
+        ? window.__heroDataPromise
+        : fetch(API_BASE_URL + 'api/hero.php').then((res) => res.json());
+
+    heroPromise
+      .then((data) => {
+        if (data) {
+          applyHeroResponse(data);
+        } else {
+          return fetch(API_BASE_URL + 'api/hero.php')
+            .then((res) => res.json())
+            .then(applyHeroResponse);
+        }
       })
-      .catch(err => {
+      .catch((err) => {
         console.error('Error fetching hero data:', err);
-        setLoading(false);
+        if (active) setLoading(false);
       });
 
     // Fetch dynamic categories
     fetch(API_BASE_URL + 'api/categories.php')
-      .then(res => res.json())
-      .then(data => {
-        if (data.status === 'success') {
+      .then((res) => res.json())
+      .then((data) => {
+        if (active && data.status === 'success') {
           setCategories(data.data);
         }
       })
-      .catch(err => console.error('Error fetching categories:', err));
+      .catch((err) => console.error('Error fetching categories:', err));
+
+    return () => {
+      active = false;
+    };
   }, []);
 
-  const videoSource = heroData?.video || DEFAULT_VIDEO;
-  const safeVideoSrc = encodeURI(videoSource).replace(/"/g, '&quot;');
+  // Only start loading video once hero.php (or localStorage cache) provides the real URL,
+  // avoiding downloading a wrong fallback video on mobile before hero.php responds.
+  const videoSource = heroData?.video || (!loading ? FALLBACK_VIDEO : '');
+  const safeVideoSrc = videoSource ? encodeURI(decodeURI(videoSource)).replace(/"/g, '&quot;') : '';
 
-  // Reliable Autoplay Trigger for iOS Safari and Android Chrome (without fallback poster or native play button)
+  // Reliable Autoplay Trigger for iOS Safari and Android Chrome (no fallback poster, no native play button)
   useEffect(() => {
+    if (!safeVideoSrc) return;
     const container = videoContainerRef.current;
     const videoEl = container?.querySelector('video');
     if (!videoEl) return;
@@ -66,7 +104,7 @@ const Hero = () => {
         const promise = videoEl.play();
         if (promise !== undefined) {
           promise.catch(() => {
-            // Autoplay paused by browser battery/data saver; user touch/scroll listener below will resume it
+            // Autoplay paused by battery/data saver; touch/scroll listener below resumes playback
           });
         }
       }
@@ -135,7 +173,8 @@ const Hero = () => {
     }
   ];
 
-  const heroVideoMarkup = `
+  const heroVideoMarkup = safeVideoSrc
+    ? `
     <video
       autoplay
       loop
@@ -150,20 +189,23 @@ const Hero = () => {
     >
       <source src="${safeVideoSrc}" type="video/mp4" />
     </video>
-  `;
+  `
+    : '';
 
   return (
     <>
-      {/* UNIFIED CINEMATIC HERO (MOBILE & DESKTOP RESPONSIVE WITH RELIABLE VIDEO AUTOPLAY) */}
+      {/* UNIFIED CINEMATIC HERO (MOBILE & DESKTOP RESPONSIVE WITH FAST VIDEO AUTOPLAY) */}
       <section className="relative min-h-[82vh] md:h-[calc(100vh-80px)] w-full flex items-center justify-center overflow-hidden bg-[#071324] text-center border-b border-white/5 shadow-2xl py-14 sm:py-20 md:py-0">
         
         {/* Background Layer with Autoplaying Video & Dark Luxury Overlays (no fallback poster image) */}
-        <div
-          ref={videoContainerRef}
-          key={safeVideoSrc}
-          className="absolute inset-0 z-0 overflow-hidden pointer-events-none select-none"
-          dangerouslySetInnerHTML={{ __html: heroVideoMarkup }}
-        />
+        {safeVideoSrc && (
+          <div
+            ref={videoContainerRef}
+            key={safeVideoSrc}
+            className="absolute inset-0 z-0 overflow-hidden pointer-events-none select-none"
+            dangerouslySetInnerHTML={{ __html: heroVideoMarkup }}
+          />
+        )}
 
         {/* Multi-stage Luxury Dark Gradient Mask */}
         <div className="absolute inset-0 z-0 pointer-events-none bg-gradient-to-t from-[#071324] via-[#071324]/60 to-black/45"></div>
