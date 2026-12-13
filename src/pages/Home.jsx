@@ -1125,6 +1125,7 @@ const Home = () => {
                 role: "AESTHETIC WELLNESS SPECIALIST",
                 bio: "Aesthetic wellness practitioner guiding collagen support, cellular antioxidant protocols, and holistic healthy-ageing routines.",
                 img: drManisha,
+                imgPosition: "object-[50%_24%]",
               },
               {
                 name: "Mr. Chaman Yadav",
@@ -1141,7 +1142,7 @@ const Home = () => {
                   <img
                     src={doc.img}
                     alt={doc.name}
-                    className="w-full h-full object-cover object-top group-hover:scale-105 transition-all duration-700"
+                    className={`w-full h-full object-cover ${doc.imgPosition || "object-top"} group-hover:scale-105 transition-all duration-700`}
                   />
                 </div>
                 <div className="p-5 sm:p-8 space-y-2 sm:space-y-3">
