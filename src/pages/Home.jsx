@@ -38,7 +38,9 @@ import {
 import AppDownloadSection from "../components/AppDownloadSection";
 import CylinderCarousel from "../components/CylinderCarousel";
 import CategoryShowcase from "../components/CategoryShowcase";
-import lady from "../assets/lady.png";
+import drUrvi from "../assets/doctors/dr-urvi.jpeg";
+import drManisha from "../assets/doctors/dr-manisha.jpeg";
+import mrChaman from "../assets/doctors/mr-chaman.jpeg";
 import { useCart } from "../context/CartContext";
 import { getProductPricing } from "../utils/pricing";
 
@@ -231,7 +233,7 @@ const Home = () => {
         "Astaxanthin Supplementation for Skin Moisture, Elasticity, and Cellular Protection: A Systematic Review & Meta-Analysis",
       summary:
         "Comprehensive human clinical meta-analysis investigating lipid-soluble astaxanthin supplementation. Results demonstrated statistically significant improvements in skin hydration and cellular elasticity against UV-associated oxidative stress compared to placebo.",
-      authors: "Zhou X., Tanaka K., Vance M.",
+      authors: "Zhou X., Cao Q., Orfila C.",
     },
     {
       journal: "EUROPEAN JOURNAL OF CLINICAL NUTRITION (2024)",
@@ -239,7 +241,7 @@ const Home = () => {
         "Comparative Plasma and Leukocyte Bioavailability of Liposomal Vitamin C Versus Standard Ascorbic Acid: A Randomized Crossover Trial",
       summary:
         "Double-blind crossover human trial evaluating 27 adults administered lipid-encapsulated ascorbic acid. Pharmacokinetic analysis confirmed significantly higher plasma Cmax and superior leukocyte cellular absorption efficiency.",
-      authors: "Davis J.L., Paris H.L., Thorne A.",
+      authors: "Davis J.L., Paris H.L., Beals J.W.",
     },
   ];
 
@@ -249,7 +251,6 @@ const Home = () => {
       purpose: "Cellular & Skin Protection",
       desc: "Lipid-soluble xanthophyll carotenoid from Haematococcus pluvialis that embeds into cellular and mitochondrial membranes to neutralise ROS and support cellular longevity.",
       biomarkers: "Oxidative Stress, Skin Moisture, Cell Membrane Index",
-      price: "₹2,499.00",
       bg: "https://images.unsplash.com/photo-1584308666744-24d5c474f2ae?auto=format&fit=crop&q=80&w=600",
     },
     {
@@ -257,7 +258,6 @@ const Home = () => {
       purpose: "Collagen & Immune Defence",
       desc: "Dual-source antioxidant matrix combining 80 mg liposomal Vitamin C with 400 mg botanical Amla extract rich in bioavailable polyphenols and hydrolysable tannins.",
       biomarkers: "Collagen Synthesis, Leukocyte Uptake, Cellular Defence",
-      price: "₹1,899.00",
       bg: "https://images.unsplash.com/photo-1576086213369-97a306d36557?auto=format&fit=crop&q=80&w=600",
     },
     {
@@ -265,7 +265,6 @@ const Home = () => {
       purpose: "Neuromuscular & Bone Health",
       desc: "1,150 mg highly bioavailable Magnesium Glycinate chelate paired with 600 IU Vitamin D3 to fuel ATP cellular energy, neuromuscular recovery, and bone density.",
       biomarkers: "Serum 25(OH)D, Neuromuscular Recovery, Bone Mineralisation",
-      price: "₹2,199.00",
       bg: "https://images.unsplash.com/photo-1584017911766-d451b3d0e843?auto=format&fit=crop&q=80&w=600",
     },
   ];
@@ -985,7 +984,7 @@ const Home = () => {
                     </p>
                   </div>
 
-                  <div className="pt-4 border-t border-white/10 flex justify-between items-center text-[9px] sm:text-[10px]">
+                  <div className="pt-4 border-t border-white/10 text-[9px] sm:text-[10px]">
                     <div>
                       <span className="text-slate-400 font-bold uppercase tracking-wider block text-[7.5px] sm:text-[8px]">
                         Target Indicators:
@@ -994,9 +993,6 @@ const Home = () => {
                         {prod.biomarkers}
                       </span>
                     </div>
-                    <span className="text-[#b89047] font-black text-base sm:text-lg font-mono">
-                      {prod.price}
-                    </span>
                   </div>
                 </div>
 
@@ -1119,33 +1115,33 @@ const Home = () => {
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
             {[
               {
-                name: "Dr. Aris Thorne",
-                role: "PHD IN CELLULAR BIOCHEMISTRY",
-                bio: "Pioneered clinical research in cellular membrane protection, oxidative stress biomarkers, and liposomal delivery systems.",
-                img: "https://images.unsplash.com/photo-1622253692010-333f2da6031d?auto=format&fit=crop&q=80&w=400",
+                name: "Dr. Urvi Panchal",
+                role: "LONGEVITY EXPERT • MD (DERMATOLOGY), MBBS",
+                bio: "MD (Dermatology) & MBBS specialist focusing on cellular skin longevity, photoprotection, and evidence-led preventive nutrition.",
+                img: drUrvi,
               },
               {
-                name: "Dr. Elena Rostova",
-                role: "REGENERATIVE ENDOCRINOLOGIST",
-                bio: "Anti-aging clinic director specializing in cellular longevity programs and customized nutritional therapies.",
-                img: lady,
+                name: "Dr. Manisha",
+                role: "AESTHETIC WELLNESS SPECIALIST",
+                bio: "Aesthetic wellness practitioner guiding collagen support, cellular antioxidant protocols, and holistic healthy-ageing routines.",
+                img: drManisha,
               },
               {
-                name: "Prof. Marcus Vance",
-                role: "DIRECTOR OF SPORTS BIOLOGY",
-                bio: "Advises elite performance athletes on biohacking, cellular hydration, and circadian recovery engines.",
-                img: "https://images.unsplash.com/photo-1537368910025-700350fe46c7?auto=format&fit=crop&q=80&w=400",
+                name: "Mr. Chaman Yadav",
+                role: "FITNESS EXPERT",
+                bio: "Performance and fitness specialist advising on strength conditioning, neuromuscular recovery, and active longevity regimens.",
+                img: mrChaman,
               },
             ].map((doc, idx) => (
               <div
                 key={idx}
                 className="bg-white border border-[#0a192f]/5 rounded-2xl sm:rounded-[2.5rem] overflow-hidden group shadow-sm"
               >
-                <div className="aspect-[4/3] bg-black overflow-hidden relative border-b border-[#0a192f]/5">
+                <div className="aspect-square bg-[#f4f1ea] overflow-hidden relative border-b border-[#0a192f]/5">
                   <img
                     src={doc.img}
                     alt={doc.name}
-                    className="w-full h-full object-cover opacity-80 group-hover:scale-105 group-hover:opacity-95 transition-all duration-700"
+                    className="w-full h-full object-cover object-top group-hover:scale-105 transition-all duration-700"
                   />
                 </div>
                 <div className="p-5 sm:p-8 space-y-2 sm:space-y-3">
@@ -1293,12 +1289,12 @@ const Home = () => {
                       <div>
                         <div className="flex items-center gap-1.5">
                           <h4 className="font-bold text-xs sm:text-sm text-white font-serif">
-                            Dr. Elena Vance, MD
+                            Dr. Urvi Panchal, MD
                           </h4>
                           <span className="inline-block w-2 h-2 rounded-full bg-emerald-400" title="Active Verified" />
                         </div>
                         <p className="text-[9px] sm:text-[10px] text-slate-300 font-mono tracking-wide">
-                          Longevity & Regenerative Medicine
+                          Longevity & Dermatology
                         </p>
                       </div>
                     </div>
@@ -1314,7 +1310,7 @@ const Home = () => {
                       <span className="text-[#d4af37] font-semibold text-[8px] sm:text-[9px] uppercase tracking-wider">10% Patient Discount</span>
                     </div>
                     <div className="flex items-center justify-between px-2.5 sm:px-3 py-1.5 sm:py-2 rounded-xl bg-white/5 border border-white/10 text-[11px] sm:text-xs font-mono text-slate-200">
-                      <span className="truncate">biohackersfuel.com/dr/dr-vance-md</span>
+                      <span className="truncate">biohackersfuel.com/dr/dr-urvi-panchal</span>
                       <span className="text-[9px] sm:text-[10px] text-[#d4af37] uppercase font-bold tracking-wider ml-2 shrink-0">Active</span>
                     </div>
                   </div>
