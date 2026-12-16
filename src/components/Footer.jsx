@@ -1,9 +1,24 @@
 /* eslint-disable no-unused-vars */
 // src/components/Footer.jsx
-import React from 'react';
+import React, { useEffect, useState } from 'react';
+import { Link } from 'react-router-dom';
 import { FaInstagram, FaFacebookF, FaTwitter, FaYoutube } from 'react-icons/fa';
+import { API_BASE_URL } from '../config';
 
 const Footer = () => {
+  const [categories, setCategories] = useState([]);
+
+  useEffect(() => {
+    fetch(`${API_BASE_URL}api/categories.php`)
+      .then((res) => res.json())
+      .then((data) => {
+        if (data?.status === 'success' && Array.isArray(data.data)) {
+          setCategories(data.data);
+        }
+      })
+      .catch((err) => console.error('Error fetching footer categories:', err));
+  }, []);
+
   return (
     <footer className="bg-black text-foreground py-10 border-t border-border">
       <div className="container mx-auto px-6 max-w-7xl">
@@ -15,7 +30,7 @@ const Footer = () => {
               <span className="text-primary font-sans font-light ml-1.5 tracking-wider uppercase">FUEL</span>
             </div>
             <p className="text-stone-300 text-xs leading-relaxed font-medium max-w-xs">
-              Futuristic longevity and cellular optimization stacks. Premium, lab-tested formulations for upgrading human performance.
+              Futuristic longevity and cellular optimization formulations. Premium, lab-tested protocols for upgrading human performance.
             </p>
             <div className="flex gap-4">
               <a href="#" className="w-9 h-9 rounded-full border border-border flex items-center justify-center hover:bg-primary hover:text-background hover:border-primary transition-all duration-350 cursor-pointer">
@@ -33,13 +48,25 @@ const Footer = () => {
             </div>
           </div>
 
-          {/* Shop Column */}
+          {/* Shop Categories Column (Dynamic from Admin Panel) */}
           <div>
-            <h4 className="font-sans text-xs font-bold text-primary mb-6 uppercase tracking-wider">Shop Stacks</h4>
+            <h4 className="font-sans text-xs font-bold text-primary mb-6 uppercase tracking-wider">Shop Categories</h4>
             <ul className="space-y-4 text-xs font-bold uppercase tracking-wider">
-              <li><a href="/shop" className="text-stone-300 hover:text-primary transition-all no-underline">All Stacks</a></li>
-              <li><a href="/shop?category=Liposomal" className="text-stone-300 hover:text-primary transition-all no-underline">Liposomal Range</a></li>
-              <li><a href="/shop?category=Performance" className="text-stone-300 hover:text-primary transition-all no-underline">Performance stack</a></li>
+              <li>
+                <Link to="/shop" className="text-stone-300 hover:text-primary transition-all no-underline">
+                  All Products
+                </Link>
+              </li>
+              {categories.map((cat) => (
+                <li key={cat.id || cat.name}>
+                  <Link
+                    to={`/shop?category=${encodeURIComponent(cat.name)}`}
+                    className="text-stone-300 hover:text-primary transition-all no-underline"
+                  >
+                    {cat.name}
+                  </Link>
+                </li>
+              ))}
             </ul>
           </div>
 
@@ -47,11 +74,11 @@ const Footer = () => {
           <div>
             <h4 className="font-sans text-xs font-bold text-primary mb-6 uppercase tracking-wider">Longevity Center</h4>
             <ul className="space-y-4 text-xs font-bold uppercase tracking-wider">
-              <li><a href="/science" className="text-stone-300 hover:text-primary transition-all no-underline">Science Hub</a></li>
-              <li><a href="/longevity-programs" className="text-stone-300 hover:text-primary transition-all no-underline">Longevity Programs</a></li>
-              <li><a href="/quiz" className="text-stone-300 hover:text-primary transition-all no-underline">Biohacking Quiz</a></li>
-              <li><a href="/doctor/join" className="text-stone-300 hover:text-primary transition-all no-underline">Partner Clinics</a></li>
-              <li><a href="/contact" className="text-stone-300 hover:text-primary transition-all no-underline">Contact Us</a></li>
+              <li><Link to="/science" className="text-stone-300 hover:text-primary transition-all no-underline">Science Hub</Link></li>
+              <li><Link to="/longevity-programs" className="text-stone-300 hover:text-primary transition-all no-underline">Longevity Programs</Link></li>
+              <li><Link to="/quiz" className="text-stone-300 hover:text-primary transition-all no-underline">Biohacking Quiz</Link></li>
+              <li><Link to="/doctor/join" className="text-stone-300 hover:text-primary transition-all no-underline">Partner Clinics</Link></li>
+              <li><Link to="/contact" className="text-stone-300 hover:text-primary transition-all no-underline">Contact Us</Link></li>
             </ul>
           </div>
 

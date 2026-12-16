@@ -35,12 +35,10 @@ const Shop = () => {
       .catch(err => console.error('Error fetching categories:', err));
   }, []);
 
-  // Update selected category and search if URL changes (e.g. clicking from home or navbar)
+  // Update selected category and search if URL changes (e.g. clicking from home, footer, or navbar)
   useEffect(() => {
-    if (urlCategory) {
-      // eslint-disable-next-line react-hooks/set-state-in-effect
-      setSelectedCategory(urlCategory);
-    }
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    setSelectedCategory(urlCategory || 'all');
     if (urlSearch !== null) {
       setSearchQuery(urlSearch);
     }
