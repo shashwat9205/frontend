@@ -16,7 +16,7 @@ const DoctorDashboard = () => {
   const [copied, setCopied] = useState(false);
 
   // Profile Edit State
-  const [editFormData, setEditFormData] = useState({ name: '', specialty: '', bio: '', age: '', achievements: '' });
+  const [editFormData, setEditFormData] = useState({ name: '', specialty: '', degree: '', certifications: '', bio: '', age: '', achievements: '' });
   const [editLoading, setEditLoading] = useState(false);
   const [editMessage, setEditMessage] = useState({ type: '', text: '' });
   const [photoUploading, setPhotoUploading] = useState(false);
@@ -53,6 +53,8 @@ const DoctorDashboard = () => {
         setEditFormData({
           name: statsData.name || '',
           specialty: statsData.specialty || '',
+          degree: statsData.degree || '',
+          certifications: statsData.certifications || '',
           bio: statsData.bio || '',
           age: statsData.age || '',
           achievements: statsData.achievements || ''
@@ -323,18 +325,41 @@ const DoctorDashboard = () => {
                   </div>
                 </div>
 
+                <div className="grid grid-cols-2 gap-3 sm:gap-4">
+                  <div className="space-y-1.5">
+                    <label className="text-[8px] sm:text-[9px] font-black uppercase tracking-widest text-stone-500">Degree / Qualification</label>
+                    <input
+                      type="text"
+                      placeholder="e.g. MBBS, MD (Dermatology)"
+                      value={editFormData.degree}
+                      onChange={(e) => setEditFormData({ ...editFormData, degree: e.target.value })}
+                      className="w-full bg-[#f4f3ee] border border-stone-200 text-stone-900 placeholder:text-stone-400 p-3 rounded-xl sm:rounded-2xl text-[11px] sm:text-xs font-bold focus:bg-white focus:border-primary transition-all outline-none"
+                    />
+                  </div>
+                  <div className="space-y-1.5">
+                    <label className="text-[8px] sm:text-[9px] font-black uppercase tracking-widest text-stone-500">Age</label>
+                    <input
+                      type="number"
+                      value={editFormData.age}
+                      onChange={(e) => setEditFormData({ ...editFormData, age: e.target.value })}
+                      className="w-full bg-[#f4f3ee] border border-stone-200 text-stone-900 placeholder:text-stone-400 p-3 rounded-xl sm:rounded-2xl text-[11px] sm:text-xs font-bold focus:bg-white focus:border-primary transition-all outline-none"
+                    />
+                  </div>
+                </div>
+
                 <div className="space-y-1.5">
-                  <label className="text-[8px] sm:text-[9px] font-black uppercase tracking-widest text-stone-500">Age</label>
-                  <input
-                    type="number"
-                    value={editFormData.age}
-                    onChange={(e) => setEditFormData({ ...editFormData, age: e.target.value })}
-                    className="w-full bg-[#f4f3ee] border border-stone-200 text-stone-900 placeholder:text-stone-400 p-3 rounded-xl sm:rounded-2xl text-[11px] sm:text-xs font-bold focus:bg-white focus:border-primary transition-all outline-none"
+                  <label className="text-[8px] sm:text-[9px] font-black uppercase tracking-widest text-stone-500">Professional Certifications (One per line)</label>
+                  <textarea
+                    placeholder="e.g. MBBS, MS (Obs & Gynae)&#10;DNB Certification"
+                    value={editFormData.certifications}
+                    onChange={(e) => setEditFormData({ ...editFormData, certifications: e.target.value })}
+                    rows="3"
+                    className="w-full bg-[#f4f3ee] border border-stone-200 text-stone-900 placeholder:text-stone-400 p-3 rounded-xl sm:rounded-2xl text-[11px] sm:text-xs font-bold focus:bg-white focus:border-primary transition-all outline-none resize-none"
                   />
                 </div>
 
                 <div className="space-y-1.5">
-                  <label className="text-[8px] sm:text-[9px] font-black uppercase tracking-widest text-stone-500">Key Achievements</label>
+                  <label className="text-[8px] sm:text-[9px] font-black uppercase tracking-widest text-stone-500">Key Achievements (One per line)</label>
                   <textarea
                     value={editFormData.achievements}
                     onChange={(e) => setEditFormData({ ...editFormData, achievements: e.target.value })}

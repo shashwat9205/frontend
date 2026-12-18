@@ -111,6 +111,10 @@ const DoctorProfile = () => {
     ? doctor.achievements.split('\n').map(a => a.trim()).filter(a => a)
     : [];
 
+  const certificationsList = doctor.certifications
+    ? doctor.certifications.split('\n').map(c => c.trim()).filter(c => c)
+    : [];
+
   const faqs = [
     { q: "What benefits can I expect from your programs?", a: "Our programs are designed to optimize healthspan and lifespan by addressing cellular health, boosting energy, and enhancing recovery." },
     { q: "How do you tailor your treatments to individual needs?", a: "We begin with comprehensive diagnostic testing and use the results to build a fully personalized protocol tailored to your unique biology." },
@@ -167,24 +171,25 @@ const DoctorProfile = () => {
 
           {/* Text (Right) */}
           <div className="w-full lg:w-[45%] flex flex-col items-center lg:items-start text-center lg:text-left">
-            <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white border border-slate-200 text-xs font-semibold text-slate-500 tracking-wider uppercase mb-8 shadow-sm">
-              <Award className="w-4 h-4 text-slate-400" /> Premium Care
-            </div>
             <h1 className="text-5xl lg:text-7xl font-bold text-slate-900 mb-2 tracking-tight">
               {doctor.name}
             </h1>
-            <h2 className="text-2xl lg:text-3xl text-slate-400 font-light mb-8 tracking-tight">
-              Advanced Clinic
-            </h2>
-            <p className="text-lg text-slate-500 max-w-lg mb-10 leading-relaxed font-light">
-              Elevating standards in proactive health management. Your journey to optimal wellness begins here.
-            </p>
+            {(doctor.degree || doctor.specialty) && (
+              <h2 className="text-2xl lg:text-3xl text-slate-400 font-light mb-8 tracking-tight">
+                {doctor.degree || doctor.specialty}
+              </h2>
+            )}
+            {doctor.bio && (
+              <p className="text-lg text-slate-500 max-w-lg mb-10 leading-relaxed font-light line-clamp-2">
+                {doctor.bio}
+              </p>
+            )}
             <div className="flex gap-4">
-              <button onClick={() => handleTabClick('about')} className="px-8 py-3.5 bg-slate-900 text-white rounded-full text-sm font-medium hover:bg-slate-800 transition-colors shadow-md hover:shadow-lg">
+              <button onClick={() => handleTabClick('about')} className="px-8 py-3.5 bg-slate-900 text-white rounded-full text-sm font-medium hover:bg-slate-800 transition-colors shadow-md hover:shadow-lg cursor-pointer">
                 View Profile
               </button>
-              <button onClick={() => handleTabClick('center-details')} className="px-8 py-3.5 bg-white text-slate-700 border border-slate-200 rounded-full text-sm font-medium hover:bg-slate-50 transition-colors shadow-sm">
-                Contact Us
+              <button onClick={() => handleTabClick('recommended-stack')} className="px-8 py-3.5 bg-white text-slate-700 border border-slate-200 rounded-full text-sm font-medium hover:bg-slate-50 transition-colors shadow-sm cursor-pointer">
+                Recommended Stack
               </button>
             </div>
           </div>
@@ -196,28 +201,29 @@ const DoctorProfile = () => {
       <div className="sticky top-30 z-40  py-4">
         <div className="container mx-auto px-6">
           <div className="flex justify-center md:justify-center gap-2 overflow-x-auto no-scrollbar">
-            {['Home', 'About', 'Center Details'].map(tab => {
-              const tabId = tab.toLowerCase().replace(' ', '-');
-              return (
-                <button
-                  key={tab}
-                  onClick={() => handleTabClick(tabId)}
-                  className={`px-6 py-2.5 rounded-full text-sm font-medium transition-all duration-300 whitespace-nowrap ${activeTab === tabId
-                    ? 'bg-slate-900 text-white shadow-md'
-                    : 'bg-white text-slate-500 hover:bg-slate-100 border border-transparent hover:border-slate-200'
-                    }`}
-                >
-                  {tab}
-                </button>
-              )
-            })}
+            {[
+              { label: 'Home', id: 'home' },
+              { label: 'About', id: 'about' },
+              { label: 'Supplements & Tests', id: 'recommended-stack' }
+            ].map(tab => (
+              <button
+                key={tab.id}
+                onClick={() => handleTabClick(tab.id)}
+                className={`px-6 py-2.5 rounded-full text-sm font-medium transition-all duration-300 whitespace-nowrap cursor-pointer ${activeTab === tab.id
+                  ? 'bg-slate-900 text-white shadow-md'
+                  : 'bg-white text-slate-500 hover:bg-slate-100 border border-transparent hover:border-slate-200'
+                  }`}
+              >
+                {tab.label}
+              </button>
+            ))}
           </div>
         </div>
       </div>
 
       <div className="container mx-auto px-6 lg:px-8 max-w-6xl py-24 space-y-32">
 
-        {/* Services Grid (Replacing heavy banners) */}
+        {/* Services Grid (Commented out per request)
         <div>
           <div className="text-center mb-16">
             <h2 className="text-3xl font-semibold text-slate-900 mb-4 tracking-tight">Our Core Services</h2>
@@ -235,6 +241,7 @@ const DoctorProfile = () => {
             ))}
           </div>
         </div>
+        */}
 
         {/* Doctor Info Section */}
         <div id="about" className="pt-10 scroll-mt-32">
@@ -242,56 +249,52 @@ const DoctorProfile = () => {
 
             <div className="w-full lg:w-[55%]">
               <h2 className="text-4xl font-semibold text-slate-900 mb-3 tracking-tight">{doctor.name}</h2>
-              <p className="text-slate-400 text-sm font-medium tracking-wide uppercase mb-8">{doctor.specialty || 'Consultant Specialist'}</p>
+              <p className="text-slate-400 text-sm font-medium tracking-wide uppercase mb-8">
+                {doctor.specialty || 'Consultant Specialist'}{doctor.degree ? ` • ${doctor.degree}` : ''}
+              </p>
               <div className="prose prose-slate max-w-none">
-                <p className="text-slate-600 text-base leading-loose font-light text-justify">
+                <p className="text-slate-600 text-base leading-loose font-light whitespace-pre-line">
                   {doctor.bio || 'Experienced medical professional dedicated to providing the best care for patients. Committed to continuous learning and implementing the latest advancements in medical science to ensure optimal patient outcomes.'}
                 </p>
               </div>
             </div>
 
-            <div className="w-full lg:w-[45%]">
-              <div className="mb-12">
-                <h3 className="text-xs font-semibold text-slate-400 uppercase tracking-[0.2em] mb-6">Professional Certifications</h3>
-                <ul className="space-y-4">
-                  <li className="flex items-start pb-4 border-b border-slate-50 last:border-0">
-                    <CheckCircle2 className="w-5 h-5 mr-4 text-emerald-400 shrink-0 mt-0.5" strokeWidth={1.5} />
-                    <span className="text-slate-700 font-light">MBBS, MS (Obs & Gynae)</span>
-                  </li>
-                  <li className="flex items-start pb-4 border-b border-slate-50 last:border-0">
-                    <CheckCircle2 className="w-5 h-5 mr-4 text-emerald-400 shrink-0 mt-0.5" strokeWidth={1.5} />
-                    <span className="text-slate-700 font-light">DNB (Obs & Gynae)</span>
-                  </li>
-                  <li className="flex items-start pb-4 border-b border-slate-50 last:border-0">
-                    <CheckCircle2 className="w-5 h-5 mr-4 text-emerald-400 shrink-0 mt-0.5" strokeWidth={1.5} />
-                    <span className="text-slate-700 font-light">CIMP (Credentialed IMS Menopause Practitioner)</span>
-                  </li>
-                  <li className="flex items-start pb-4 border-b border-slate-50 last:border-0">
-                    <CheckCircle2 className="w-5 h-5 mr-4 text-emerald-400 shrink-0 mt-0.5" strokeWidth={1.5} />
-                    <span className="text-slate-700 font-light">FMAS (Fellowship in Minimal Access Surgery)</span>
-                  </li>
-                </ul>
-              </div>
+            {(certificationsList.length > 0 || achievementsList.length > 0) && (
+              <div className="w-full lg:w-[45%]">
+                {certificationsList.length > 0 && (
+                  <div className="mb-12">
+                    <h3 className="text-xs font-semibold text-slate-400 uppercase tracking-[0.2em] mb-6">Professional Certifications</h3>
+                    <ul className="space-y-4">
+                      {certificationsList.map((cert, idx) => (
+                        <li key={idx} className="flex items-start pb-4 border-b border-slate-50 last:border-0">
+                          <CheckCircle2 className="w-5 h-5 mr-4 text-emerald-400 shrink-0 mt-0.5" strokeWidth={1.5} />
+                          <span className="text-slate-700 font-light">{cert}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                )}
 
-              {achievementsList.length > 0 && (
-                <div>
-                  <h3 className="text-xs font-semibold text-slate-400 uppercase tracking-[0.2em] mb-6">Key Achievements</h3>
-                  <ul className="space-y-4">
-                    {achievementsList.map((achievement, idx) => (
-                      <li key={idx} className="flex items-start pb-4 border-b border-slate-50 last:border-0">
-                        <CheckCircle2 className="w-5 h-5 mr-4 text-emerald-400 shrink-0 mt-0.5" strokeWidth={1.5} />
-                        <span className="text-slate-700 font-light">{achievement}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              )}
-            </div>
+                {achievementsList.length > 0 && (
+                  <div>
+                    <h3 className="text-xs font-semibold text-slate-400 uppercase tracking-[0.2em] mb-6">Key Achievements</h3>
+                    <ul className="space-y-4">
+                      {achievementsList.map((achievement, idx) => (
+                        <li key={idx} className="flex items-start pb-4 border-b border-slate-50 last:border-0">
+                          <CheckCircle2 className="w-5 h-5 mr-4 text-emerald-400 shrink-0 mt-0.5" strokeWidth={1.5} />
+                          <span className="text-slate-700 font-light">{achievement}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                )}
+              </div>
+            )}
           </div>
         </div>
 
         {/* Products Section */}
-        <div className="pt-10">
+        <div id="recommended-stack" className="pt-10 scroll-mt-32">
           <div className="flex flex-col md:flex-row justify-between items-start md:items-end mb-12 gap-6">
             <div className="max-w-xl">
               <h2 className="text-3xl font-semibold text-slate-900 mb-4 tracking-tight">Supplements & Tests</h2>
@@ -326,10 +329,9 @@ const DoctorProfile = () => {
           )}
         </div>
 
-        {/* Center Details Section */}
+        {/* Center Details Section (Commented out per request)
         <div id="center-details" className="pt-10 scroll-mt-32">
           <div className="bg-slate-900 rounded-[3rem] p-10 lg:p-16 text-white flex flex-col lg:flex-row gap-16 relative overflow-hidden">
-            {/* Background Accent */}
             <div className="absolute top-0 right-0 w-64 h-64 bg-slate-800 rounded-full blur-3xl opacity-50 -translate-y-1/2 translate-x-1/2 pointer-events-none"></div>
 
             <div className="w-full lg:w-1/3 relative z-10">
@@ -375,6 +377,7 @@ const DoctorProfile = () => {
             </div>
           </div>
         </div>
+        */}
 
         {/* FAQ Section */}
         <div className="pt-10 pb-10">
