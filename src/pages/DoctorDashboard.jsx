@@ -58,10 +58,19 @@ const DoctorDashboard = () => {
           achievements: statsData.achievements || ''
         });
 
-        // Set recommendations
+        // Set recommendations (ignore empty/zero entries)
         if (statsData.recommended_products) {
-          setSelectedProducts(statsData.recommended_products.split(',').map(Number));
+          setSelectedProducts(
+            statsData.recommended_products
+              .split(',')
+              .map((n) => Number(n.trim()))
+              .filter((n) => n > 0)
+          );
+        } else {
+          setSelectedProducts([]);
         }
+      } else {
+        setEditMessage({ type: 'error', text: data.message || 'Failed to load dashboard details.' });
       }
       setLoading(false);
     } catch (err) {
@@ -131,7 +140,7 @@ const DoctorDashboard = () => {
   );
 
   return (
-    <div className="min-h-screen bg-[#faf9f6] pb-20">
+    <div className="min-h-screen bg-[#faf9f6] text-[#0a192f] pb-20">
       {/* Top Banner */}
       <div className="bg-black py-3">
         <div className="container mx-auto px-4 sm:px-6 max-w-7xl">
@@ -165,26 +174,26 @@ const DoctorDashboard = () => {
             </div>
             <div>
               <div className="flex flex-row items-center justify-center lg:justify-start gap-2.5 mb-1.5">
-                <h1 className="text-2xl sm:text-4xl font-black uppercase tracking-tighter text-black">{stats?.name}</h1>
+                <h1 className="text-2xl sm:text-4xl font-black uppercase tracking-tighter text-[#0a192f]">{stats?.name || doctor?.name || 'Partner Doctor'}</h1>
                 {Number(doctor?.is_verified) === 1 ? (
                   <FaCheckCircle className="text-primary text-base sm:text-xl shrink-0" />
                 ) : (
                   <FaClock className="text-yellow-500 text-base sm:text-xl shrink-0" />
                 )}
               </div>
-              <p className="text-[9px] sm:text-[10px] font-black uppercase tracking-[0.25em] text-stone-400">{doctor?.specialty || 'Nutrition Specialist'}</p>
+              <p className="text-[9px] sm:text-[10px] font-black uppercase tracking-[0.25em] text-stone-500">{stats?.specialty || doctor?.specialty || 'Nutrition Specialist'}</p>
             </div>
           </div>
 
           <div className="flex flex-row items-center gap-3 w-full sm:w-auto justify-center">
             <button
               onClick={copyToClipboard}
-              className={`flex-1 sm:flex-none px-6 sm:px-8 py-3 sm:py-4 rounded-xl sm:rounded-2xl font-black uppercase tracking-widest text-[9px] sm:text-[10px] flex items-center justify-center gap-2.5 transition-all cursor-pointer ${copied ? 'bg-primary text-white' : 'bg-[#f4f3ee] text-stone-850 hover:bg-[#eaeae2]'}`}
+              className={`flex-1 sm:flex-none px-6 sm:px-8 py-3 sm:py-4 rounded-xl sm:rounded-2xl font-black uppercase tracking-widest text-[9px] sm:text-[10px] flex items-center justify-center gap-2.5 transition-all cursor-pointer ${copied ? 'bg-[#b89047] text-white' : 'bg-[#f4f3ee] text-[#0a192f] border border-[#0a192f]/10 hover:bg-[#eaeae2]'}`}
             >
               {copied ? <FaCheckCircle /> : <FaCopy />}
               {copied ? 'Copied Link' : 'Referral Link'}
             </button>
-            <button onClick={handleLogout} className="p-3 sm:p-4 bg-[#f4f3ee] rounded-xl sm:rounded-2xl text-stone-400 hover:text-red-500 transition-colors cursor-pointer shrink-0">
+            <button onClick={handleLogout} className="p-3 sm:p-4 bg-[#f4f3ee] rounded-xl sm:rounded-2xl text-stone-500 hover:text-red-500 transition-colors cursor-pointer shrink-0">
               <FaSignOutAlt />
             </button>
           </div>
@@ -295,52 +304,52 @@ const DoctorDashboard = () => {
               <div className="space-y-4 sm:space-y-5">
                 <div className="grid grid-cols-2 gap-3 sm:gap-4">
                   <div className="space-y-1.5">
-                    <label className="text-[8px] sm:text-[9px] font-black uppercase tracking-widest text-stone-400">Full Name</label>
+                    <label className="text-[8px] sm:text-[9px] font-black uppercase tracking-widest text-stone-500">Full Name</label>
                     <input
                       type="text"
                       value={editFormData.name}
                       onChange={(e) => setEditFormData({ ...editFormData, name: e.target.value })}
-                      className="w-full bg-[#f4f3ee]/50 border border-transparent p-3 rounded-xl sm:rounded-2xl text-[11px] sm:text-xs font-bold focus:bg-white focus:border-primary transition-all outline-none"
+                      className="w-full bg-[#f4f3ee] border border-stone-200 text-stone-900 placeholder:text-stone-400 p-3 rounded-xl sm:rounded-2xl text-[11px] sm:text-xs font-bold focus:bg-white focus:border-primary transition-all outline-none"
                     />
                   </div>
                   <div className="space-y-1.5">
-                    <label className="text-[8px] sm:text-[9px] font-black uppercase tracking-widest text-stone-400">Specialty</label>
+                    <label className="text-[8px] sm:text-[9px] font-black uppercase tracking-widest text-stone-500">Specialty</label>
                     <input
                       type="text"
                       value={editFormData.specialty}
                       onChange={(e) => setEditFormData({ ...editFormData, specialty: e.target.value })}
-                      className="w-full bg-[#f4f3ee]/50 border border-transparent p-3 rounded-xl sm:rounded-2xl text-[11px] sm:text-xs font-bold focus:bg-white focus:border-primary transition-all outline-none"
+                      className="w-full bg-[#f4f3ee] border border-stone-200 text-stone-900 placeholder:text-stone-400 p-3 rounded-xl sm:rounded-2xl text-[11px] sm:text-xs font-bold focus:bg-white focus:border-primary transition-all outline-none"
                     />
                   </div>
                 </div>
 
                 <div className="space-y-1.5">
-                  <label className="text-[8px] sm:text-[9px] font-black uppercase tracking-widest text-stone-400">Age</label>
+                  <label className="text-[8px] sm:text-[9px] font-black uppercase tracking-widest text-stone-500">Age</label>
                   <input
                     type="number"
                     value={editFormData.age}
                     onChange={(e) => setEditFormData({ ...editFormData, age: e.target.value })}
-                    className="w-full bg-[#f4f3ee]/50 border border-transparent p-3 rounded-xl sm:rounded-2xl text-[11px] sm:text-xs font-bold focus:bg-white focus:border-primary transition-all outline-none"
+                    className="w-full bg-[#f4f3ee] border border-stone-200 text-stone-900 placeholder:text-stone-400 p-3 rounded-xl sm:rounded-2xl text-[11px] sm:text-xs font-bold focus:bg-white focus:border-primary transition-all outline-none"
                   />
                 </div>
 
                 <div className="space-y-1.5">
-                  <label className="text-[8px] sm:text-[9px] font-black uppercase tracking-widest text-stone-400">Key Achievements</label>
+                  <label className="text-[8px] sm:text-[9px] font-black uppercase tracking-widest text-stone-500">Key Achievements</label>
                   <textarea
                     value={editFormData.achievements}
                     onChange={(e) => setEditFormData({ ...editFormData, achievements: e.target.value })}
                     rows="2"
-                    className="w-full bg-[#f4f3ee]/50 border border-transparent p-3 rounded-xl sm:rounded-2xl text-[11px] sm:text-xs font-bold focus:bg-white focus:border-primary transition-all outline-none resize-none"
+                    className="w-full bg-[#f4f3ee] border border-stone-200 text-stone-900 placeholder:text-stone-400 p-3 rounded-xl sm:rounded-2xl text-[11px] sm:text-xs font-bold focus:bg-white focus:border-primary transition-all outline-none resize-none"
                   />
                 </div>
 
                 <div className="space-y-1.5">
-                  <label className="text-[8px] sm:text-[9px] font-black uppercase tracking-widest text-stone-400">Professional Bio</label>
+                  <label className="text-[8px] sm:text-[9px] font-black uppercase tracking-widest text-stone-500">Professional Bio</label>
                   <textarea
                     value={editFormData.bio}
                     onChange={(e) => setEditFormData({ ...editFormData, bio: e.target.value })}
                     rows="3"
-                    className="w-full bg-[#f4f3ee]/50 border border-transparent p-3 rounded-xl sm:rounded-2xl text-[11px] sm:text-xs font-bold focus:bg-white focus:border-primary transition-all outline-none resize-none"
+                    className="w-full bg-[#f4f3ee] border border-stone-200 text-stone-900 placeholder:text-stone-400 p-3 rounded-xl sm:rounded-2xl text-[11px] sm:text-xs font-bold focus:bg-white focus:border-primary transition-all outline-none resize-none"
                   />
                 </div>
               </div>
@@ -357,8 +366,11 @@ const DoctorDashboard = () => {
                 Select the products you want to feature on your public portfolio page.
               </p>
             </div>
-            <div className="px-4.5 py-2 sm:px-6 sm:py-3 bg-[#f4f3ee] rounded-full text-[8px] sm:text-[10px] font-black uppercase tracking-widest text-stone-500">
-              {selectedProducts.length} Items Selected
+            <div className="px-4.5 py-2 sm:px-6 sm:py-3 bg-[#f4f3ee] rounded-full text-[8px] sm:text-[10px] font-black uppercase tracking-widest text-stone-600">
+              {(allProducts.length > 0
+                ? selectedProducts.filter((id) => allProducts.some((p) => Number(p.id) === id))
+                : selectedProducts
+              ).length} Items Selected
             </div>
           </div>
 
@@ -402,15 +414,24 @@ const DoctorDashboard = () => {
         </div>
 
         {/* Global Save Action */}
-        <div className="flex justify-end mt-6 sm:mt-10">
+        <div className="flex flex-col sm:flex-row items-center justify-end gap-4 mt-6 sm:mt-10">
+          {editMessage.text && (
+            <div className={`px-5 py-3 rounded-xl text-[10px] font-bold tracking-widest uppercase ${editMessage.type === 'success' ? 'bg-green-50 text-green-800 border border-green-200' : 'bg-red-50 text-red-800 border border-red-200'}`}>
+              {editMessage.text}
+            </div>
+          )}
           <button
             onClick={async (e) => {
               e.preventDefault();
               setEditLoading(true);
+              setEditMessage({ type: '', text: '' });
               try {
+                const validSelected = allProducts.length > 0
+                  ? selectedProducts.filter((id) => allProducts.some((p) => Number(p.id) === id))
+                  : selectedProducts;
                 const payload = {
                   ...editFormData,
-                  recommended_products: selectedProducts.join(','),
+                  recommended_products: validSelected.join(','),
                   id: doctor.id
                 };
                 const res = await fetch(API_BASE_URL + 'api/doctor_update.php', {
@@ -422,8 +443,12 @@ const DoctorDashboard = () => {
                 if (data.status === 'success') {
                   setEditMessage({ type: 'success', text: 'Dashboard updated successfully!' });
                   setDoctor(data.data);
+                  setStats((prev) => (prev ? { ...prev, ...data.data } : data.data));
+                  setSelectedProducts(validSelected);
                   localStorage.setItem('doctor_user', JSON.stringify(data.data));
                   setTimeout(() => setEditMessage({ type: '', text: '' }), 3000);
+                } else {
+                  setEditMessage({ type: 'error', text: data.message || 'Failed to save changes' });
                 }
               } catch (err) {
                 setEditMessage({ type: 'error', text: 'Connection failed' });
