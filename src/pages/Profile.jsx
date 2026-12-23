@@ -176,6 +176,16 @@ const Profile = () => {
                               <span className="px-4 py-2 rounded-xl text-[10px] font-black uppercase tracking-widest bg-yellow-50 text-yellow-700 border border-yellow-200">
                                 {order.status}
                               </span>
+                              {order.invoice_url && (
+                                <a
+                                  href={order.invoice_url}
+                                  target="_blank"
+                                  rel="noopener noreferrer"
+                                  className="px-4 py-2 rounded-xl text-[10px] font-black uppercase tracking-widest bg-black text-white hover:bg-[#b89047] transition-colors"
+                                >
+                                  Invoice
+                                </a>
+                              )}
                             </div>
                           </div>
 

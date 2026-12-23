@@ -20,6 +20,8 @@ const Checkout = () => {
   const [isSuccess, setIsSuccess] = useState(false);
   const [placedOrderId, setPlacedOrderId] = useState(null);
   const [paymentTotal, setPaymentTotal] = useState(0);
+  const [invoiceUrl, setInvoiceUrl] = useState("");
+  const [invoiceEmailSent, setInvoiceEmailSent] = useState(false);
 
   // Payment State
   const [paymentMethod, setPaymentMethod] = useState("ONLINE");
@@ -107,8 +109,34 @@ const Checkout = () => {
             name: "Biohacker's",
             description: "Premium Marketplace Checkout",
             order_id: data.razorpay_order_id,
-            handler: function (response) {
+            handler: async function (response) {
               console.log("Payment ID:", response.razorpay_payment_id);
+              try {
+                const verifyRes = await fetch(
+                  API_BASE_URL + "api/verify_payment.php",
+                  {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({
+                      order_id: data.order_id,
+                      razorpay_order_id:
+                        response.razorpay_order_id || data.razorpay_order_id,
+                      razorpay_payment_id: response.razorpay_payment_id,
+                      razorpay_signature: response.razorpay_signature,
+                    }),
+                  }
+                );
+                const verifyData = await verifyRes.json();
+                if (verifyData.status === "success") {
+                  setInvoiceUrl(verifyData.invoice_url || data.invoice_url || "");
+                  setInvoiceEmailSent(Boolean(verifyData.invoice_email_sent));
+                } else {
+                  setInvoiceUrl(data.invoice_url || "");
+                }
+              } catch (verifyErr) {
+                console.error("Payment verify error:", verifyErr);
+                setInvoiceUrl(data.invoice_url || "");
+              }
               setPlacedOrderId(data.order_id);
               setIsSuccess(true);
               setPaymentTotal(finalTotal);
@@ -148,6 +176,8 @@ const Checkout = () => {
           rzp.open();
         } else {
           setPlacedOrderId(data.order_id);
+          setInvoiceUrl(data.invoice_url || "");
+          setInvoiceEmailSent(Boolean(data.invoice_email_sent));
           setIsSuccess(true);
           setPaymentTotal(finalTotal);
           clearCart();
@@ -315,10 +345,22 @@ const Checkout = () => {
           </div>
 
           <div className="text-center text-[11px] text-stone-400 font-medium">
-            A confirmation receipt and order updates will be sent to your email.
+            {invoiceEmailSent
+              ? `Order confirmation and invoice sent to ${formData.email}.`
+              : `Your invoice for ${formData.email} is ready below.`}
           </div>
 
           <div className="flex flex-col sm:flex-row gap-4 justify-center pt-2">
+            {invoiceUrl && (
+              <a
+                href={invoiceUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="bg-[#b89047] hover:bg-[#9c7838] text-white font-extrabold uppercase tracking-widest text-[10px] py-4 px-8 rounded-2xl shadow-lg transition-all cursor-pointer inline-flex items-center justify-center"
+              >
+                View / Download Invoice
+              </a>
+            )}
             <button
               onClick={() => navigate("/")}
               className="bg-black hover:bg-emerald-700 text-white font-extrabold uppercase tracking-widest text-[10px] py-4 px-8 rounded-2xl shadow-xl shadow-stone-200 transition-all cursor-pointer"
