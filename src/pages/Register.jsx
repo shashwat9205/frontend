@@ -1,10 +1,17 @@
 import { API_BASE_URL } from '../config';
 import { useState, useEffect } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
+import {
+  normalizePhoneDigits,
+  sendWidgetOtp,
+  verifyWidgetOtp,
+  retryWidgetOtp,
+} from '../utils/msg91Widget';
 
 const Register = () => {
   const [formData, setFormData] = useState({ name: '', email: '', password: '', phone: '', otp: '' });
   const [otpSent, setOtpSent] = useState(false);
+  const [reqId, setReqId] = useState('');
   const [resendTimer, setResendTimer] = useState(0);
   const [infoMessage, setInfoMessage] = useState('');
   const [error, setError] = useState('');
@@ -22,14 +29,6 @@ const Register = () => {
     setFormData({ ...formData, [e.target.name]: e.target.value });
   };
 
-  const formatPhoneForApi = (raw) => {
-    const trimmed = raw.replace(/[\s()-]/g, '');
-    if (trimmed.startsWith('+')) return trimmed;
-    const digits = trimmed.replace(/\D/g, '');
-    if (digits.length === 10) return `+91${digits}`;
-    return `+${digits}`;
-  };
-
   const handleSendOtp = async (e) => {
     e.preventDefault();
     if (!formData.name || !formData.email || !formData.password || !formData.phone) {
@@ -37,43 +36,42 @@ const Register = () => {
       return;
     }
 
-    const digits = formData.phone.replace(/\D/g, '');
-    if (digits.length < 10 || digits.length > 15) {
+    const digits = normalizePhoneDigits(formData.phone, '+91');
+    if (!digits) {
       setError('Please enter a valid 10-digit mobile number (e.g. 9876543210 or +919876543210).');
       return;
     }
 
-    const formattedPhone = formatPhoneForApi(formData.phone);
     setOtpLoading(true);
     setError('');
     setInfoMessage('');
 
     try {
-      const response = await fetch(API_BASE_URL + 'api/auth.php', {
+      // Check email availability before sending SMS OTP
+      const checkRes = await fetch(API_BASE_URL + 'api/auth.php', {
         method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-        },
+        headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
-          email: formData.email,
-          phone: formattedPhone,
-          action: 'send_otp',
+          action: 'check_register_availability',
+          email: formData.email.trim(),
         }),
       });
-
-      const data = await response.json();
-
-      if (data.status === 'success') {
-        setFormData((prev) => ({ ...prev, phone: data.phone || formattedPhone }));
-        setOtpSent(true);
-        setResendTimer(30);
-        setInfoMessage(data.message || 'OTP sent successfully! Please check your phone.');
-      } else {
-        setError(data.message || 'Failed to send OTP.');
+      const checkData = await checkRes.json();
+      if (checkData.status !== 'success') {
+        setError(checkData.message || 'This email is already registered.');
+        setOtpLoading(false);
+        return;
       }
+
+      const result = await sendWidgetOtp(digits);
+      setFormData((prev) => ({ ...prev, phone: `+${digits}` }));
+      setReqId(result.reqId || '');
+      setOtpSent(true);
+      setResendTimer(15);
+      setInfoMessage(`OTP sent to +${digits}. Please check your SMS.`);
     } catch (err) {
       console.error('Send OTP error:', err);
-      setError('Failed to connect to the server.');
+      setError(err.message || 'Failed to send OTP.');
     } finally {
       setOtpLoading(false);
     }
@@ -86,24 +84,12 @@ const Register = () => {
     setInfoMessage('');
 
     try {
-      const response = await fetch(API_BASE_URL + 'api/auth.php', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          action: 'resend_otp',
-          phone: formatPhoneForApi(formData.phone),
-        }),
-      });
-      const data = await response.json();
-      if (data.status === 'success') {
-        setResendTimer(30);
-        setInfoMessage(data.message || 'OTP resent successfully.');
-      } else {
-        setError(data.message || 'Failed to resend OTP.');
-      }
+      await retryWidgetOtp(reqId, '11');
+      setResendTimer(15);
+      setInfoMessage(`OTP resent to ${formData.phone}.`);
     } catch (err) {
       console.error('Resend OTP error:', err);
-      setError('Failed to connect to the server.');
+      setError(err.message || 'Failed to resend OTP.');
     } finally {
       setOtpLoading(false);
     }
@@ -120,15 +106,17 @@ const Register = () => {
     setError('');
 
     try {
+      const { accessToken } = await verifyWidgetOtp(formData.otp, reqId);
+
       const response = await fetch(API_BASE_URL + 'api/auth.php', {
         method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-        },
+        headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
-          ...formData,
-          phone: formatPhoneForApi(formData.phone),
-          action: 'register',
+          action: 'widget_register',
+          name: formData.name.trim(),
+          email: formData.email.trim(),
+          password: formData.password,
+          access_token: accessToken,
         }),
       });
 
@@ -143,7 +131,7 @@ const Register = () => {
       }
     } catch (err) {
       console.error('Registration error:', err);
-      setError('Failed to connect to the server.');
+      setError(err.message || 'Failed to verify OTP.');
     } finally {
       setLoading(false);
     }
@@ -171,6 +159,8 @@ const Register = () => {
               {infoMessage}
             </div>
           )}
+
+          <div id="msg91-captcha-container" className="mb-2" />
 
           <form onSubmit={handleSubmit} className="space-y-6">
             <div className="space-y-2">
@@ -263,8 +253,8 @@ const Register = () => {
                     value={formData.otp}
                     onChange={handleChange}
                     required
-                    placeholder="Enter OTP code"
-                    maxLength={6}
+                    placeholder="Enter OTP"
+                    maxLength={8}
                     className="w-full bg-white border text-black border-gray-200 p-4 rounded-xl outline-none focus:border-primary transition-all text-sm font-bold text-center tracking-widest"
                   />
                 </div>

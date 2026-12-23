@@ -1,6 +1,12 @@
 import { API_BASE_URL } from '../config';
 import { useState, useEffect } from 'react';
 import { useNavigate, Link, useLocation } from 'react-router-dom';
+import {
+  normalizePhoneDigits,
+  sendWidgetOtp,
+  verifyWidgetOtp,
+  retryWidgetOtp,
+} from '../utils/msg91Widget';
 
 const Login = () => {
   const [loginMode, setLoginMode] = useState('otp'); // 'otp' | 'password'
@@ -10,6 +16,7 @@ const Login = () => {
   const [countryCode, setCountryCode] = useState('+91');
   const [phoneInput, setPhoneInput] = useState('');
   const [normalizedPhone, setNormalizedPhone] = useState('');
+  const [reqId, setReqId] = useState('');
   const [otp, setOtp] = useState('');
   const [otpStep, setOtpStep] = useState('phone'); // 'phone' | 'verify' | 'complete_profile'
   const [resendTimer, setResendTimer] = useState(0);
@@ -40,50 +47,32 @@ const Login = () => {
     navigate(redirect || '/');
   };
 
-  const buildFullPhone = () => {
-    const cleaned = phoneInput.replace(/[\s()-]/g, '');
-    if (cleaned.startsWith('+')) return cleaned;
-    const digits = cleaned.replace(/\D/g, '');
-    if (digits.length === 10) return `${countryCode}${digits}`;
-    return `+${digits}`;
-  };
-
   const handleChange = (e) => {
     setFormData({ ...formData, [e.target.name]: e.target.value });
   };
 
   const handleSendLoginOtp = async (e) => {
     e.preventDefault();
-    const digitsOnly = phoneInput.replace(/\D/g, '');
-    if (digitsOnly.length < 10) {
+    const digits = normalizePhoneDigits(phoneInput, countryCode);
+    if (!digits) {
       setError('Please enter a valid 10-digit mobile number.');
       return;
     }
 
-    const fullPhone = buildFullPhone();
     setLoading(true);
     setError('');
     setInfoMessage('');
 
     try {
-      const response = await fetch(API_BASE_URL + 'api/auth.php', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ action: 'send_login_otp', phone: fullPhone }),
-      });
-      const data = await response.json();
-
-      if (data.status === 'success') {
-        setNormalizedPhone(data.phone || fullPhone);
-        setOtpStep('verify');
-        setResendTimer(30);
-        setInfoMessage(data.message || `OTP sent to ${data.phone || fullPhone}`);
-      } else {
-        setError(data.message || 'Failed to send OTP.');
-      }
+      const result = await sendWidgetOtp(digits);
+      setNormalizedPhone(`+${digits}`);
+      setReqId(result.reqId || '');
+      setOtpStep('verify');
+      setResendTimer(15);
+      setInfoMessage(`OTP sent to +${digits}. Please check your SMS.`);
     } catch (err) {
       console.error('Send login OTP error:', err);
-      setError('Failed to connect to the server.');
+      setError(err.message || 'Failed to send OTP.');
     } finally {
       setLoading(false);
     }
@@ -96,24 +85,12 @@ const Login = () => {
     setInfoMessage('');
 
     try {
-      const response = await fetch(API_BASE_URL + 'api/auth.php', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          action: 'resend_otp',
-          phone: normalizedPhone || buildFullPhone(),
-        }),
-      });
-      const data = await response.json();
-      if (data.status === 'success') {
-        setResendTimer(30);
-        setInfoMessage(data.message || 'OTP resent successfully.');
-      } else {
-        setError(data.message || 'Could not resend OTP.');
-      }
+      await retryWidgetOtp(reqId, '11');
+      setResendTimer(15);
+      setInfoMessage(`OTP resent to ${normalizedPhone}.`);
     } catch (err) {
       console.error('Resend OTP error:', err);
-      setError('Failed to connect to the server.');
+      setError(err.message || 'Could not resend OTP.');
     } finally {
       setLoading(false);
     }
@@ -131,13 +108,14 @@ const Login = () => {
     setInfoMessage('');
 
     try {
+      const { accessToken } = await verifyWidgetOtp(otp, reqId);
+
       const response = await fetch(API_BASE_URL + 'api/auth.php', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
-          action: 'verify_login_otp',
-          phone: normalizedPhone || buildFullPhone(),
-          otp: otp.trim(),
+          action: 'widget_login',
+          access_token: accessToken,
         }),
       });
       const data = await response.json();
@@ -150,11 +128,11 @@ const Login = () => {
         setOtpStep('complete_profile');
         setInfoMessage(data.message || 'Mobile verified! Add your name and email to continue.');
       } else {
-        setError(data.message || 'Invalid or expired OTP.');
+        setError(data.message || 'Login verification failed.');
       }
     } catch (err) {
       console.error('Verify login OTP error:', err);
-      setError('Failed to connect to the server.');
+      setError(err.message || 'Invalid or expired OTP.');
     } finally {
       setLoading(false);
     }
@@ -278,6 +256,8 @@ const Login = () => {
 
           {loginMode === 'otp' ? (
             <>
+              <div id="msg91-captcha-container" className="mb-2" />
+
               {otpStep === 'phone' && (
                 <form onSubmit={handleSendLoginOtp} className="space-y-6">
                   <div className="space-y-2">
@@ -340,7 +320,7 @@ const Login = () => {
                       value={otp}
                       onChange={(e) => setOtp(e.target.value)}
                       placeholder="Enter OTP"
-                      maxLength={6}
+                      maxLength={8}
                       required
                       className="w-full bg-white border text-black border-gray-200 p-4 rounded-xl outline-none focus:border-primary transition-all text-base font-black text-center tracking-[0.35em]"
                     />
