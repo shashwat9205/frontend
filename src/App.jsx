@@ -2,7 +2,10 @@
 // eslint-disable-next-line no-unused-vars
 import React, { useEffect } from 'react';
 import { BrowserRouter as Router, Routes, Route, useLocation } from 'react-router-dom';
+import Lenis from 'lenis';
+import 'lenis/dist/lenis.css';
 import Navbar from './components/Navbar';
+import AnnouncementBar from './components/AnnouncementBar';
 import Footer from './components/Footer';
 import Home from './pages/Home';
 import Shop from './pages/Shop';
@@ -46,49 +49,79 @@ const ReferralTracker = () => {
   return null;
 };
 
+const AppShell = () => {
+  useEffect(() => {
+    const lenis = new Lenis({
+      duration: 1.15,
+      easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+      smoothWheel: true,
+      touchMultiplier: 1.4,
+    });
+    window.__lenis = lenis;
+
+    let rafId = 0;
+    const raf = (time) => {
+      lenis.raf(time);
+      rafId = requestAnimationFrame(raf);
+    };
+    rafId = requestAnimationFrame(raf);
+
+    return () => {
+      cancelAnimationFrame(rafId);
+      lenis.destroy();
+      if (window.__lenis === lenis) {
+        delete window.__lenis;
+      }
+    };
+  }, []);
+
+  return (
+    <div className="min-h-screen bg-[#F7F5F0] flex flex-col w-full">
+      <header className="sticky top-0 left-0 right-0 z-50">
+        <AnnouncementBar />
+        <Navbar />
+      </header>
+
+      <main className="flex-1 flex flex-col w-full md:pb-0">
+        <Routes>
+          <Route path="/" element={<Home />} />
+          <Route path="/shop" element={<Shop />} />
+          <Route path="/product/:slug" element={<ProductDetail />} />
+          <Route path="/cart" element={<Cart />} />
+          <Route path="/checkout" element={<Checkout />} />
+          <Route path="/profile" element={<Profile />} />
+          <Route path="/about" element={<About />} />
+          <Route path="/contact" element={<Contact />} />
+          <Route path="/login" element={<Login />} />
+          <Route path="/register" element={<Register />} />
+          <Route path="/doctor/join" element={<DoctorJoin />} />
+          <Route path="/doctor/login" element={<DoctorLogin />} />
+          <Route path="/doctor/dashboard" element={<DoctorDashboard />} />
+          <Route path="/dr/:referralCode" element={<DoctorProfile />} />
+          <Route path="/blog" element={<Blog />} />
+          <Route path="/blog/:id" element={<BlogPost />} />
+          <Route path="/wishlist" element={<Wishlist />} />
+          <Route path="/science" element={<Science />} />
+          <Route path="/longevity-programs" element={<LongevityPrograms />} />
+          <Route path="/quiz" element={<BiohackingQuiz />} />
+        </Routes>
+      </main>
+
+      <Footer />
+      <Chatbot />
+      <MobileBottomNav />
+    </div>
+  );
+};
+
 function App() {
   return (
     <CartProvider>
       <WishlistProvider>
         <Router>
-          <ScrollToTop/>
+          <ScrollToTop />
           <ReferralTracker />
-          <div className="min-h-screen bg-white flex flex-col w-full">
-        {/* Fixed Header Group */}
-        <header className="fixed top-0 left-0 w-full z-1000">
-          {/* <AnnouncementBar /> */}
-          <Navbar />
-        </header>
-        
-        <main className="flex-1 flex flex-col w-full pt-[50px] md:pt-[80px]  md:pb-0">
-          <Routes>
-            <Route path="/" element={<Home />} />
-            <Route path="/shop" element={<Shop />} />
-            <Route path="/product/:slug" element={<ProductDetail />} />
-            <Route path="/cart" element={<Cart />} />
-            <Route path="/checkout" element={<Checkout />} />
-            <Route path="/profile" element={<Profile />} />
-            <Route path="/about" element={<About />} />
-            <Route path="/contact" element={<Contact />} />
-            <Route path="/login" element={<Login />} />
-            <Route path="/register" element={<Register />} />
-            <Route path="/doctor/join" element={<DoctorJoin />} />
-            <Route path="/doctor/login" element={<DoctorLogin />} />
-            <Route path="/doctor/dashboard" element={<DoctorDashboard />} />
-            <Route path="/dr/:referralCode" element={<DoctorProfile />} />
-            <Route path="/blog" element={<Blog />} />
-            <Route path="/blog/:id" element={<BlogPost />} />
-            <Route path="/wishlist" element={<Wishlist />} />
-            <Route path="/science" element={<Science />} />
-            <Route path="/longevity-programs" element={<LongevityPrograms />} />
-            <Route path="/quiz" element={<BiohackingQuiz />} />
-          </Routes>
-        </main>
-        
-          <Footer />
-           <Chatbot />
-           <MobileBottomNav />
-        </div>
+          <AppShell />
         </Router>
       </WishlistProvider>
     </CartProvider>

@@ -1,12 +1,14 @@
-/* eslint-disable no-unused-vars */
 // src/components/Footer.jsx
-import React, { useEffect, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { FaInstagram, FaFacebookF, FaTwitter, FaYoutube } from 'react-icons/fa';
+import { ArrowRight, Check } from 'lucide-react';
 import { API_BASE_URL } from '../config';
 
 const Footer = () => {
   const [categories, setCategories] = useState([]);
+  const [email, setEmail] = useState('');
+  const [subscribed, setSubscribed] = useState(false);
 
   useEffect(() => {
     fetch(`${API_BASE_URL}api/categories.php`)
@@ -19,41 +21,53 @@ const Footer = () => {
       .catch((err) => console.error('Error fetching footer categories:', err));
   }, []);
 
+  const handleSubscribe = (e) => {
+    e.preventDefault();
+    if (!email.trim()) return;
+    setSubscribed(true);
+    setEmail('');
+  };
+
   return (
-    <footer className="bg-black text-foreground py-10 border-t border-border">
-      <div className="container mx-auto px-6 max-w-7xl">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-16">
+    <footer className="bg-[#EEF3FA] text-[#111827] pt-16 pb-10 border-t border-[#D8E3F2]">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 lg:gap-12 pb-14 border-b border-[#D8E3F2]">
           {/* Brand Column */}
-          <div className="space-y-6">
-            <div className="text-2xl tracking-tight flex items-center">
-              <span className="text-white font-bold font-sans tracking-widest uppercase">BIOHACKER'S</span>
-              <span className="text-primary font-sans font-light ml-1.5 tracking-wider uppercase">FUEL</span>
-            </div>
-            <p className="text-stone-300 text-xs leading-relaxed font-medium max-w-xs">
-              Futuristic longevity and cellular optimization formulations. Premium, lab-tested protocols for upgrading human performance.
+          <div className="lg:col-span-4 space-y-5">
+            <Link to="/" className="inline-flex items-center text-xl tracking-[0.16em] no-underline">
+              <span className="text-[#111827] font-semibold uppercase">BIOHACKER&apos;S</span>
+              <span className="text-[#1E50A2] font-light ml-1.5 uppercase">FUEL</span>
+            </Link>
+            <p className="text-[#4B5563] text-xs sm:text-sm leading-relaxed max-w-sm font-normal">
+              Precision liposomal nutrition and board-led cellular longevity protocols designed for modern daily vitality.
             </p>
-            <div className="flex gap-4">
-              <a href="#" className="w-9 h-9 rounded-full border border-border flex items-center justify-center hover:bg-primary hover:text-background hover:border-primary transition-all duration-350 cursor-pointer">
-                <FaInstagram size={15} />
-              </a>
-              <a href="#" className="w-9 h-9 rounded-full border border-border flex items-center justify-center hover:bg-primary hover:text-background hover:border-primary transition-all duration-350 cursor-pointer">
-                <FaFacebookF size={15} />
-              </a>
-              <a href="#" className="w-9 h-9 rounded-full border border-border flex items-center justify-center hover:bg-primary hover:text-background hover:border-primary transition-all duration-350 cursor-pointer">
-                <FaTwitter size={15} />
-              </a>
-              <a href="#" className="w-9 h-9 rounded-full border border-border flex items-center justify-center hover:bg-primary hover:text-background hover:border-primary transition-all duration-350 cursor-pointer">
-                <FaYoutube size={15} />
-              </a>
+            <div className="flex gap-3 pt-1">
+              {[
+                { icon: <FaInstagram size={14} />, label: 'Instagram' },
+                { icon: <FaFacebookF size={14} />, label: 'Facebook' },
+                { icon: <FaTwitter size={14} />, label: 'Twitter' },
+                { icon: <FaYoutube size={14} />, label: 'YouTube' },
+              ].map((social) => (
+                <a
+                  key={social.label}
+                  href="#"
+                  aria-label={social.label}
+                  className="w-9 h-9 rounded-full bg-white border border-[#D4E0F0] text-[#1E50A2] flex items-center justify-center hover:bg-[#1E50A2] hover:text-white hover:border-[#1E50A2] transition-all duration-300 shadow-2xs"
+                >
+                  {social.icon}
+                </a>
+              ))}
             </div>
           </div>
 
-          {/* Shop Categories Column (Dynamic from Admin Panel) */}
-          <div>
-            <h4 className="font-sans text-xs font-bold text-primary mb-6 uppercase tracking-wider">Shop Categories</h4>
-            <ul className="space-y-4 text-xs font-bold uppercase tracking-wider">
+          {/* Categories Column (Dynamic) */}
+          <div className="lg:col-span-2">
+            <h4 className="font-sans text-[10px] font-bold text-[#1E50A2] mb-5 uppercase tracking-[0.22em]">
+              Formulations
+            </h4>
+            <ul className="space-y-3 text-xs font-medium">
               <li>
-                <Link to="/shop" className="text-stone-300 hover:text-primary transition-all no-underline">
+                <Link to="/shop" className="text-[#4B5563] hover:text-[#1E50A2] transition-colors no-underline">
                   All Products
                 </Link>
               </li>
@@ -61,7 +75,7 @@ const Footer = () => {
                 <li key={cat.id || cat.name}>
                   <Link
                     to={`/shop?category=${encodeURIComponent(cat.name)}`}
-                    className="text-stone-300 hover:text-primary transition-all no-underline"
+                    className="text-[#4B5563] hover:text-[#1E50A2] transition-colors no-underline"
                   >
                     {cat.name}
                   </Link>
@@ -70,50 +84,100 @@ const Footer = () => {
             </ul>
           </div>
 
-          {/* Support & Resources Column */}
-          <div>
-            <h4 className="font-sans text-xs font-bold text-primary mb-6 uppercase tracking-wider">Longevity Center</h4>
-            <ul className="space-y-4 text-xs font-bold uppercase tracking-wider">
-              <li><Link to="/science" className="text-stone-300 hover:text-primary transition-all no-underline">Science Hub</Link></li>
-              <li><Link to="/longevity-programs" className="text-stone-300 hover:text-primary transition-all no-underline">Longevity Programs</Link></li>
-              <li><Link to="/quiz" className="text-stone-300 hover:text-primary transition-all no-underline">Biohacking Quiz</Link></li>
-              <li><Link to="/doctor/join" className="text-stone-300 hover:text-primary transition-all no-underline">Partner Clinics</Link></li>
-              <li><Link to="/contact" className="text-stone-300 hover:text-primary transition-all no-underline">Contact Us</Link></li>
+          {/* Explore Column */}
+          <div className="lg:col-span-2">
+            <h4 className="font-sans text-[10px] font-bold text-[#1E50A2] mb-5 uppercase tracking-[0.22em]">
+              Longevity Hub
+            </h4>
+            <ul className="space-y-3 text-xs font-medium">
+              <li>
+                <Link to="/science" className="text-[#4B5563] hover:text-[#1E50A2] transition-colors no-underline">
+                  Science Hub
+                </Link>
+              </li>
+              <li>
+                <Link to="/longevity-programs" className="text-[#4B5563] hover:text-[#1E50A2] transition-colors no-underline">
+                  365 &amp; 30 Programs
+                </Link>
+              </li>
+              <li>
+                <Link to="/quiz" className="text-[#4B5563] hover:text-[#1E50A2] transition-colors no-underline">
+                  Longevity Score Quiz
+                </Link>
+              </li>
+              <li>
+                <Link to="/doctor/join" className="text-[#4B5563] hover:text-[#1E50A2] transition-colors no-underline">
+                  Partner Clinics
+                </Link>
+              </li>
+              <li>
+                <Link to="/about" className="text-[#4B5563] hover:text-[#1E50A2] transition-colors no-underline">
+                  About Us
+                </Link>
+              </li>
+              <li>
+                <Link to="/contact" className="text-[#4B5563] hover:text-[#1E50A2] transition-colors no-underline">
+                  Contact
+                </Link>
+              </li>
             </ul>
           </div>
 
           {/* Newsletter Column */}
-          <div className="space-y-6">
-            <div>
-              <h4 className="font-sans text-xs font-bold text-primary mb-3 uppercase tracking-wider">Upgrade Protocol</h4>
-              <p className="text-stone-300 text-xs leading-relaxed font-medium">Subscribe for early access to advanced molecular formulas, clinical trials, and biohacking articles.</p>
-            </div>
-            <div className="flex flex-col gap-3">
+          <div className="lg:col-span-4 space-y-4">
+            <h4 className="font-sans text-[10px] font-bold text-[#1E50A2] uppercase tracking-[0.22em]">
+              Research Dispatches
+            </h4>
+            <p className="text-[#4B5563] text-xs leading-relaxed">
+              Receive molecular formulation updates, clinical insights, and early access to new releases.
+            </p>
+            <form onSubmit={handleSubscribe} className="flex flex-col sm:flex-row gap-2.5 pt-1">
               <input
                 type="email"
-                placeholder="EMAIL ADDRESS"
-                className="w-full bg-secondary border border-border p-3.5 rounded-xl outline-none focus:border-primary transition-all text-white text-xs placeholder:text-gray-500 font-bold"
+                value={email}
+                onChange={(e) => {
+                  setEmail(e.target.value);
+                  if (subscribed) setSubscribed(false);
+                }}
+                placeholder="Enter your email"
+                required
+                className="flex-1 bg-white border border-[#D4E0F0] focus:border-[#1E50A2] px-4 py-3 rounded-full outline-none text-xs text-[#111827] placeholder:text-[#94A3B8] transition-colors"
               />
-              <button className="w-full bg-primary hover:opacity-90 text-background py-3.5 rounded-xl font-bold uppercase tracking-wider text-[10px] shadow-lg transition-all active:scale-95 cursor-pointer">
-                Initialize Protocol
+              <button
+                type="submit"
+                className="bg-[#1E50A2] hover:bg-[#163C7D] text-white px-6 py-3 rounded-full font-semibold uppercase tracking-[0.18em] text-[10px] inline-flex items-center justify-center gap-1.5 transition-all cursor-pointer shrink-0 shadow-sm"
+              >
+                {subscribed ? (
+                  <>
+                    <Check size={13} /> Joined
+                  </>
+                ) : (
+                  <>
+                    Join <ArrowRight size={13} />
+                  </>
+                )}
               </button>
-            </div>
+            </form>
+            {subscribed && (
+              <p className="text-[11px] font-medium text-[#1E50A2]">
+                Thank you for subscribing to Biohacker&apos;s Fuel dispatches.
+              </p>
+            )}
           </div>
         </div>
 
-        {/* Bottom Bar */}
-        <div className="pt-10 border-t border-border flex flex-col md:flex-row justify-between items-center gap-8 text-stone-400 font-bold text-[10px] tracking-widest uppercase">
+        {/* Bottom Copyright Bar */}
+        <div className="pt-8 flex flex-col md:flex-row justify-between items-center gap-4 text-[#64748B] text-[10px] font-semibold uppercase tracking-[0.18em]">
+          <p>&copy; 2026 Biohacker&apos;s Fuel. All rights reserved.</p>
           <p>
-            &copy; 2026 BIOHACKER'S FUEL. ALL RIGHTS RESERVED.
+            Developed by{' '}
+            <a
+              href="https://hrntechsolutions.com/"
+              className="text-[#1E50A2] hover:underline no-underline"
+            >
+              HRN Tech Solutions
+            </a>
           </p>
-          <p>
-            Developed by <a href="https://hrntechsolutions.com/" className='text-primary hover:text-white transition-all duration-300 cursor-pointer no-underline'>HRN TECH SOLUTIONS</a>
-          </p>
-          <div className="flex gap-6 opacity-60 items-center hover:opacity-100 transition-all duration-300 cursor-pointer ">
-            <img src="https://cdn.brandfetch.io/idhem73aId/theme/light/logo.svg?c=1bxid64Mup7aczewSAYMX&t=1679062244003" alt="Visa" className="h-5 hover:grayscale-0 transition-all" />
-            <img src="https://cdn.brandfetch.io/idFw8DodCr/theme/dark/symbol.svg?c=1bxid64Mup7aczewSAYMX&t=1721117489739" alt="Mastercard" className="h-5 hover:grayscale-0 transition-all" />
-            <img src="https://cdn.brandfetch.io/id-Wd4a4TS/theme/dark/id31tBizMM.svg?c=1bxid64Mup7aczewSAYMX&t=1727787879793" alt="PayPal" className="h-4 hover:grayscale-0 transition-all" />
-          </div>
         </div>
       </div>
     </footer>

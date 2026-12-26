@@ -1,20 +1,16 @@
-import { API_BASE_URL } from '../config';
 // src/components/MobileBottomNav.jsx
-// eslint-disable-next-line no-unused-vars
-import React, { useState, useEffect, useRef } from 'react';
-import { Link, useLocation, useNavigate } from 'react-router-dom';
+import { API_BASE_URL } from '../config';
+import { useState, useEffect, useRef } from 'react';
+import { Link, useLocation } from 'react-router-dom';
 import { Home, Search, Heart, ShoppingBag, User, X } from 'lucide-react';
 import { useCart } from '../context/CartContext';
 import { useWishlist } from '../context/WishlistContext';
 
 const MobileBottomNav = () => {
   const location = useLocation();
-  // eslint-disable-next-line no-unused-vars
-  const navigate = useNavigate();
   const { cart } = useCart();
   const { wishlist } = useWishlist();
 
-  // Search overlay state
   const [isSearchOpen, setIsSearchOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState('');
   const [searchResults, setSearchResults] = useState([]);
@@ -22,41 +18,36 @@ const MobileBottomNav = () => {
   const searchInputRef = useRef(null);
 
   const activeBrand = localStorage.getItem('activeBrand') || 'Brand 1';
-
-  // Dynamic calculations for cart and wishlist bubbles
-  const cartCount = cart ? cart.reduce((total, item) => total + item.quantity, 0) : 0;
+  const cartCount = cart ? cart.reduce((total, item) => total + (item.quantity || item.qty || 1), 0) : 0;
   const wishlistCount = wishlist ? wishlist.length : 0;
 
-  // Debounced search fetch
   useEffect(() => {
-    if (!isSearchOpen) return;
+    if (!isSearchOpen) return undefined;
 
     const delayDebounceFn = setTimeout(() => {
       if (searchQuery.trim().length > 1) {
         setIsSearching(true);
-        fetch(`${API_BASE_URL}api/products.php?brand=${encodeURIComponent(activeBrand)}&search=${encodeURIComponent(searchQuery)}`)
-          .then(res => res.json())
-          .then(data => {
+        fetch(
+          `${API_BASE_URL}api/products.php?brand=${encodeURIComponent(activeBrand)}&search=${encodeURIComponent(searchQuery)}`
+        )
+          .then((res) => res.json())
+          .then((data) => {
             if (data.status === 'success') {
-              setSearchResults(data.data);
+              setSearchResults(data.data || []);
             } else {
               setSearchResults([]);
             }
             setIsSearching(false);
           })
-          .catch(err => {
-            console.error('Error fetching search:', err);
-            setIsSearching(false);
-          });
+          .catch(() => setIsSearching(false));
       } else {
         setSearchResults([]);
       }
-    }, 300);
+    }, 280);
 
     return () => clearTimeout(delayDebounceFn);
   }, [searchQuery, isSearchOpen, activeBrand]);
 
-  // Auto-focus search input when overlay opens
   useEffect(() => {
     if (isSearchOpen && searchInputRef.current) {
       setTimeout(() => {
@@ -65,7 +56,6 @@ const MobileBottomNav = () => {
     }
   }, [isSearchOpen]);
 
-  // Handle active states for non-button nav items
   const isActive = (path) => {
     if (path === '/') {
       return location.pathname === '/' && !isSearchOpen;
@@ -77,156 +67,152 @@ const MobileBottomNav = () => {
 
   return (
     <>
-      {/* Mobile Bottom Tab Bar with Dark Luxury Glassmorphism */}
-      <div className="fixed bottom-0 left-0 right-0 w-full bg-[#071324]/95 backdrop-blur-xl border-t border-white/10 shadow-[0_-10px_35px_rgba(0,0,0,0.5)] z-[9999] md:hidden px-2 pb-safe">
+      {/* Light Editorial Mobile Bottom Tab Bar */}
+      <div className="fixed bottom-0 left-0 right-0 w-full bg-[#FAF9F6]/95 backdrop-blur-xl border-t border-[#E5E1D8] shadow-[0_-6px_25px_rgba(17,24,39,0.06)] z-[9999] md:hidden px-2 pb-safe">
         <div className="h-16 flex items-center justify-around relative">
-          
-          {/* Home Tab */}
           <Link
             to="/"
             className="flex-1 flex flex-col items-center justify-center h-full relative group no-underline"
             onClick={() => setIsSearchOpen(false)}
           >
-            <div className={`relative flex items-center justify-center p-1 transition-all duration-300 ${
-              isActive('/') ? 'text-[#b89047]' : 'text-slate-400'
-            }`}>
-              <Home size={20} className="transition-transform duration-300 group-active:scale-95" />
+            <div className={`p-1 transition-colors ${isActive('/') ? 'text-[#1E50A2]' : 'text-[#64748B]'}`}>
+              <Home size={20} strokeWidth={1.8} />
             </div>
-            <span className={`text-[9px] tracking-wider uppercase mt-0.5 transition-colors duration-300 ${
-              isActive('/') ? 'text-[#b89047] font-bold' : 'text-slate-400 font-semibold'
-            }`}>
+            <span
+              className={`text-[9px] tracking-wider uppercase mt-0.5 ${
+                isActive('/') ? 'text-[#1E50A2] font-bold' : 'text-[#64748B] font-medium'
+              }`}
+            >
               Home
             </span>
           </Link>
 
-          {/* Search Tab */}
           <button
+            type="button"
             onClick={() => setIsSearchOpen(true)}
-            className="flex-1 flex flex-col items-center justify-center h-full relative group no-underline border-none bg-transparent cursor-pointer"
+            className="flex-1 flex flex-col items-center justify-center h-full relative group border-none bg-transparent cursor-pointer"
           >
-            <div className={`relative flex items-center justify-center p-1 transition-all duration-300 ${
-              isSearchOpen ? 'text-[#b89047]' : 'text-slate-400'
-            }`}>
-              <Search size={20} className="transition-transform duration-300 group-active:scale-95" />
+            <div className={`p-1 transition-colors ${isSearchOpen ? 'text-[#1E50A2]' : 'text-[#64748B]'}`}>
+              <Search size={20} strokeWidth={1.8} />
             </div>
-            <span className={`text-[9px] tracking-wider uppercase mt-0.5 transition-colors duration-300 ${
-              isSearchOpen ? 'text-[#b89047] font-bold' : 'text-slate-400 font-semibold'
-            }`}>
+            <span
+              className={`text-[9px] tracking-wider uppercase mt-0.5 ${
+                isSearchOpen ? 'text-[#1E50A2] font-bold' : 'text-[#64748B] font-medium'
+              }`}
+            >
               Search
             </span>
           </button>
 
-          {/* Wishlist Tab */}
           <Link
             to="/wishlist"
             className="flex-1 flex flex-col items-center justify-center h-full relative group no-underline"
             onClick={() => setIsSearchOpen(false)}
           >
-            <div className={`relative flex items-center justify-center p-1 transition-all duration-300 ${
-              isActive('/wishlist') ? 'text-[#b89047]' : 'text-slate-400'
-            }`}>
-              <Heart size={20} className="transition-transform duration-300 group-active:scale-95" />
+            <div className={`relative p-1 transition-colors ${isActive('/wishlist') ? 'text-[#1E50A2]' : 'text-[#64748B]'}`}>
+              <Heart size={20} strokeWidth={1.8} />
               {wishlistCount > 0 && (
-                <span className="absolute -top-1 -right-2 text-[8px] font-extrabold text-white w-4 h-4 bg-rose-500 rounded-full flex items-center justify-center shadow-sm">
+                <span className="absolute -top-0.5 -right-1.5 text-[8px] font-bold text-white w-4 h-4 bg-rose-500 rounded-full flex items-center justify-center">
                   {wishlistCount}
                 </span>
               )}
             </div>
-            <span className={`text-[9px] tracking-wider uppercase mt-0.5 transition-colors duration-300 ${
-              isActive('/wishlist') ? 'text-[#b89047] font-bold' : 'text-slate-400 font-semibold'
-            }`}>
+            <span
+              className={`text-[9px] tracking-wider uppercase mt-0.5 ${
+                isActive('/wishlist') ? 'text-[#1E50A2] font-bold' : 'text-[#64748B] font-medium'
+              }`}
+            >
               Wishlist
             </span>
           </Link>
 
-          {/* Cart Tab */}
           <Link
             to="/cart"
             className="flex-1 flex flex-col items-center justify-center h-full relative group no-underline"
             onClick={() => setIsSearchOpen(false)}
-          > 
-            <div className={`relative flex items-center justify-center p-1 transition-all duration-300 ${
-              isActive('/cart') ? 'text-[#b89047]' : 'text-slate-400'
-            }`}>
-              <ShoppingBag size={20} className="transition-transform duration-300 group-active:scale-95" />
+          >
+            <div className={`relative p-1 transition-colors ${isActive('/cart') ? 'text-[#1E50A2]' : 'text-[#64748B]'}`}>
+              <ShoppingBag size={20} strokeWidth={1.8} />
               {cartCount > 0 && (
-                <span className="absolute -top-1 -right-2 text-[8px] font-black text-[#0a192f] w-4 h-4 bg-[#b89047] rounded-full flex items-center justify-center shadow-sm">
+                <span className="absolute -top-0.5 -right-1.5 text-[8px] font-bold text-white w-4 h-4 bg-[#1E50A2] rounded-full flex items-center justify-center">
                   {cartCount}
                 </span>
               )}
             </div>
-            <span className={`text-[9px] tracking-wider uppercase mt-0.5 transition-colors duration-300 ${
-              isActive('/cart') ? 'text-[#b89047] font-bold' : 'text-slate-400 font-semibold'
-            }`}>
+            <span
+              className={`text-[9px] tracking-wider uppercase mt-0.5 ${
+                isActive('/cart') ? 'text-[#1E50A2] font-bold' : 'text-[#64748B] font-medium'
+              }`}
+            >
               Cart
             </span>
           </Link>
 
-          {/* Account Tab */}
           <Link
             to="/profile"
             className="flex-1 flex flex-col items-center justify-center h-full relative group no-underline"
             onClick={() => setIsSearchOpen(false)}
           >
-            <div className={`relative flex items-center justify-center p-1 transition-all duration-300 ${
-              isActive('/profile') ? 'text-[#b89047]' : 'text-slate-400'
-            }`}>
-              <User size={20} className="transition-transform duration-300 group-active:scale-95" />
+            <div className={`p-1 transition-colors ${isActive('/profile') ? 'text-[#1E50A2]' : 'text-[#64748B]'}`}>
+              <User size={20} strokeWidth={1.8} />
             </div>
-            <span className={`text-[9px] tracking-wider uppercase mt-0.5 transition-colors duration-300 ${
-              isActive('/profile') ? 'text-[#b89047] font-bold' : 'text-slate-400 font-semibold'
-            }`}>
+            <span
+              className={`text-[9px] tracking-wider uppercase mt-0.5 ${
+                isActive('/profile') ? 'text-[#1E50A2] font-bold' : 'text-[#64748B] font-medium'
+              }`}
+            >
               Account
             </span>
           </Link>
-
         </div>
       </div>
 
-      {/* Global Mobile Search Overlay Sheet (Dark Theme) */}
+      {/* Light Editorial Mobile Search Overlay */}
       {isSearchOpen && (
-        <div className="fixed inset-0 bg-[#071324] z-[10001] md:hidden p-6 flex flex-col overflow-y-auto animate-in fade-in slide-in-from-bottom-5 duration-300 text-white">
-          
-          {/* Header Controls */}
+        <div className="fixed inset-0 bg-[#FAF9F6] z-[10001] md:hidden p-6 flex flex-col overflow-y-auto text-[#111827]">
           <div className="flex items-center justify-between mb-6">
-            <span className="text-xs font-bold tracking-[0.2em] uppercase text-[#b89047]">Search Stacks</span>
-            <button 
+            <span className="text-xs font-bold tracking-[0.22em] uppercase text-[#1E50A2]">
+              Search Formulations
+            </span>
+            <button
+              type="button"
               onClick={() => setIsSearchOpen(false)}
-              className="w-10 h-10 rounded-full bg-white/5 border border-white/10 flex items-center justify-center text-white hover:bg-white/10 cursor-pointer"
+              className="w-10 h-10 rounded-full bg-white border border-[#E5E1D8] flex items-center justify-center text-[#111827] cursor-pointer"
             >
               <X size={18} />
             </button>
           </div>
 
-          {/* Search Input field */}
           <div className="relative w-full mb-6">
-            <input 
+            <input
               ref={searchInputRef}
               type="text"
-              placeholder="Search molecular formulas, stacks..."
+              placeholder="Search molecular formulas, vitamins..."
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              className="w-full bg-white/5 border border-white/15 focus:border-[#b89047] focus:bg-white/10 p-4 pl-12 rounded-2xl outline-none transition-all text-sm font-semibold placeholder:text-slate-400 text-white shadow-xs"
+              className="w-full bg-white border border-[#DCE5F2] focus:border-[#1E50A2] p-4 pl-12 rounded-full outline-none transition-all text-sm text-[#111827] placeholder:text-[#94A3B8]"
             />
-            <div className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-400">
+            <div className="absolute left-4 top-1/2 -translate-y-1/2 text-[#1E50A2]">
               {isSearching ? (
-                <div className="w-4 h-4 border-2 border-[#b89047] border-t-transparent rounded-full animate-spin"></div>
+                <div className="w-4 h-4 border-2 border-[#1E50A2] border-t-transparent rounded-full animate-spin" />
               ) : (
-                <Search size={16} className="text-[#b89047]" />
+                <Search size={16} />
               )}
             </div>
           </div>
 
-          {/* Popular Tag Quick Suggestions */}
           {searchQuery.length === 0 && (
             <div className="mb-8">
-              <h4 className="text-[10px] font-bold uppercase tracking-[0.15em] text-slate-400 mb-3">Popular Searches</h4>
+              <h4 className="text-[10px] font-bold uppercase tracking-[0.18em] text-[#64748B] mb-3">
+                Popular Searches
+              </h4>
               <div className="flex flex-wrap gap-2">
                 {popularTags.map((tag) => (
                   <button
                     key={tag}
+                    type="button"
                     onClick={() => setSearchQuery(tag)}
-                    className="text-xs font-semibold px-4 py-2 bg-white/5 border border-white/10 text-slate-200 rounded-full hover:bg-[#b89047]/20 hover:border-[#b89047]/40 transition-all cursor-pointer"
+                    className="text-xs font-medium px-4 py-2 bg-white border border-[#DCE5F2] text-[#1E50A2] rounded-full hover:bg-[#EBF2FC] transition-colors cursor-pointer"
                   >
                     {tag}
                   </button>
@@ -235,16 +221,17 @@ const MobileBottomNav = () => {
             </div>
           )}
 
-          {/* Dynamic Search Results */}
           <div className="flex-1">
             {searchResults.length > 0 ? (
               <div className="flex flex-col gap-3">
-                <h4 className="text-[10px] font-bold uppercase tracking-[0.15em] text-[#b89047] mb-1">Found Protocols ({searchResults.length})</h4>
+                <h4 className="text-[10px] font-bold uppercase tracking-[0.18em] text-[#1E50A2] mb-1">
+                  Results ({searchResults.length})
+                </h4>
                 {searchResults.map((product) => {
-                  const itemImageUrl = product.image_url 
-                    ? (product.image_url.startsWith('http') 
-                        ? product.image_url 
-                        : `${API_BASE_URL}admin/${product.image_url}`)
+                  const itemImageUrl = product.image_url
+                    ? product.image_url.startsWith('http')
+                      ? product.image_url
+                      : `${API_BASE_URL}admin/${product.image_url}`
                     : 'https://images.unsplash.com/photo-1593095948071-474c5cc2989d?auto=format&fit=crop&q=80&w=600';
 
                   return (
@@ -252,34 +239,35 @@ const MobileBottomNav = () => {
                       key={product.id}
                       to={`/product/${product.slug}`}
                       onClick={() => setIsSearchOpen(false)}
-                      className="flex items-center gap-4 p-3.5 bg-white/5 border border-white/10 hover:border-[#b89047]/40 rounded-2xl transition-all duration-300 no-underline shadow-xs"
+                      className="flex items-center gap-4 p-3.5 bg-white border border-[#E5E1D8] rounded-2xl no-underline"
                     >
-                      <div className="w-12 h-12 bg-[#0a192f] border border-white/10 rounded-xl p-1 shrink-0 flex items-center justify-center overflow-hidden">
-                        <img 
-                          src={itemImageUrl} 
-                          alt={product.name} 
-                          className="w-full h-full object-cover" 
-                        />
+                      <div className="w-12 h-12 bg-[#F2F6FB] rounded-xl p-1.5 shrink-0 flex items-center justify-center">
+                        <img src={itemImageUrl} alt={product.name} className="w-full h-full object-contain" />
                       </div>
                       <div className="flex-1 min-w-0">
-                        <span className="text-[9px] font-extrabold uppercase tracking-widest text-[#b89047]">{product.category || 'Longevity'}</span>
-                        <h4 className="text-xs font-semibold text-white leading-tight truncate mt-0.5">{product.name}</h4>
-                        <p className="text-[#b89047] font-bold text-xs mt-1 font-mono">₹{parseFloat(product.price).toLocaleString('en-IN')}</p>
+                        <span className="text-[9px] font-bold uppercase tracking-widest text-[#1E50A2]">
+                          {product.category || 'Longevity'}
+                        </span>
+                        <h4 className="text-xs font-semibold text-[#111827] truncate mt-0.5">
+                          {product.name}
+                        </h4>
+                        <p className="text-[#1E50A2] font-bold text-xs mt-1">
+                          ₹{parseFloat(product.price).toLocaleString('en-IN')}
+                        </p>
                       </div>
                     </Link>
                   );
                 })}
               </div>
             ) : (
-              searchQuery.trim().length > 1 && !isSearching && (
-                <div className="py-20 text-center text-slate-400">
-                  <p className="text-sm font-semibold">No results match "{searchQuery}"</p>
-                  <p className="text-xs font-light mt-1 text-slate-500">Double check spelling or search another biomarker term</p>
+              searchQuery.trim().length > 1 &&
+              !isSearching && (
+                <div className="py-16 text-center text-[#64748B]">
+                  <p className="text-sm font-semibold">No results match &ldquo;{searchQuery}&rdquo;</p>
                 </div>
               )
             )}
           </div>
-
         </div>
       )}
     </>

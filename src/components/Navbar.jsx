@@ -1,72 +1,94 @@
-import { API_BASE_URL } from '../config';
 // src/components/Navbar.jsx
-import React, { useState, useEffect, useRef } from 'react';
+import { API_BASE_URL } from '../config';
+import { useState, useEffect, useRef } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
-import { ShoppingBag, Menu, X, User, LogOut, Heart } from 'lucide-react';
+import {
+  ShoppingBag,
+  Menu,
+  X,
+  User,
+  LogOut,
+  Heart,
+  Search,
+  ArrowRight,
+  ChevronDown,
+  Sparkles,
+} from 'lucide-react';
+import { motion, AnimatePresence } from 'framer-motion';
 import { useCart } from '../context/CartContext';
 
 const Navbar = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
-  const [customerUser, setCustomerUser] = useState(null);
-  const [isDropdownOpen, setIsDropdownOpen] = useState(false);
-  const location = useLocation();
-  const navigate = useNavigate();
-  const { cartCount } = useCart();
-  const [navSearch, setNavSearch] = useState('');
-  const [searchResults, setSearchResults] = useState([]);
-  const [isSearching, setIsSearching] = useState(false);
-  const [showResults, setShowResults] = useState(false);
-  const searchRef = useRef(null);
-  
+  const [isSearchOpen, setIsSearchOpen] = useState(false);
+  const [categories, setCategories] = useState([]);
 
-
-  const checkUser = () => {
-    const userStr = localStorage.getItem('customer_user');
-    if (userStr) {
-      try {
-        setCustomerUser(JSON.parse(userStr));
-      } catch (e) {
-        setCustomerUser(null);
-      }
-    } else {
-      setCustomerUser(null);
+  const readStoredUser = () => {
+    try {
+      const userStr = localStorage.getItem('customer_user');
+      return userStr ? JSON.parse(userStr) : null;
+    } catch {
+      return null;
     }
   };
 
+  const [customerUser, setCustomerUser] = useState(() => readStoredUser());
+  const location = useLocation();
+  const navigate = useNavigate();
+  const { cartCount } = useCart();
+
+  const [navSearch, setNavSearch] = useState('');
+  const [searchResults, setSearchResults] = useState([]);
+  const [isSearching, setIsSearching] = useState(false);
+  const searchRef = useRef(null);
+  const searchInputRef = useRef(null);
+
   useEffect(() => {
-    checkUser();
-    window.addEventListener('storage', checkUser);
-    return () => window.removeEventListener('storage', checkUser);
+    fetch(`${API_BASE_URL}api/categories.php`)
+      .then((res) => res.json())
+      .then((data) => {
+        if (data?.status === 'success' && Array.isArray(data.data)) {
+          setCategories(data.data);
+        }
+      })
+      .catch(() => {});
   }, []);
 
-  // Live Search Logic
   useEffect(() => {
-    if (navSearch.trim().length > 1) {
-      setIsSearching(true);
-      const timer = setTimeout(() => {
-        fetch(`${API_BASE_URL}api/products.php?search=${encodeURIComponent(navSearch)}&limit=5`)
-          .then(res => res.json())
-          .then(data => {
-            if (data.status === 'success') {
-              setSearchResults(data.data);
-              setShowResults(true);
-            }
-            setIsSearching(false);
-          })
-          .catch(() => setIsSearching(false));
-      }, 300);
-      return () => clearTimeout(timer);
-    } else {
-      setSearchResults([]);
-      setShowResults(false);
+    const onStorage = () => setCustomerUser(readStoredUser());
+    window.addEventListener('storage', onStorage);
+    return () => window.removeEventListener('storage', onStorage);
+  }, []);
+
+  useEffect(() => {
+    if (isSearchOpen && searchInputRef.current) {
+      searchInputRef.current.focus();
     }
+  }, [isSearchOpen]);
+
+  useEffect(() => {
+    const q = navSearch.trim();
+    if (q.length <= 1) return undefined;
+
+    const timer = setTimeout(() => {
+      setIsSearching(true);
+      fetch(`${API_BASE_URL}api/products.php?search=${encodeURIComponent(q)}&limit=5`)
+        .then((res) => res.json())
+        .then((data) => {
+          if (data.status === 'success') {
+            setSearchResults(data.data || []);
+          }
+          setIsSearching(false);
+        })
+        .catch(() => setIsSearching(false));
+    }, 280);
+
+    return () => clearTimeout(timer);
   }, [navSearch]);
 
-  // Click Outside logic
   useEffect(() => {
     const handleClickOutside = (event) => {
       if (searchRef.current && !searchRef.current.contains(event.target)) {
-        setShowResults(false);
+        setIsSearchOpen(false);
       }
     };
     document.addEventListener('mousedown', handleClickOutside);
@@ -75,8 +97,7 @@ const Navbar = () => {
 
   const handleLogout = () => {
     localStorage.removeItem('customer_user');
-    checkUser();
-    setIsDropdownOpen(false);
+    setCustomerUser(null);
     navigate('/login');
   };
 
@@ -85,268 +106,378 @@ const Navbar = () => {
     if (navSearch.trim()) {
       navigate(`/shop?search=${encodeURIComponent(navSearch.trim())}`);
       setNavSearch('');
+      setIsSearchOpen(false);
+      setIsMenuOpen(false);
     }
   };
 
   return (
-    <nav 
-      className="bg-background/80 backdrop-blur-md border-b border-border flex items-center sticky top-0 z-50 shadow-xs transition-all duration-350"
-      style={{ height: '80px' }}
+    <div
+      ref={searchRef}
+      className="bg-white/96 backdrop-blur-xl border-b border-[#E5E1D8] shadow-[0_4px_20px_rgba(16,38,72,0.04)] relative z-50"
     >
-      <div className="container mx-auto px-4 sm:px-6 flex justify-between items-center max-w-7xl w-full">
-        {/* Left Block: Logo + Navigation Links */}
-        <div className="flex items-center gap-4 lg:gap-10 shrink-0">
-          {/* Logo */}
-          <Link to="/" className="text-lg sm:text-xl tracking-tight no-underline hover:opacity-90 transition-opacity flex items-center shrink-0 border-none">
-            <span className="text-foreground font-black font-sans uppercase">BIOHACKER'S</span>
-            <span className="text-primary font-sans font-light ml-1.5 uppercase">FUEL</span>
-          </Link>
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-[72px] flex items-center justify-between gap-4">
+        {/* Left: Hamburger (mobile) + Crisp Brand Logo */}
+        <div className="flex items-center gap-3 shrink-0">
+          <button
+            type="button"
+            aria-label="Toggle Menu"
+            className="lg:hidden w-9 h-9 rounded-full bg-[#F2F6FB] text-[#111827] flex items-center justify-center cursor-pointer"
+            onClick={() => setIsMenuOpen((prev) => !prev)}
+          >
+            {isMenuOpen ? <X size={19} strokeWidth={1.8} /> : <Menu size={19} strokeWidth={1.8} />}
+          </button>
 
-          {/* Desktop Links */}
-          <div className="hidden lg:flex gap-5 xl:gap-6 text-[12px] font-bold uppercase tracking-wider shrink-0">
-            <Link to="/shop" className={`transition-colors no-underline relative py-2 after:content-[''] after:absolute after:bottom-0 after:left-0 after:h-0.5 after:w-full after:bg-primary after:transition-transform after:duration-300 after:scale-x-0 hover:after:scale-x-100 after:origin-center ${location.pathname === '/shop' ? 'text-primary after:scale-x-100' : 'text-stone-300 hover:text-primary'}`}>Products</Link>
-            <Link to="/science" className={`transition-colors no-underline relative py-2 after:content-[''] after:absolute after:bottom-0 after:left-0 after:h-0.5 after:w-full after:bg-primary after:transition-transform after:duration-300 after:scale-x-0 hover:after:scale-x-100 after:origin-center ${location.pathname === '/science' ? 'text-primary after:scale-x-100' : 'text-stone-300 hover:text-primary'}`}>Science</Link>
-            <Link to="/longevity-programs" className={`transition-colors no-underline relative py-2 after:content-[''] after:absolute after:bottom-0 after:left-0 after:h-0.5 after:w-full after:bg-primary after:transition-transform after:duration-300 after:scale-x-0 hover:after:scale-x-100 after:origin-center ${location.pathname === '/longevity-programs' ? 'text-primary after:scale-x-100' : 'text-stone-300 hover:text-primary'}`}>Programs</Link>
-            {/* <Link to="/quiz" className={`transition-colors no-underline relative py-2 after:content-[''] after:absolute after:bottom-0 after:left-0 after:h-0.5 after:w-full after:bg-primary after:transition-transform after:duration-300 after:scale-x-0 hover:after:scale-x-100 after:origin-center ${location.pathname === '/quiz' ? 'text-primary after:scale-x-100' : 'text-stone-300 hover:text-primary'}`}>Quiz</Link> */}
-            {/* <Link to="/blog" className={`transition-colors no-underline relative py-2 after:content-[''] after:absolute after:bottom-0 after:left-0 after:h-0.5 after:w-full after:bg-primary after:transition-transform after:duration-300 after:scale-x-0 hover:after:scale-x-100 after:origin-center ${location.pathname === '/blog' ? 'text-primary after:scale-x-100' : 'text-stone-300 hover:text-primary'}`}>Blog</Link> */}
-            <Link to="/about" className={`transition-colors no-underline relative py-2 after:content-[''] after:absolute after:bottom-0 after:left-0 after:h-0.5 after:w-full after:bg-primary after:transition-transform after:duration-300 after:scale-x-0 hover:after:scale-x-100 after:origin-center ${location.pathname === '/about' ? 'text-primary after:scale-x-100' : 'text-stone-300 hover:text-primary'}`}>About Us</Link>
-            <Link to="/doctor/join" className={`transition-colors no-underline relative py-2 after:content-[''] after:absolute after:bottom-0 after:left-0 after:h-0.5 after:w-full after:bg-primary after:transition-transform after:duration-300 after:scale-x-0 hover:after:scale-x-100 after:origin-center ${location.pathname === '/doctor/join' ? 'text-primary after:scale-x-100' : 'text-stone-300 hover:text-primary'}`}>Clinics</Link>
-            <Link to="/contact" className={`transition-colors no-underline relative py-2 after:content-[''] after:absolute after:bottom-0 after:left-0 after:h-0.5 after:w-full after:bg-primary after:transition-transform after:duration-300 after:scale-x-0 hover:after:scale-x-100 after:origin-center ${location.pathname === '/contact' ? 'text-primary after:scale-x-100' : 'text-stone-300 hover:text-primary'}`}>Contact</Link>
-          </div>
+          <Link
+            to="/"
+            className="text-base sm:text-xl tracking-[0.12em] no-underline flex items-center shrink-0 group"
+          >
+            <span className="text-[#111827] font-bold uppercase">BIOHACKER&apos;S</span>
+            <span className="text-[#1E50A2] font-light ml-1.5 uppercase group-hover:text-[#163C7D] transition-colors">
+              FUEL
+            </span>
+          </Link>
         </div>
 
-        {/* Global Search Bar */}
-        <div className="hidden lg:flex flex-1 max-w-sm mx-6 lg:mx-8 relative" ref={searchRef}>
-          <form onSubmit={onSearchSubmit} className="relative w-full group">
-            <input 
-              type="text" 
-              placeholder="Search premium longevity stacks..." 
-              value={navSearch}
-              onChange={(e) => setNavSearch(e.target.value)}
-              onFocus={() => navSearch.length > 1 && setShowResults(true)}
-              className="w-full bg-secondary border border-border focus:border-primary/45 focus:bg-card p-2.5 pl-10 rounded-xl outline-none transition-all text-xs font-semibold placeholder:text-gray-500 text-foreground"
-            />
-            <div className="absolute left-3.5 top-1/2 -translate-y-1/2 text-gray-500 group-focus-within:text-primary transition-colors">
-              {isSearching ? (
-                <div className="w-3.5 h-3.5 border-2 border-primary border-t-transparent rounded-full animate-spin"></div>
-              ) : (
-                <i className="fa-solid fa-magnifying-glass text-xs"></i>
-              )}
-            </div>
-          </form>
+        {/* Center Navigation (Highseller-inspired clean links + dropdowns + CTA badge pill) */}
+        <nav className="hidden lg:flex items-center gap-6 xl:gap-7">
+          {/* Shop Dropdown */}
+          <div className="relative group py-2">
+            <Link
+              to="/shop"
+              className={`inline-flex items-center gap-1 text-xs font-semibold tracking-wide transition-colors no-underline ${
+                location.pathname === '/shop'
+                  ? 'text-[#1E50A2]'
+                  : 'text-[#374151] hover:text-[#1E50A2]'
+              }`}
+            >
+              <span>Shop</span>
+              <ChevronDown size={13} className="opacity-70 group-hover:rotate-180 transition-transform duration-200" />
+            </Link>
 
-          {/* Search Results Dropdown */}
-          {showResults && searchResults.length > 0 && (
-            <div className="absolute top-full left-0 w-full bg-card mt-2 rounded-2xl shadow-xl border border-border overflow-hidden z-200 animate-in fade-in slide-in-from-top-2 duration-200">
-              <div className="p-4 border-b border-border bg-secondary">
-                <span className="text-[10px] font-bold uppercase tracking-[0.1em] text-gray-400">Quick Results</span>
-              </div>
-              <div className="max-h-80 overflow-y-auto">
-                {searchResults.map(product => (
-                  <Link 
-                    key={product.id}
-                    to={`/product/${product.slug}`}
-                    onClick={() => {
-                      setShowResults(false);
-                      setNavSearch('');
-                    }}
-                    className="flex items-center gap-4 p-4 hover:bg-secondary transition-colors no-underline group"
+            <div className="absolute left-0 top-full pt-2 w-56 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 translate-y-1.5 group-hover:translate-y-0 z-50">
+              <div className="bg-white border border-[#DCE5F2] rounded-2xl shadow-xl p-2 flex flex-col">
+                <Link
+                  to="/shop"
+                  className="px-3.5 py-2.5 text-xs font-semibold text-[#1E50A2] bg-[#F2F6FC] rounded-xl no-underline mb-1"
+                >
+                  All Formulations
+                </Link>
+                {categories.map((cat) => (
+                  <Link
+                    key={cat.id || cat.name}
+                    to={`/shop?category=${encodeURIComponent(cat.name)}`}
+                    className="px-3.5 py-2 text-xs font-medium text-[#374151] hover:text-[#1E50A2] hover:bg-[#F7F9FD] rounded-xl transition-colors no-underline"
                   >
-                    <div className="w-12 h-12 bg-black rounded-lg p-1 shrink-0 flex items-center justify-center border border-border">
-                      <img 
-                        src={product.image_url} 
-                        alt={product.name} 
-                        className="w-full h-full object-contain" 
-                      />
-                    </div>
-                    <div className="flex-1 min-w-0">
-                      <h4 className="text-xs font-bold text-foreground truncate group-hover:text-primary transition-colors">
-                        {product.name}
-                      </h4>
-                      <p className="text-[11px] text-gray-400 font-semibold">₹{parseFloat(product.price).toLocaleString('en-IN')}</p>
-                    </div>
-                    <div className="text-gray-500 group-hover:text-primary transition-colors">
-                      <i className="fa-solid fa-chevron-right text-[10px]"></i>
-                    </div>
+                    {cat.name}
                   </Link>
                 ))}
               </div>
-              <Link 
-                to={`/shop?search=${encodeURIComponent(navSearch)}`}
-                onClick={() => setShowResults(false)}
-                className="block p-4 bg-secondary text-center text-xs font-bold uppercase tracking-wider text-foreground hover:bg-primary hover:text-background transition-all no-underline"
-              >
-                View All Results
-              </Link>
             </div>
-          )}
-        </div>
+          </div>
 
-        {/* Icons */}
-        <div className="flex items-center gap-3.5 sm:gap-6">
-          
-          {/* User / Login */}
-          <div className="relative">
-            {customerUser ? (
-              <div className="relative group">
-                {/* The trigger */}
-                <div 
-                  className="flex items-center gap-2 cursor-pointer"
-                  onClick={() => navigate('/profile')}
+          {/* Science Dropdown */}
+          <div className="relative group py-2">
+            <Link
+              to="/science"
+              className={`inline-flex items-center gap-1 text-xs font-semibold tracking-wide transition-colors no-underline ${
+                location.pathname === '/science'
+                  ? 'text-[#1E50A2]'
+                  : 'text-[#374151] hover:text-[#1E50A2]'
+              }`}
+            >
+              <span>Science</span>
+              <ChevronDown size={13} className="opacity-70 group-hover:rotate-180 transition-transform duration-200" />
+            </Link>
+            <div className="absolute left-0 top-full pt-2 w-52 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 translate-y-1.5 group-hover:translate-y-0 z-50">
+              <div className="bg-white border border-[#DCE5F2] rounded-2xl shadow-xl p-2 flex flex-col">
+                <Link
+                  to="/science"
+                  className="px-3.5 py-2.5 text-xs font-medium text-[#374151] hover:text-[#1E50A2] hover:bg-[#F7F9FD] rounded-xl no-underline"
                 >
-                  <div className="w-8 h-8 bg-[#b89047]/15 border border-[#b89047]/50 rounded-full flex items-center justify-center hover:bg-[#b89047] hover:text-[#0a192f] transition-all relative z-10 shadow-xs">
-                    <span className="font-extrabold text-xs text-[#b89047] group-hover:text-[#0a192f]">{customerUser.name.charAt(0).toUpperCase()}</span>
-                  </div>
-                </div>
+                  Molecular Science Hub
+                </Link>
+                <Link
+                  to="/quiz"
+                  className="px-3.5 py-2.5 text-xs font-medium text-[#374151] hover:text-[#1E50A2] hover:bg-[#F7F9FD] rounded-xl no-underline"
+                >
+                  Longevity Score Quiz
+                </Link>
+              </div>
+            </div>
+          </div>
 
-                {/* Hover Dropdown */}
-                <div className="absolute right-0 top-full pt-4 w-56 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 z-200 translate-y-2 group-hover:translate-y-0">
-                  <div className="bg-card border border-border rounded-2xl shadow-xl overflow-hidden relative">
-                    {/* Tiny arrow pointing up */}
-                    <div className="absolute -top-2 right-4 w-4 h-4 bg-card border-t border-l border-border transform rotate-45"></div>
-                    
-                    <div className="p-5 border-b border-border bg-secondary relative z-10">
-                      <p className="text-[10px] font-bold text-gray-450 uppercase tracking-wider">Welcome Back</p>
-                      <p className="text-sm font-extrabold text-foreground truncate mt-1">{customerUser.name}</p>
-                    </div>
-                    <div className="p-2 relative z-10 flex flex-col">
-                      <Link to="/profile" className="flex items-center gap-3 px-4 py-2.5 text-xs font-bold text-stone-300 hover:text-primary hover:bg-secondary rounded-xl transition-all no-underline">
-                        <User size={14} /> My Profile
-                      </Link>
-                      <button 
-                        onClick={(e) => {
-                          e.stopPropagation();
-                          handleLogout();
-                        }}
-                        className="w-full flex items-center gap-3 px-4 py-2.5 text-xs font-bold text-red-400 hover:bg-red-950/20 rounded-xl transition-all text-left"
-                      >
-                        <LogOut size={14} /> Sign Out
-                      </button>
-                    </div>
+          {[
+            { label: 'Programs', path: '/longevity-programs' },
+            { label: 'About', path: '/about' },
+            { label: 'Clinics', path: '/doctor/join' },
+            { label: 'Contact', path: '/contact' },
+          ].map((item) => {
+            const isActive = location.pathname === item.path;
+            return (
+              <Link
+                key={item.path}
+                to={item.path}
+                className={`relative py-2 text-xs font-semibold tracking-wide transition-colors no-underline ${
+                  isActive ? 'text-[#1E50A2]' : 'text-[#374151] hover:text-[#1E50A2]'
+                }`}
+              >
+                {item.label}
+                {isActive && (
+                  <motion.span
+                    layoutId="activeNavDot"
+                    transition={{ type: 'spring', stiffness: 420, damping: 30 }}
+                    className="w-1.5 h-1.5 rounded-full bg-[#1E50A2] absolute left-1/2 -translate-x-1/2 bottom-0"
+                  />
+                )}
+              </Link>
+            );
+          })}
+
+          {/* Featured Highlight Pill CTA inside Navbar (Highseller green-pill inspiration -> Cobalt Blue) */}
+          <Link
+            to="/quiz"
+            className="inline-flex items-center gap-1.5 bg-[#1E50A2] hover:bg-[#163C7D] text-white text-[11px] font-semibold px-4 py-2 rounded-full shadow-sm shadow-[#1E50A2]/20 transition-all no-underline"
+          >
+            <Sparkles size={12} />
+            <span>Take Quiz</span>
+          </Link>
+        </nav>
+
+        {/* Right Clean Utility Actions */}
+        <div className="flex items-center gap-2 sm:gap-3.5 shrink-0">
+          <button
+            type="button"
+            onClick={() => setIsSearchOpen((prev) => !prev)}
+            aria-label="Toggle Search"
+            className={`w-9 h-9 rounded-full flex items-center justify-center transition-colors cursor-pointer ${
+              isSearchOpen
+                ? 'bg-[#1E50A2] text-white'
+                : 'text-[#374151] hover:text-[#1E50A2] hover:bg-[#F2F6FB]'
+            }`}
+          >
+            {isSearchOpen ? <X size={18} strokeWidth={1.8} /> : <Search size={18} strokeWidth={1.8} />}
+          </button>
+
+          <Link
+            to="/wishlist"
+            aria-label="Wishlist"
+            className="hidden sm:inline-flex w-9 h-9 rounded-full items-center justify-center text-[#374151] hover:text-[#1E50A2] hover:bg-[#F2F6FB] transition-colors"
+          >
+            <Heart size={18} strokeWidth={1.8} />
+          </Link>
+
+          {customerUser ? (
+            <div className="relative group">
+              <button
+                type="button"
+                onClick={() => navigate('/profile')}
+                className="w-9 h-9 rounded-full bg-[#EBF2FC] border border-[#C6DAF7] text-[#1E50A2] font-bold text-xs flex items-center justify-center hover:bg-[#1E50A2] hover:text-white transition-all cursor-pointer"
+              >
+                {customerUser.name.charAt(0).toUpperCase()}
+              </button>
+
+              <div className="absolute right-0 top-full pt-2.5 w-56 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 z-50 translate-y-1.5 group-hover:translate-y-0">
+                <div className="bg-white border border-[#E5E1D8] rounded-2xl shadow-xl overflow-hidden">
+                  <div className="p-4 border-b border-[#EFECE5] bg-[#FAF9F6]">
+                    <p className="text-[9px] font-bold text-[#64748B] uppercase tracking-[0.2em]">
+                      Signed in as
+                    </p>
+                    <p className="text-xs font-bold text-[#111827] truncate mt-0.5">
+                      {customerUser.name}
+                    </p>
+                  </div>
+                  <div className="p-2 flex flex-col">
+                    <Link
+                      to="/profile"
+                      className="flex items-center gap-2.5 px-3.5 py-2.5 text-xs font-semibold text-[#374151] hover:text-[#1E50A2] hover:bg-[#F2F6FC] rounded-xl transition-colors no-underline"
+                    >
+                      <User size={14} /> My Profile &amp; Orders
+                    </Link>
+                    <button
+                      type="button"
+                      onClick={handleLogout}
+                      className="w-full flex items-center gap-2.5 px-3.5 py-2.5 text-xs font-semibold text-rose-600 hover:bg-rose-50 rounded-xl transition-colors text-left cursor-pointer"
+                    >
+                      <LogOut size={14} /> Sign Out
+                    </button>
                   </div>
                 </div>
               </div>
-            ) : (
-              <Link to="/login" className="cursor-pointer group block mt-1">
-                <User size={22} strokeWidth={1.5} className="text-foreground group-hover:text-primary transition-colors" />
-              </Link>
-            )}
-          </div>
-          
-          {/* Wishlist */}
-          <Link to="/wishlist" className="cursor-pointer group block mt-1">
-            <Heart size={22} strokeWidth={1.5} className="text-foreground group-hover:text-primary transition-colors" />
-          </Link>
+            </div>
+          ) : (
+            <Link
+              to="/login"
+              aria-label="Account"
+              className="w-9 h-9 rounded-full flex items-center justify-center text-[#374151] hover:text-[#1E50A2] hover:bg-[#F2F6FB] transition-colors"
+            >
+              <User size={18} strokeWidth={1.8} />
+            </Link>
+          )}
 
-          <Link to="/cart" className="relative group cursor-pointer mt-1 block">
-            <ShoppingBag size={22} strokeWidth={1.5} className="group-hover:text-primary transition-colors text-foreground" />
-            <span className="absolute -top-1.5 -right-1.5 bg-primary text-background text-[9px] font-black w-4 h-4 flex items-center justify-center rounded-full shadow-sm">
+          <Link
+            to="/cart"
+            aria-label="Cart"
+            className="relative w-9 h-9 rounded-full flex items-center justify-center text-[#374151] hover:text-[#1E50A2] hover:bg-[#F2F6FB] transition-colors"
+          >
+            <ShoppingBag size={18} strokeWidth={1.8} />
+            <span className="absolute -top-0.5 -right-0.5 bg-[#1E50A2] text-white text-[9px] font-bold min-w-[17px] h-[17px] px-1 flex items-center justify-center rounded-full shadow-xs">
               {cartCount}
             </span>
           </Link>
-          <button className="lg:hidden text-foreground hover:text-primary transition-colors" onClick={() => setIsMenuOpen(!isMenuOpen)}>
-            {isMenuOpen ? <X size={26} /> : <Menu size={26} />}
-          </button>
         </div>
       </div>
 
-      {/* Mobile Menu Overlay */}
-      {isMenuOpen && (
-        <div className="absolute top-20 left-0 w-screen h-[calc(100vh-120px)] bg-background/95 backdrop-blur-md z-[9999] lg:hidden p-6 flex flex-col items-center overflow-y-auto animate-in fade-in slide-in-from-top-5 duration-300">
-          
-          {/* Mobile Search Bar */}
-          <div className="w-full max-w-sm mb-6 relative" ref={searchRef}>
-            <form onSubmit={onSearchSubmit} className="relative w-full group">
-              <input 
-                type="text" 
-                placeholder="Search products..." 
-                value={navSearch}
-                onChange={(e) => setNavSearch(e.target.value)}
-                onFocus={() => navSearch.length > 1 && setShowResults(true)}
-                className="w-full bg-secondary border border-border focus:border-primary/25 focus:bg-card p-3.5 pl-11 rounded-xl outline-none transition-all text-xs font-semibold placeholder:text-gray-500 text-foreground"
-              />
-              <div className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-500">
-                {isSearching ? (
-                  <div className="w-3.5 h-3.5 border-2 border-primary border-t-transparent rounded-full animate-spin"></div>
-                ) : (
-                  <i className="fa-solid fa-magnifying-glass text-xs"></i>
-                )}
-              </div>
-            </form>
-
-            {/* Search Results Dropdown inside Mobile Menu */}
-            {showResults && searchResults.length > 0 && (
-              <div className="absolute top-full left-0 w-full bg-card mt-2 rounded-xl shadow-xl border border-border overflow-hidden z-[200]">
-                <div className="max-h-60 overflow-y-auto">
-                  {searchResults.map(product => (
-                    <Link 
-                      key={product.id}
-                      to={`/product/${product.slug}`}
-                      onClick={() => {
-                        setShowResults(false);
-                        setNavSearch('');
-                        setIsMenuOpen(false);
-                      }}
-                      className="flex items-center gap-3 p-3 hover:bg-secondary no-underline border-b border-border"
-                    >
-                      <div className="w-9 h-9 bg-black rounded-lg p-1 shrink-0 flex items-center justify-center border border-border">
-                        <img src={product.image_url} alt={product.name} className="w-full h-full object-contain" />
-                      </div>
-                      <div className="flex-1 min-w-0">
-                        <h4 className="text-[10px] font-bold text-foreground truncate">{product.name}</h4>
-                        <p className="text-[9px] text-primary font-bold">₹{parseFloat(product.price).toLocaleString('en-IN')}</p>
-                      </div>
-                    </Link>
-                  ))}
-                </div>
-              </div>
-            )}
-          </div>
-
-          {/* Mobile Links Grid */}
-          <div className="flex flex-col items-center gap-2 w-full max-w-sm">
-            <Link to="/shop" onClick={() => setIsMenuOpen(false)} className="text-xs font-bold tracking-widest uppercase text-foreground hover:text-primary no-underline py-3 border-b border-border w-full text-center transition-colors">Products</Link>
-            <Link to="/science" onClick={() => setIsMenuOpen(false)} className="text-xs font-bold tracking-widest uppercase text-foreground hover:text-primary no-underline py-3 border-b border-border w-full text-center transition-colors">Science Hub</Link>
-            <Link to="/longevity-programs" onClick={() => setIsMenuOpen(false)} className="text-xs font-bold tracking-widest uppercase text-foreground hover:text-primary no-underline py-3 border-b border-border w-full text-center transition-colors">Longevity Programs</Link>
-            <Link to="/quiz" onClick={() => setIsMenuOpen(false)} className="text-xs font-bold tracking-widest uppercase text-foreground hover:text-primary no-underline py-3 border-b border-border w-full text-center transition-colors">Biohacking Quiz</Link>
-            <Link to="/blog" onClick={() => setIsMenuOpen(false)} className="text-xs font-bold tracking-widest uppercase text-foreground hover:text-primary no-underline py-3 border-b border-border w-full text-center transition-colors">Blog</Link>
-            <Link to="/about" onClick={() => setIsMenuOpen(false)} className="text-xs font-bold tracking-widest uppercase text-foreground hover:text-primary no-underline py-3 border-b border-border w-full text-center transition-colors">About Us</Link>
-            <Link to="/doctor/join" onClick={() => setIsMenuOpen(false)} className="text-xs font-bold tracking-widest uppercase text-foreground hover:text-primary no-underline py-3 border-b border-border w-full text-center transition-colors">Doctors & Clinics</Link>
-            <Link to="/contact" onClick={() => setIsMenuOpen(false)} className="text-xs font-bold tracking-widest uppercase text-foreground hover:text-primary no-underline py-3 border-b border-border w-full text-center transition-colors">Contact</Link>
-          </div>
-
-          {/* User Account / Session Actions */}
-          <div className="w-full max-w-sm mt-6 border-t border-border pt-6 flex flex-col gap-3">
-            {customerUser ? (
-              <>
-                <div className="flex items-center gap-2.5 justify-center mb-3">
-                  <div className="w-7 h-7 bg-secondary border border-border rounded-full flex items-center justify-center">
-                    <span className="font-bold text-[10px] text-primary">{customerUser.name.charAt(0).toUpperCase()}</span>
-                  </div>
-                  <span className="text-[11px] font-black uppercase tracking-wider text-stone-400">Logged in as {customerUser.name}</span>
-                </div>
-                <Link to="/profile" onClick={() => setIsMenuOpen(false)} className="w-full py-3.5 bg-secondary hover:bg-card text-stone-300 text-center rounded-xl text-[10px] font-black uppercase tracking-wider no-underline transition-all border border-border">
-                  My Profile
-                </Link>
-                <button 
-                  onClick={() => {
-                    handleLogout();
-                    setIsMenuOpen(false);
+      {/* Inline Search Drawer */}
+      <AnimatePresence>
+        {isSearchOpen && (
+          <motion.div
+            initial={{ height: 0, opacity: 0 }}
+            animate={{ height: 'auto', opacity: 1 }}
+            exit={{ height: 0, opacity: 0 }}
+            transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
+            className="border-t border-[#E5E1D8] bg-white overflow-hidden"
+          >
+            <div className="max-w-3xl mx-auto px-4 sm:px-6 py-4">
+              <form onSubmit={onSearchSubmit} className="relative flex items-center">
+                <Search size={16} className="absolute left-4 text-[#64748B]" />
+                <input
+                  ref={searchInputRef}
+                  type="text"
+                  placeholder="Search cellular formulas, vitamins, minerals..."
+                  value={navSearch}
+                  onChange={(e) => {
+                    const val = e.target.value;
+                    setNavSearch(val);
+                    if (val.trim().length <= 1) {
+                      setSearchResults([]);
+                      setIsSearching(false);
+                    }
                   }}
-                  className="w-full py-3.5 bg-red-950/20 hover:bg-red-950/40 text-red-400 text-center rounded-xl text-[10px] font-black uppercase tracking-wider transition-all cursor-pointer border border-red-950/30 outline-none"
+                  className="w-full bg-[#F7F5F0] border border-[#E5E1D8] focus:border-[#1E50A2] rounded-full py-3 pl-11 pr-24 text-xs sm:text-sm text-[#111827] placeholder:text-[#94A3B8] outline-none transition-colors"
+                />
+                {isSearching ? (
+                  <div className="absolute right-4 w-4 h-4 border-2 border-[#1E50A2] border-t-transparent rounded-full animate-spin" />
+                ) : (
+                  <button
+                    type="submit"
+                    className="absolute right-2 bg-[#1E50A2] hover:bg-[#163C7D] text-white text-[10px] font-bold uppercase tracking-widest px-4 py-2 rounded-full transition-colors cursor-pointer"
+                  >
+                    Search
+                  </button>
+                )}
+              </form>
+
+              {searchResults.length > 0 && (
+                <div className="mt-3 border border-[#E5E1D8] rounded-2xl bg-white divide-y divide-[#F1EFE9] overflow-hidden shadow-lg">
+                  {searchResults.map((product) => {
+                    const img = product.image_url
+                      ? product.image_url.startsWith('http')
+                        ? product.image_url
+                        : `${API_BASE_URL}admin/${product.image_url}`
+                      : '';
+                    return (
+                      <Link
+                        key={product.id}
+                        to={`/product/${product.slug}`}
+                        onClick={() => {
+                          setIsSearchOpen(false);
+                          setNavSearch('');
+                        }}
+                        className="flex items-center gap-3.5 p-3 hover:bg-[#F7F9FD] transition-colors no-underline group"
+                      >
+                        <div className="w-11 h-11 bg-[#F2F6FC] rounded-xl p-1.5 shrink-0 flex items-center justify-center">
+                          <img src={img} alt={product.name} className="w-full h-full object-contain" />
+                        </div>
+                        <div className="flex-1 min-w-0">
+                          <h4 className="text-xs font-semibold text-[#111827] truncate group-hover:text-[#1E50A2]">
+                            {product.name}
+                          </h4>
+                          <p className="text-[11px] text-[#64748B] font-medium">
+                            ₹{parseFloat(product.price).toLocaleString('en-IN')}
+                          </p>
+                        </div>
+                        <ArrowRight size={14} className="text-[#94A3B8] group-hover:text-[#1E50A2] group-hover:translate-x-0.5 transition-all" />
+                      </Link>
+                    );
+                  })}
+                </div>
+              )}
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+
+      {/* Mobile Drawer */}
+      <AnimatePresence>
+        {isMenuOpen && (
+          <motion.div
+            initial={{ opacity: 0, y: -10 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -10 }}
+            transition={{ duration: 0.24 }}
+            className="lg:hidden absolute top-full left-0 right-0 bg-[#FAF9F6] border-b border-[#E5E1D8] shadow-2xl px-6 py-5 max-h-[80vh] overflow-y-auto z-50"
+          >
+            <div className="flex flex-col divide-y divide-[#EAE6DC]">
+              {[
+                { label: 'Home', path: '/' },
+                { label: 'Products', path: '/shop' },
+                { label: 'Science Hub', path: '/science' },
+                { label: 'Longevity Programs', path: '/longevity-programs' },
+                { label: 'Longevity Score Quiz', path: '/quiz' },
+                { label: 'About Us', path: '/about' },
+                { label: 'Clinics & Doctors', path: '/doctor/join' },
+                { label: 'Contact', path: '/contact' },
+              ].map((item) => (
+                <Link
+                  key={item.path}
+                  to={item.path}
+                  onClick={() => setIsMenuOpen(false)}
+                  className={`py-3.5 text-xs font-semibold uppercase tracking-[0.2em] flex items-center justify-between no-underline ${
+                    location.pathname === item.path ? 'text-[#1E50A2]' : 'text-[#1F2937]'
+                  }`}
                 >
-                  Sign Out
-                </button>
-              </>
-            ) : (
-              <Link to="/login" onClick={() => setIsMenuOpen(false)} className="w-full py-3.5 bg-primary hover:opacity-90 text-background text-center rounded-xl text-[10px] font-black uppercase tracking-wider no-underline transition-all">
-                Sign In / Register
-              </Link>
-            )}
-          </div>
-        </div>
-      )}
-    </nav>
+                  <span>{item.label}</span>
+                  <ArrowRight size={13} className="text-[#94A3B8]" />
+                </Link>
+              ))}
+            </div>
+
+            <div className="mt-4 pt-4 border-t border-[#E5E1D8] flex flex-col gap-2">
+              {customerUser ? (
+                <>
+                  <Link
+                    to="/profile"
+                    onClick={() => setIsMenuOpen(false)}
+                    className="w-full py-3 rounded-full bg-[#EBF2FC] text-[#1E50A2] text-center text-[11px] font-bold uppercase tracking-widest no-underline"
+                  >
+                    My Profile ({customerUser.name.split(' ')[0]})
+                  </Link>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      handleLogout();
+                      setIsMenuOpen(false);
+                    }}
+                    className="w-full py-3 rounded-full bg-rose-50 text-rose-600 text-[11px] font-bold uppercase tracking-widest cursor-pointer"
+                  >
+                    Sign Out
+                  </button>
+                </>
+              ) : (
+                <Link
+                  to="/login"
+                  onClick={() => setIsMenuOpen(false)}
+                  className="w-full py-3.5 rounded-full bg-[#1E50A2] text-white text-center text-[11px] font-bold uppercase tracking-widest no-underline shadow-sm"
+                >
+                  Sign In / Register
+                </Link>
+              )}
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </div>
   );
 };
 

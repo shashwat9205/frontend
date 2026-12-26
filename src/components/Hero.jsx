@@ -1,11 +1,16 @@
-import { API_BASE_URL } from '../config';
 // src/components/Hero.jsx
-import React, { useEffect, useState, useRef } from 'react';
+import { API_BASE_URL } from '../config';
+import { useEffect, useState, useRef } from 'react';
 import { Link } from 'react-router-dom';
-import { Zap, Layers, Stethoscope, FlaskConical, ArrowRight } from 'lucide-react';
+import { motion, AnimatePresence } from 'framer-motion';
+import { ArrowRight, Pause, Play, Zap, FlaskConical, Stethoscope, Layers } from 'lucide-react';
+import heroFlatlay from '../assets/generated/hero-flatlay.jpg';
+import heroEditorial from '../assets/generated/hero-editorial.jpg';
 
 const HERO_CACHE_KEY = 'biohackers_hero_data_v1';
-const FALLBACK_VIDEO = "https://api.biohackersfuel.com/backendDR/assets/videos/banner/1796730543_293082%20(1).mp4";
+const FALLBACK_VIDEO =
+  'https://api.biohackersfuel.com/backendDR/assets/videos/banner/1796730543_293082%20(1).mp4';
+const SLIDE_DURATION_MS = 6500;
 
 const readCachedHero = () => {
   try {
@@ -18,9 +23,9 @@ const readCachedHero = () => {
 
 const Hero = () => {
   const [heroData, setHeroData] = useState(() => readCachedHero());
-  // eslint-disable-next-line no-unused-vars
-  const [categories, setCategories] = useState([]);
   const [loading, setLoading] = useState(() => !readCachedHero());
+  const [activeSlide, setActiveSlide] = useState(0);
+  const [isPaused, setIsPaused] = useState(false);
   const videoContainerRef = useRef(null);
 
   useEffect(() => {
@@ -33,7 +38,7 @@ const Hero = () => {
         try {
           localStorage.setItem(HERO_CACHE_KEY, JSON.stringify(data.data));
         } catch {
-          // Ignore storage quota/privacy mode errors
+          // Ignore quota errors
         }
       }
       setLoading(false);
@@ -47,42 +52,37 @@ const Hero = () => {
 
     heroPromise
       .then((data) => {
-        if (data) {
-          applyHeroResponse(data);
-        } else {
+        if (data) applyHeroResponse(data);
+        else {
           return fetch(API_BASE_URL + 'api/hero.php')
             .then((res) => res.json())
             .then(applyHeroResponse);
         }
       })
-      .catch((err) => {
-        console.error('Error fetching hero data:', err);
+      .catch(() => {
         if (active) setLoading(false);
       });
-
-    // Fetch dynamic categories
-    fetch(API_BASE_URL + 'api/categories.php')
-      .then((res) => res.json())
-      .then((data) => {
-        if (active && data.status === 'success') {
-          setCategories(data.data);
-        }
-      })
-      .catch((err) => console.error('Error fetching categories:', err));
 
     return () => {
       active = false;
     };
   }, []);
 
-  // Only start loading video once hero.php (or localStorage cache) provides the real URL,
-  // avoiding downloading a wrong fallback video on mobile before hero.php responds.
   const videoSource = heroData?.video || (!loading ? FALLBACK_VIDEO : '');
   const safeVideoSrc = videoSource ? encodeURI(decodeURI(videoSource)).replace(/"/g, '&quot;') : '';
 
-  // Reliable Autoplay Trigger for iOS Safari and Android Chrome (no fallback poster, no native play button)
+  // Auto-advance hero slider (pauses when paused)
   useEffect(() => {
-    if (!safeVideoSrc) return;
+    if (isPaused) return undefined;
+    const timer = setInterval(() => {
+      setActiveSlide((prev) => (prev + 1) % 3);
+    }, SLIDE_DURATION_MS);
+    return () => clearInterval(timer);
+  }, [isPaused]);
+
+  // Mobile & iOS autoplay trigger when Slide 3 (Video) is active
+  useEffect(() => {
+    if (activeSlide !== 2 || !safeVideoSrc) return;
     const container = videoContainerRef.current;
     const videoEl = container?.querySelector('video');
     if (!videoEl) return;
@@ -90,221 +90,277 @@ const Hero = () => {
     videoEl.setAttribute('muted', '');
     videoEl.setAttribute('playsinline', '');
     videoEl.setAttribute('webkit-playsinline', 'true');
-    videoEl.setAttribute('x5-playsinline', 'true');
     videoEl.defaultMuted = true;
     videoEl.muted = true;
     videoEl.playsInline = true;
     videoEl.controls = false;
 
     const tryPlay = () => {
-      if (!videoEl) return;
-      videoEl.defaultMuted = true;
-      videoEl.muted = true;
       if (videoEl.paused) {
-        const promise = videoEl.play();
-        if (promise !== undefined) {
-          promise.catch(() => {
-            // Autoplay paused by battery/data saver; touch/scroll listener below resumes playback
-          });
-        }
+        const p = videoEl.play();
+        if (p !== undefined) p.catch(() => {});
       }
     };
-
     tryPlay();
-
-    const handleVisibility = () => {
-      if (document.visibilityState === 'visible') {
-        tryPlay();
-      }
-    };
-
-    videoEl.addEventListener('loadedmetadata', tryPlay);
-    videoEl.addEventListener('loadeddata', tryPlay);
     videoEl.addEventListener('canplay', tryPlay);
-    document.addEventListener('visibilitychange', handleVisibility);
-    window.addEventListener('touchstart', tryPlay, { passive: true });
-    window.addEventListener('touchend', tryPlay, { passive: true });
-    window.addEventListener('scroll', tryPlay, { passive: true });
-    window.addEventListener('click', tryPlay, { passive: true });
+    return () => videoEl.removeEventListener('canplay', tryPlay);
+  }, [activeSlide, safeVideoSrc]);
 
-    return () => {
-      videoEl.removeEventListener('loadedmetadata', tryPlay);
-      videoEl.removeEventListener('loadeddata', tryPlay);
-      videoEl.removeEventListener('canplay', tryPlay);
-      document.removeEventListener('visibilitychange', handleVisibility);
-      window.removeEventListener('touchstart', tryPlay);
-      window.removeEventListener('touchend', tryPlay);
-      window.removeEventListener('scroll', tryPlay);
-      window.removeEventListener('click', tryPlay);
-    };
-  }, [safeVideoSrc]);
-
-  const displayData = heroData || {
-    title: "Upgrade Human Performance",
-    subtitle: "Premium clinical-grade longevity and cellular optimization stacks.",
-    btn_text: "Initialize Protocol",
-    btn_link: "/shop"
-  };
-
-  const pathways = [
+  const slides = [
     {
-      title: "Biohacking Quiz",
-      subtitle: "Biomarker Assessment",
-      path: "/quiz",
-      icon: <Zap size={18} />
+      id: 'flatlay',
+      tabLabel: '01 FORMULATIONS',
+      eyebrow: 'SCIENCE-BACKED CELLULAR LONGEVITY',
+      title: 'Optimize your health with proven, science-based formulas',
+      subtitle:
+        'Explore liposomal antioxidants, chelated minerals, and clinician-guided protocols crafted for daily vitality and healthy ageing.',
+      primaryText: 'Shop Now',
+      primaryLink: '/shop',
+      secondaryText: 'Take Longevity Quiz',
+      secondaryLink: '/quiz',
+      align: 'center',
+      image: heroFlatlay,
     },
     {
-      title: "Science Hub",
-      subtitle: "Clinical Trials & Data",
-      path: "/science",
-      icon: <FlaskConical size={18} />
+      id: 'editorial',
+      tabLabel: '02 DAILY PROTOCOL',
+      eyebrow: 'BOARD-LED LONGEVITY • CLEAN BIOAVAILABILITY',
+      title: 'Longevity, layered by Biohacker’s Fuel',
+      subtitle:
+        'From oxidative stress protection to restorative sleep and endurance — targeted molecules absorbed where cells need them most.',
+      primaryText: 'Shop the Range',
+      primaryLink: '/shop',
+      secondaryText: 'View Science Hub',
+      secondaryLink: '/science',
+      align: 'left',
+      image: heroEditorial,
     },
     {
-      title: "Advisory Board",
-      subtitle: "Doctor Network",
-      path: "/doctor/join",
-      icon: <Stethoscope size={18} />
+      id: 'motion',
+      tabLabel: '03 LAB IN MOTION',
+      eyebrow: 'HPLC VERIFIED • THIRD-PARTY TESTED',
+      title: heroData?.title || 'Engineered for cellular performance',
+      subtitle:
+        heroData?.subtitle ||
+        'Every formulation combines clinically studied active dosages with pharmaceutical-grade encapsulation.',
+      primaryText: 'Explore Programs',
+      primaryLink: '/longevity-programs',
+      secondaryText: 'Consult Doctors',
+      secondaryLink: '/doctor/join',
+      align: 'left',
+      isVideo: true,
     },
-    {
-      title: "Longevity Stacks",
-      subtitle: "Full Catalog",
-      path: "/shop",
-      icon: <Layers size={18} />
-    }
   ];
 
+  const current = slides[activeSlide];
+
   const heroVideoMarkup = safeVideoSrc
-    ? `
-    <video
-      autoplay
-      loop
-      muted
-      playsinline
-      webkit-playsinline="true"
-      x5-playsinline="true"
-      preload="auto"
-      disablepictureinpicture
-      disableremoteplayback
-      class="hero-bg-video w-full h-full object-cover opacity-65 md:opacity-75 scale-102 transition-transform duration-1000"
-    >
-      <source src="${safeVideoSrc}" type="video/mp4" />
-    </video>
-  `
+    ? `<video autoplay loop muted playsinline webkit-playsinline="true" preload="auto" disablepictureinpicture class="hero-bg-video w-full h-full object-cover"><source src="${safeVideoSrc}" type="video/mp4" /></video>`
     : '';
+
+  const pathways = [
+    { index: '01', title: 'Longevity Quiz', subtitle: 'Assess Wellness Score', path: '/quiz', icon: <Zap size={16} /> },
+    { index: '02', title: 'Science Hub', subtitle: 'Clinical Studies & COA', path: '/science', icon: <FlaskConical size={16} /> },
+    { index: '03', title: 'Advisory Board', subtitle: 'Partner Clinics', path: '/doctor/join', icon: <Stethoscope size={16} /> },
+    { index: '04', title: 'All Formulas', subtitle: 'Explore Supplement Range', path: '/shop', icon: <Layers size={16} /> },
+  ];
 
   return (
     <>
-      {/* UNIFIED CINEMATIC HERO (MOBILE & DESKTOP RESPONSIVE WITH FAST VIDEO AUTOPLAY) */}
-      <section className="relative min-h-[82vh] md:h-[calc(100vh-80px)] w-full flex items-center justify-center overflow-hidden bg-[#071324] text-center border-b border-white/5 shadow-2xl py-14 sm:py-20 md:py-0">
-        
-        {/* Background Layer with Autoplaying Video & Dark Luxury Overlays (no fallback poster image) */}
-        {safeVideoSrc && (
-          <div
-            ref={videoContainerRef}
-            key={safeVideoSrc}
-            className="absolute inset-0 z-0 overflow-hidden pointer-events-none select-none"
-            dangerouslySetInnerHTML={{ __html: heroVideoMarkup }}
-          />
-        )}
+      {/* FULL-BLEED CINEMATIC HERO SLIDER (xlongevity.in x layr.in) */}
+      <section className="relative h-[82vh] min-h-[540px] max-h-[780px] w-full overflow-hidden bg-[#7398D1]">
+        {/* Animated Background Slides */}
+        <AnimatePresence mode="sync">
+          <motion.div
+            key={current.id}
+            initial={{ opacity: 0, scale: 1.04 }}
+            animate={{ opacity: 1, scale: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
+            className="absolute inset-0"
+          >
+            {current.isVideo && safeVideoSrc ? (
+              <div
+                ref={videoContainerRef}
+                className="w-full h-full"
+                dangerouslySetInnerHTML={{ __html: heroVideoMarkup }}
+              />
+            ) : (
+              <img
+                src={current.image || heroFlatlay}
+                alt={current.title}
+                className="w-full h-full object-cover object-center"
+              />
+            )}
 
-        {/* Multi-stage Luxury Dark Gradient Mask */}
-        <div className="absolute inset-0 z-0 pointer-events-none bg-gradient-to-t from-[#071324] via-[#071324]/60 to-black/45"></div>
-        <div className="absolute inset-0 z-0 pointer-events-none bg-[radial-gradient(circle_at_center,rgba(184,144,71,0.14),transparent_70%)]"></div>
+            {/* Contrast Scrim tailored per slide alignment */}
+            {current.align === 'center' ? (
+              <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(35,64,118,0.42),rgba(20,38,72,0.22)_70%)]" />
+            ) : (
+              <div className="absolute inset-0 bg-gradient-to-r from-[#122645]/82 via-[#18335E]/52 to-transparent" />
+            )}
+          </motion.div>
+        </AnimatePresence>
 
-        {/* Ambient Glows */}
-        <div className="absolute top-1/4 left-1/4 w-72 sm:w-96 h-72 sm:h-96 bg-[#b89047]/10 rounded-full blur-[100px] pointer-events-none animate-pulse"></div>
-        <div className="absolute bottom-1/3 right-1/4 w-60 sm:w-80 h-60 sm:h-80 bg-[#b89047]/10 rounded-full blur-[90px] pointer-events-none"></div>
-
-        {/* Content Layer */}
-        <div className="relative z-10 container mx-auto px-5 sm:px-6 max-w-5xl flex flex-col items-center">
-          
-          {/* Subtle Tagline Badge */}
-          <div className="inline-flex items-center gap-2 px-3.5 sm:px-4 py-1.5 sm:py-2 rounded-full bg-white/10 border border-white/15 shadow-sm mb-5 sm:mb-8 backdrop-blur-md">
-            <span className="w-1.5 h-1.5 rounded-full bg-[#b89047] animate-ping"></span>
-            <span className="text-[9px] sm:text-[10px] font-bold tracking-[0.22em] uppercase text-white font-sans">
-              Board-Led Longevity Portal
-            </span>
-          </div>
-
-          {/* Luxury Serif Title */}
-          <h1 className="text-3xl sm:text-5xl md:text-6xl lg:text-7xl font-bold tracking-tight leading-[1.14] text-white mb-4 sm:mb-6 md:mb-8 font-serif max-w-4xl mx-auto px-2 uppercase drop-shadow-md">
-            {displayData.title.split(' ').map((word, i) => (
-              <span key={i} className={i % 3 === 2 ? "text-[#b89047] block sm:inline" : ""}>
-                {word}{" "}
+        {/* Hero Typography Overlay */}
+        <div className="relative z-10 h-full max-w-7xl mx-auto px-5 sm:px-8 flex flex-col justify-center pb-16">
+          <AnimatePresence mode="wait">
+            <motion.div
+              key={current.id}
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -12 }}
+              transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
+              className={
+                current.align === 'center'
+                  ? 'max-w-3xl mx-auto text-center space-y-5 sm:space-y-6'
+                  : 'max-w-2xl text-left space-y-5 sm:space-y-6'
+              }
+            >
+              <span className="inline-block text-[10px] sm:text-[11px] font-semibold uppercase tracking-[0.26em] text-white/90 drop-shadow-xs">
+                {current.eyebrow}
               </span>
-            ))}
-          </h1>
 
-          {/* Subtitle */}
-          <p className="text-xs sm:text-sm md:text-base mb-8 sm:mb-10 md:mb-12 text-slate-300 font-medium max-w-xl sm:max-w-2xl mx-auto leading-relaxed px-4 font-sans tracking-wide">
-            {displayData.subtitle}
-          </p>
+              <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-[4.1rem] font-sans font-semibold text-white tracking-tight leading-[1.08] drop-shadow-md">
+                {current.title}
+              </h1>
 
-          {/* Action Buttons */}
-          <div className="flex flex-col sm:flex-row gap-3.5 sm:gap-5 w-full sm:w-auto px-4 sm:px-0 justify-center max-w-xs sm:max-w-none mx-auto">
-            <Link
-              to="/quiz"
-              className="bg-gradient-to-r from-[#b89047] to-[#cba463] hover:from-[#cba463] hover:to-[#b89047] text-[#071324] font-black uppercase tracking-widest text-[10px] sm:text-[11px] px-8 sm:px-12 py-3.5 sm:py-4.5 rounded-xl shadow-xl hover:-translate-y-0.5 active:translate-y-0 transition-all duration-300 text-center no-underline"
-            >
-              Assess Biological Age
-            </Link>
-            <Link
-              to="/doctor/join"
-              className="bg-white/5 border border-white/20 text-white hover:bg-white/10 hover:border-[#b89047]/50 font-bold uppercase tracking-widest text-[10px] sm:text-[11px] px-8 sm:px-12 py-3.5 sm:py-4.5 rounded-xl backdrop-blur-md hover:-translate-y-0.5 active:translate-y-0 transition-all duration-300 text-center no-underline"
-            >
-              Consult Advisory Board
-            </Link>
-          </div>
+              <p
+                className={`text-sm sm:text-base md:text-lg text-white/92 font-normal leading-relaxed drop-shadow-xs ${
+                  current.align === 'center' ? 'max-w-xl mx-auto' : 'max-w-lg'
+                }`}
+              >
+                {current.subtitle}
+              </p>
+
+              <div
+                className={`flex flex-wrap items-center gap-3.5 pt-2 ${
+                  current.align === 'center' ? 'justify-center' : 'justify-start'
+                }`}
+              >
+                <Link
+                  to={current.primaryLink}
+                  className="bg-white hover:bg-[#EBF2FC] text-[#111827] hover:text-[#1E50A2] font-semibold text-xs sm:text-sm px-7 sm:px-8 py-3.5 rounded-full shadow-xl hover:-translate-y-0.5 transition-all duration-300 inline-flex items-center gap-2 no-underline"
+                >
+                  <span>{current.primaryText}</span>
+                  <ArrowRight size={15} />
+                </Link>
+                <Link
+                  to={current.secondaryLink}
+                  className="bg-white/15 hover:bg-white/25 backdrop-blur-md border border-white/55 text-white font-semibold text-xs sm:text-sm px-7 py-3.5 rounded-full hover:-translate-y-0.5 transition-all duration-300 inline-flex items-center no-underline"
+                >
+                  {current.secondaryText}
+                </Link>
+              </div>
+            </motion.div>
+          </AnimatePresence>
         </div>
 
-        {/* Desktop Scrolling Mouse Indicator */}
-        <div className="hidden md:flex absolute bottom-6 left-1/2 -translate-x-1/2 z-10 flex-col items-center gap-1.5 opacity-60 hover:opacity-90 transition-opacity pointer-events-none">
-          <span className="text-[8px] font-bold tracking-[0.2em] text-white uppercase font-sans">Explore</span>
-          <div className="w-4 h-7 border border-white/25 rounded-full flex justify-center p-1">
-            <div className="w-1 h-1.5 bg-[#b89047] rounded-full animate-bounce"></div>
+        {/* Bottom Progress Indicator Tabs + Pause Toggle (layr.in inspired) */}
+        <div className="absolute bottom-6 sm:bottom-8 left-0 right-0 z-20 px-5 sm:px-8">
+          <div className="max-w-7xl mx-auto flex items-center justify-between gap-6">
+            <div className="grid grid-cols-3 gap-3 sm:gap-8 flex-1 max-w-2xl">
+              {slides.map((slide, idx) => {
+                const isActive = idx === activeSlide;
+                return (
+                  <button
+                    key={slide.id}
+                    type="button"
+                    onClick={() => setActiveSlide(idx)}
+                    className="text-left group cursor-pointer focus:outline-none"
+                  >
+                    <span
+                      className={`block text-[9px] sm:text-[10px] font-semibold uppercase tracking-[0.2em] mb-2 truncate transition-colors ${
+                        isActive ? 'text-white' : 'text-white/55 group-hover:text-white/85'
+                      }`}
+                    >
+                      {slide.tabLabel}
+                    </span>
+                    <div className="h-[2px] w-full bg-white/30 rounded-full overflow-hidden">
+                      {isActive ? (
+                        <motion.div
+                          key={`${activeSlide}-${isPaused}`}
+                          initial={{ width: '0%' }}
+                          animate={{ width: isPaused ? '35%' : '100%' }}
+                          transition={{
+                            duration: isPaused ? 0.3 : SLIDE_DURATION_MS / 1000,
+                            ease: 'linear',
+                          }}
+                          className="h-full bg-white"
+                        />
+                      ) : (
+                        <div className="h-full w-0" />
+                      )}
+                    </div>
+                  </button>
+                );
+              })}
+            </div>
+
+            <button
+              type="button"
+              onClick={() => setIsPaused((prev) => !prev)}
+              aria-label={isPaused ? 'Resume slider' : 'Pause slider'}
+              className="w-9 h-9 sm:w-10 sm:h-10 rounded-full border border-white/50 bg-white/10 backdrop-blur-md text-white hover:bg-white/25 flex items-center justify-center transition-colors cursor-pointer shrink-0"
+            >
+              {isPaused ? <Play size={14} /> : <Pause size={14} />}
+            </button>
           </div>
         </div>
       </section>
 
-      {/* DIAGNOSTIC & CLINICAL PATHWAYS (RESPONSIVE GLASS CARDS) */}
-      <section className="bg-[#050e1d] border-b border-white/10 py-6 sm:py-8 px-4 sm:px-6 relative z-20">
-        <div className="max-w-7xl mx-auto">
-          <div className="flex items-center justify-between mb-4 px-2">
-            <div className="flex items-center gap-2">
-              <span className="w-1.5 h-1.5 rounded-full bg-[#b89047]" />
-              <h3 className="text-[10px] sm:text-[11px] font-bold uppercase tracking-[0.22em] text-[#b89047] font-sans">
-                Diagnostic & Clinical Pathways
-              </h3>
-            </div>
-            <Link
-              to="/shop"
-              className="text-[9px] font-bold uppercase tracking-widest text-slate-400 hover:text-white flex items-center gap-1 transition-colors no-underline"
-            >
-              All Stacks <ArrowRight size={10} />
-            </Link>
+      {/* CLINICAL STANDARDS TRUST STRIP + PATHWAYS (Highseller inspired) */}
+      <section className="bg-white border-b border-[#E5E1D8]">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 border-b border-[#EFECE5] flex flex-wrap items-center justify-center sm:justify-between gap-4 text-[11px] font-semibold text-[#4B5563]">
+          <span className="uppercase tracking-[0.2em] text-[#94A3B8] text-[9.5px]">
+            Clinical Standards
+          </span>
+          <div className="flex flex-wrap items-center justify-center gap-6 sm:gap-10">
+            <span className="inline-flex items-center gap-1.5 text-[#111827]">
+              <span className="w-1.5 h-1.5 rounded-full bg-[#1E50A2]" /> Third-Party HPLC Tested
+            </span>
+            <span className="inline-flex items-center gap-1.5 text-[#111827]">
+              <span className="w-1.5 h-1.5 rounded-full bg-[#1E50A2]" /> Clean Liposomal Delivery
+            </span>
+            <span className="inline-flex items-center gap-1.5 text-[#111827]">
+              <span className="w-1.5 h-1.5 rounded-full bg-[#1E50A2]" /> Board-Led Formulations
+            </span>
+            <span className="inline-flex items-center gap-1.5 text-[#111827]">
+              <span className="w-1.5 h-1.5 rounded-full bg-[#1E50A2]" /> Express Pan-India Dispatch
+            </span>
           </div>
+        </div>
+      </section>
 
-          <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
-            {pathways.map((item, index) => (
-              <Link
-                key={index}
-                to={item.path}
-                className="group p-3.5 sm:p-4 rounded-2xl bg-[#0a192f]/70 border border-white/10 hover:border-[#b89047]/40 hover:bg-[#0a192f] transition-all duration-300 flex items-center gap-3 no-underline shadow-sm active:scale-[0.98]"
-              >
-                <div className="w-10 h-10 rounded-xl bg-[#b89047]/15 border border-[#b89047]/30 text-[#b89047] flex items-center justify-center shrink-0 group-hover:bg-[#b89047] group-hover:text-[#071324] transition-all duration-300">
-                  {item.icon}
+      {/* CLINICAL PATHWAYS QUICK BAR */}
+      <section className="bg-[#FAF9F6] border-b border-[#E5E1D8] py-7 px-4 sm:px-6 lg:px-8">
+        <div className="max-w-7xl mx-auto grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-5">
+          {pathways.map((item) => (
+            <Link
+              key={item.path}
+              to={item.path}
+              className="group p-4 sm:p-5 rounded-2xl bg-white border border-[#E6E2D8] hover:border-[#1E50A2]/45 hover:shadow-md hover:shadow-[#1E50A2]/5 transition-all duration-300 flex items-center gap-3.5 no-underline"
+            >
+              <div className="w-10 h-10 rounded-xl bg-[#EBF2FC] text-[#1E50A2] flex items-center justify-center shrink-0 group-hover:bg-[#1E50A2] group-hover:text-white transition-colors duration-300">
+                {item.icon}
+              </div>
+              <div className="min-w-0 flex-1">
+                <div className="flex items-center justify-between gap-2">
+                  <span className="text-[9px] font-bold uppercase tracking-[0.2em] text-[#94A3B8]">
+                    {item.index}
+                  </span>
+                  <ArrowRight
+                    size={12}
+                    className="text-[#94A3B8] group-hover:text-[#1E50A2] group-hover:translate-x-0.5 transition-all"
+                  />
                 </div>
-                <div className="min-w-0 flex-1">
-                  <h4 className="text-xs font-bold text-white uppercase tracking-wider font-serif truncate group-hover:text-[#b89047] transition-colors">
-                    {item.title}
-                  </h4>
-                  <p className="text-[9px] text-slate-400 font-sans truncate font-medium mt-0.5">
-                    {item.subtitle}
-                  </p>
-                </div>
-              </Link>
-            ))}
-          </div>
+                <h4 className="text-sm font-serif font-semibold text-[#111827] group-hover:text-[#1E50A2] transition-colors truncate mt-0.5">
+                  {item.title}
+                </h4>
+                <p className="text-[10px] text-[#64748B] truncate font-medium">{item.subtitle}</p>
+              </div>
+            </Link>
+          ))}
         </div>
       </section>
     </>
