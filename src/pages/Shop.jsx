@@ -5,7 +5,7 @@ import ProductList from '../components/ProductList';
 import PriceFilter from '../components/PriceFilter';
 
 const Shop = () => {
-  const [priceRange, setPriceRange] = useState([200, 15000]);
+  const [priceRange, setPriceRange] = useState([0, 15000]);
   const location = useLocation();
   const queryParams = new URLSearchParams(location.search);
   const urlCategory = queryParams.get('category');
@@ -56,7 +56,7 @@ const Shop = () => {
 
             <div className="w-full md:w-80 shrink-0">
               <PriceFilter
-                min={200}
+                min={0}
                 max={15000}
                 onPriceChange={(newRange) => setPriceRange(newRange)}
               />
