@@ -1,7 +1,5 @@
 // src/pages/Science.jsx
-// eslint-disable-next-line no-unused-vars
-import React from 'react';
-import { Shield, Sparkles, BookOpen, FileText, CheckCircle2, ChevronRight, HelpCircle, Dna, Activity, Heart, Zap } from 'lucide-react';
+import { Shield, Sparkles, BookOpen, ChevronRight, HelpCircle } from 'lucide-react';
 
 const Science = () => {
   // 8 Flagship Formulations Molecular Science
@@ -177,141 +175,132 @@ const Science = () => {
   ];
 
   return (
-    <div className="bg-[#faf9f6] text-[#0a192f] min-h-screen overflow-x-hidden selection:bg-[#b89047] selection:text-white">
-      
-      {/* 1. HERO BANNER */}
-      <section className="relative py-16 sm:py-24 px-4 sm:px-6 overflow-hidden bg-[#071324] text-white border-b border-white/5">
-        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[350px] sm:w-[600px] h-[350px] sm:h-[600px] bg-[#b89047]/10 rounded-full blur-[140px] pointer-events-none"></div>
-        
+    <div className="bg-[#FAF9F6] text-[#111827] min-h-screen overflow-x-clip selection:bg-[#1E50A2] selection:text-white">
+      {/* 1. HERO BANNER (CLINICAL SAPPHIRE EDITORIAL) */}
+      <section className="relative py-16 sm:py-24 px-4 sm:px-6 overflow-hidden bg-gradient-to-br from-[#0F2750] via-[#173E82] to-[#1E50A2] text-white">
         <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8 sm:gap-12 items-center relative z-10">
-          <div className="lg:col-span-7 space-y-4 sm:space-y-6 text-left">
-            <span className="text-[#b89047] font-bold uppercase tracking-[0.25em] text-[9px] flex items-center gap-2">
-              <BookOpen size={12} className="text-[#b89047]" /> BIOHACKER'S FUEL CLINICAL PORTAL
+          <div className="lg:col-span-7 space-y-5 text-left">
+            <span className="text-[#F2D184] font-bold uppercase tracking-[0.25em] text-[10px] inline-flex items-center gap-2">
+              <BookOpen size={13} /> BIOHACKER&apos;S FUEL CLINICAL PORTAL
             </span>
-            <h1 className="text-3xl sm:text-5xl md:text-6xl font-extrabold tracking-tight uppercase leading-tight font-serif text-white">
+            <h1 className="text-4xl sm:text-5xl md:text-6xl font-semibold tracking-tight leading-tight text-white">
               Science Hub
             </h1>
-            <p className="text-slate-300 text-xs sm:text-sm font-medium leading-relaxed max-w-xl font-sans">
-              Bridging the gap between molecular biochemistry and clinical longevity. Explore the clinical evidence, active ingredient science, and cellular pathways underlying the 8 Biohacker's Fuel flagship formulations.
+            <p className="text-white/85 text-sm sm:text-base leading-relaxed max-w-xl">
+              Bridging molecular biochemistry and clinical longevity. Explore the peer-reviewed clinical evidence, active ingredient science, and cellular pathways behind our 8 flagship formulations.
             </p>
-            
-            {/* Quick links to page anchor sections */}
-            <div className="flex flex-wrap gap-2.5 sm:gap-3 pt-2 sm:pt-4">
-              <a href="#ingredient-science" className="bg-white/10 hover:bg-[#b89047] hover:text-[#071324] text-white px-4 sm:px-5 py-2 sm:py-2.5 rounded-full text-[9px] sm:text-[10px] font-bold uppercase tracking-wider transition-all duration-300 no-underline shadow-sm">
+
+            <div className="flex flex-wrap gap-2.5 pt-2">
+              <a href="#ingredient-science" className="bg-white/15 hover:bg-white hover:text-[#1E50A2] text-white border border-white/25 px-5 py-2.5 rounded-full text-xs font-semibold transition-all duration-300 no-underline">
                 Ingredient Science
               </a>
-              <a href="#research-articles" className="bg-white/10 hover:bg-[#b89047] hover:text-[#071324] text-white px-4 sm:px-5 py-2 sm:py-2.5 rounded-full text-[9px] sm:text-[10px] font-bold uppercase tracking-wider transition-all duration-300 no-underline shadow-sm">
+              <a href="#research-articles" className="bg-white/15 hover:bg-white hover:text-[#1E50A2] text-white border border-white/25 px-5 py-2.5 rounded-full text-xs font-semibold transition-all duration-300 no-underline">
                 Research Articles
               </a>
-              <a href="#longevity-myths" className="bg-white/10 hover:bg-[#b89047] hover:text-[#071324] text-white px-4 sm:px-5 py-2 sm:py-2.5 rounded-full text-[9px] sm:text-[10px] font-bold uppercase tracking-wider transition-all duration-300 no-underline shadow-sm">
+              <a href="#longevity-myths" className="bg-white/15 hover:bg-white hover:text-[#1E50A2] text-white border border-white/25 px-5 py-2.5 rounded-full text-xs font-semibold transition-all duration-300 no-underline">
                 Longevity Myths
               </a>
-              <a href="#clinical-references" className="bg-white/10 hover:bg-[#b89047] hover:text-[#071324] text-white px-4 sm:px-5 py-2 sm:py-2.5 rounded-full text-[9px] sm:text-[10px] font-bold uppercase tracking-wider transition-all duration-300 no-underline shadow-sm">
+              <a href="#clinical-references" className="bg-white/15 hover:bg-white hover:text-[#1E50A2] text-white border border-white/25 px-5 py-2.5 rounded-full text-xs font-semibold transition-all duration-300 no-underline">
                 Clinical References
               </a>
             </div>
           </div>
 
           <div className="lg:col-span-5 relative">
-            <div className="relative aspect-[4/3] rounded-2xl sm:rounded-[2.5rem] overflow-hidden border border-white/10 shadow-2xl">
-              <img 
-                src="https://images.unsplash.com/photo-1507668077129-56e32842fceb?auto=format&fit=crop&q=80&w=800" 
-                alt="Molecular Research Hub" 
-                className="w-full h-full object-cover" 
+            <div className="relative aspect-[4/3] rounded-3xl overflow-hidden border border-white/20 shadow-2xl">
+              <img
+                src="https://images.unsplash.com/photo-1507668077129-56e32842fceb?auto=format&fit=crop&q=80&w=800"
+                alt="Molecular Research Hub"
+                className="w-full h-full object-cover"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-[#071324]/70 to-transparent"></div>
             </div>
           </div>
         </div>
       </section>
 
       {/* 2. INGREDIENT SCIENCE - 8 FLAGSHIP FORMULATIONS */}
-      <section id="ingredient-science" className="py-14 sm:py-20 md:py-24 px-4 sm:px-6 max-w-7xl mx-auto scroll-mt-20">
-        <div className="text-center mb-10 sm:mb-16 space-y-2 sm:space-y-3">
-          <span className="text-[#b89047] font-bold uppercase tracking-[0.25em] text-[9px] flex items-center justify-center gap-2">
-            <Sparkles size={12} /> CLINICAL BIO-METRICS
+      <section id="ingredient-science" className="py-16 sm:py-24 px-4 sm:px-6 max-w-7xl mx-auto scroll-mt-28">
+        <div className="text-center mb-12 sm:mb-16 space-y-2.5">
+          <span className="text-[#1E50A2] font-bold uppercase tracking-[0.25em] text-[10px] inline-flex items-center justify-center gap-2">
+            <Sparkles size={13} /> Clinical Biometrics
           </span>
-          <h2 className="text-2xl sm:text-3xl md:text-5xl font-extrabold text-[#0a192f] uppercase tracking-tight font-serif">
+          <h2 className="text-3xl sm:text-4xl md:text-5xl font-semibold text-[#111827] tracking-tight">
             Ingredient Science
           </h2>
-          <p className="text-xs sm:text-sm text-slate-600 font-medium max-w-xl mx-auto leading-relaxed font-sans">
+          <p className="text-sm text-[#525E70] max-w-xl mx-auto leading-relaxed">
             A granular molecular breakdown of our 8 flagship formulations, active biological mechanisms, and clinical dosage standards.
           </p>
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 sm:gap-8">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-7 sm:gap-8">
           {molecules.map((mol, i) => (
-            <div 
-              key={i} 
-              className="bg-white border border-[#0a192f]/10 rounded-2xl sm:rounded-[2.5rem] p-5 sm:p-7 hover:border-[#b89047]/40 transition-all duration-500 shadow-sm hover:shadow-xl flex flex-col justify-between group"
+            <div
+              key={i}
+              className="bg-white border border-[#DCE5F2] rounded-3xl overflow-hidden hover:border-[#1E50A2]/40 transition-all duration-300 shadow-2xs hover:shadow-xl hover:shadow-[#1E50A2]/8 flex flex-col justify-between group"
             >
               <div>
-                {/* Molecule Card Image & Badge */}
-                <div className="h-48 sm:h-56 w-full rounded-xl sm:rounded-2xl overflow-hidden mb-5 sm:mb-6 relative bg-[#071324]">
-                  <img 
-                    src={mol.image} 
-                    alt={mol.name} 
-                    className="w-full h-full object-cover opacity-85 group-hover:scale-105 group-hover:opacity-100 transition-all duration-700" 
+                <div className="h-52 sm:h-56 w-full overflow-hidden relative bg-[#EEF3FA]">
+                  <img
+                    src={mol.image}
+                    alt={mol.name}
+                    className="w-full h-full object-cover group-hover:scale-105 transition-all duration-700"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-[#071324] via-transparent to-transparent"></div>
-                  <span className="absolute bottom-3 left-3 text-[8.5px] sm:text-[9px] font-bold text-[#b89047] uppercase tracking-wider bg-[#0a192f]/90 border border-[#b89047]/30 backdrop-blur-md px-3 py-1 rounded-full">
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#0D1E3B]/70 via-transparent to-transparent" />
+                  <span className="absolute bottom-3.5 left-4 text-[10px] font-semibold uppercase tracking-wider bg-white/95 text-[#1E50A2] px-3 py-1 rounded-full">
                     {mol.purity}
                   </span>
-                  <span className="absolute top-3 right-3 text-[8px] font-black text-white/90 uppercase tracking-widest bg-black/60 px-2.5 py-1 rounded-md font-mono">
+                  <span className="absolute top-3.5 right-4 text-[10px] font-bold text-white uppercase tracking-widest bg-[#1E50A2]/90 px-3 py-1 rounded-full">
                     SPEC 0{i + 1}
                   </span>
                 </div>
 
-                {/* Content */}
-                <div className="space-y-3 sm:space-y-4">
+                <div className="p-6 sm:p-8 space-y-4">
                   <div>
-                    <span className="text-[8.5px] sm:text-[9px] font-bold text-[#b89047] uppercase tracking-[0.18em] block font-sans">
+                    <span className="text-[10px] font-bold text-[#1E50A2] uppercase tracking-[0.2em] block">
                       Formula Specification 0{i + 1}
                     </span>
-                    <h3 className="text-xl sm:text-2xl font-bold text-[#0a192f] uppercase tracking-tight font-serif mt-0.5">
+                    <h3 className="text-xl sm:text-2xl font-semibold text-[#111827] tracking-tight mt-1">
                       {mol.name}
                     </h3>
-                    <p className="text-[10px] sm:text-xs text-[#b89047] font-semibold uppercase tracking-wider font-sans mt-0.5">
+                    <p className="text-xs text-[#B89047] font-semibold uppercase tracking-wider mt-1">
                       {mol.positioning}
                     </p>
                   </div>
 
-                  <p className="text-xs text-slate-600 leading-relaxed font-sans">
+                  <p className="text-sm text-[#525E70] leading-relaxed">
                     {mol.clinicalBenefit}
                   </p>
 
-                  {/* Biological Mechanism Tags */}
                   <div className="flex flex-wrap gap-1.5 pt-1">
                     {mol.pathways.map((pathway, pIdx) => (
-                      <span 
-                        key={pIdx} 
-                        className="text-[8px] sm:text-[8.5px] font-semibold text-slate-700 bg-slate-100 border border-slate-200/80 px-2.5 py-0.5 rounded-full"
+                      <span
+                        key={pIdx}
+                        className="text-[11px] font-medium text-[#1E50A2] bg-[#F4F8FE] border border-[#DCE5F2] px-3 py-1 rounded-full"
                       >
                         {pathway}
                       </span>
                     ))}
                   </div>
 
-                  <div className="p-3 sm:p-3.5 bg-[#faf9f6] border border-[#0a192f]/5 rounded-xl">
-                    <span className="text-[8px] font-bold text-slate-400 uppercase tracking-wider block mb-1">
-                      Clinical Evidence Summary:
+                  <div className="p-4 bg-[#FAF9F6] border border-[#E5E1D8] rounded-2xl">
+                    <span className="text-[10px] font-bold text-[#64748B] uppercase tracking-wider block mb-1">
+                      Clinical Evidence Summary
                     </span>
-                    <p className="text-[10.5px] sm:text-[11px] text-[#0a192f] italic font-medium font-serif leading-relaxed">
-                      "{mol.studies}"
+                    <p className="text-xs text-[#111827] leading-relaxed">
+                      &ldquo;{mol.studies}&rdquo;
                     </p>
                   </div>
                 </div>
               </div>
 
-              {/* Target & Specs Footer */}
-              <div className="mt-5 sm:mt-6 pt-4 border-t border-[#0a192f]/5 space-y-2 text-[9px] sm:text-[10px] font-bold uppercase tracking-wider">
-                <div className="flex justify-between items-center">
-                  <span className="text-slate-400">Target Marker:</span>
-                  <span className="text-[#0a192f] font-sans text-right truncate max-w-[65%]">{mol.target}</span>
+              <div className="px-6 sm:px-8 py-4 border-t border-[#EBF2FC] bg-[#F8FAFC] space-y-1.5 text-[11px]">
+                <div className="flex justify-between items-center gap-3">
+                  <span className="text-[#64748B] font-semibold uppercase tracking-wider">Target:</span>
+                  <span className="text-[#111827] font-semibold text-right truncate max-w-[65%]">{mol.target}</span>
                 </div>
-                <div className="flex justify-between items-center">
-                  <span className="text-slate-400">Molecular Engine / Weight:</span>
-                  <span className="text-[#b89047] font-mono text-right truncate max-w-[65%]">{mol.molecularWeight}</span>
+                <div className="flex justify-between items-center gap-3">
+                  <span className="text-[#64748B] font-semibold uppercase tracking-wider">Molecular Weight:</span>
+                  <span className="text-[#1E50A2] font-mono font-semibold text-right truncate max-w-[65%]">{mol.molecularWeight}</span>
                 </div>
               </div>
             </div>
@@ -319,52 +308,51 @@ const Science = () => {
         </div>
       </section>
 
-      {/* 3. RESEARCH ARTICLES (Navy Blue Contrast Block) */}
-      <section id="research-articles" className="py-14 sm:py-20 md:py-24 px-4 sm:px-6 bg-[#071324] text-white border-y border-white/5 scroll-mt-20">
+      {/* 3. RESEARCH ARTICLES (AIRY ICE BLUE SECTION) */}
+      <section id="research-articles" className="py-16 sm:py-24 px-4 sm:px-6 bg-[#EEF3FA] border-y border-[#D8E3F2] scroll-mt-28">
         <div className="max-w-7xl mx-auto">
-          <div className="text-center mb-10 sm:mb-16 space-y-2 sm:space-y-3">
-            <span className="text-[#b89047] font-bold uppercase tracking-[0.25em] text-[9px] flex items-center justify-center gap-2">
-              <Shield size={12} className="text-[#b89047]" /> CLINICAL RESEARCH LIBRARY
+          <div className="text-center mb-12 sm:mb-16 space-y-2.5">
+            <span className="text-[#1E50A2] font-bold uppercase tracking-[0.25em] text-[10px] inline-flex items-center justify-center gap-2">
+              <Shield size={13} /> Clinical Research Library
             </span>
-            <h2 className="text-2xl sm:text-3xl md:text-5xl font-extrabold text-white uppercase tracking-tight font-serif">
+            <h2 className="text-3xl sm:text-4xl md:text-5xl font-semibold text-[#111827] tracking-tight">
               Research Articles
             </h2>
-            <p className="text-xs sm:text-sm text-slate-300 font-medium max-w-xl mx-auto leading-relaxed font-sans">
-              Scientific papers and publications addressing the biological frameworks of human senescence and longevity protocols.
+            <p className="text-sm text-[#525E70] max-w-xl mx-auto leading-relaxed">
+              Scientific papers and briefings addressing the biological frameworks of cellular resilience and longevity protocols.
             </p>
           </div>
 
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 sm:gap-8">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-7 sm:gap-8">
             {articles.map((article, i) => (
-              <div key={i} className="bg-[#0f274a] border border-white/10 rounded-2xl sm:rounded-[2.5rem] overflow-hidden hover:border-[#b89047]/30 transition-all duration-300 flex flex-col justify-between group shadow-lg">
-                <div className="relative h-52 sm:h-60 w-full overflow-hidden bg-black">
-                  <img 
-                    src={article.image} 
-                    alt={article.title} 
-                    className="w-full h-full object-cover opacity-85 group-hover:scale-105 group-hover:opacity-100 transition-all duration-700" 
+              <div key={i} className="bg-white border border-[#DCE5F2] rounded-3xl overflow-hidden hover:border-[#1E50A2]/40 transition-all duration-300 flex flex-col justify-between group shadow-2xs">
+                <div className="relative h-56 w-full overflow-hidden bg-[#F2F6FB]">
+                  <img
+                    src={article.image}
+                    alt={article.title}
+                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-[#0f274a] via-transparent to-transparent"></div>
-                  <span className="absolute bottom-3 sm:bottom-4 left-4 sm:left-6 bg-[#b89047] text-[#071324] text-[8.5px] sm:text-[9px] font-black uppercase tracking-widest px-3 py-1 rounded-full">
+                  <span className="absolute bottom-4 left-5 bg-[#1E50A2] text-white text-[10px] font-bold uppercase tracking-wider px-3.5 py-1 rounded-full">
                     {article.category}
                   </span>
                 </div>
-                
-                <div className="p-5 sm:p-8 space-y-3 sm:space-y-4 flex-1 flex flex-col justify-between">
-                  <div className="space-y-2 sm:space-y-3">
-                    <h3 className="text-lg sm:text-xl md:text-2xl font-bold text-white uppercase tracking-wider font-serif">
+
+                <div className="p-6 sm:p-8 space-y-4 flex-1 flex flex-col justify-between">
+                  <div className="space-y-2.5">
+                    <h3 className="text-xl sm:text-2xl font-semibold text-[#111827] leading-snug">
                       {article.title}
                     </h3>
-                    <p className="text-xs text-slate-300 leading-relaxed font-sans">
+                    <p className="text-sm text-[#525E70] leading-relaxed">
                       {article.description}
                     </p>
                   </div>
-                  
-                  <div className="pt-4 sm:pt-6 border-t border-white/5 flex items-center justify-between">
-                    <span className="text-[8.5px] sm:text-[9px] font-bold text-slate-400 uppercase tracking-widest">
-                      Peer Reviewed Publication
+
+                  <div className="pt-4 border-t border-[#EBF2FC] flex items-center justify-between">
+                    <span className="text-[11px] font-semibold text-[#64748B] uppercase tracking-wider">
+                      Peer-Reviewed Briefing
                     </span>
-                    <a href="#clinical-references" className="text-[#b89047] hover:text-white text-[9.5px] sm:text-[10px] font-bold uppercase tracking-widest flex items-center gap-1 transition-colors no-underline">
-                      View Citation <ChevronRight size={12} />
+                    <a href="#clinical-references" className="text-[#1E50A2] hover:underline text-xs font-semibold uppercase tracking-wider flex items-center gap-1 no-underline">
+                      View Citation <ChevronRight size={14} />
                     </a>
                   </div>
                 </div>
@@ -374,51 +362,48 @@ const Science = () => {
         </div>
       </section>
 
-      {/* 4. LONGEVITY MYTHS (Light Premium Section) */}
-      <section id="longevity-myths" className="py-14 sm:py-20 md:py-24 px-4 sm:px-6 max-w-7xl mx-auto scroll-mt-20">
-        <div className="text-center mb-10 sm:mb-16 space-y-2 sm:space-y-3">
-          <span className="text-[#b89047] font-bold uppercase tracking-[0.25em] text-[9px] flex items-center justify-center gap-2">
-            <HelpCircle size={12} /> BIOLOGICAL MYTHS DEBUNKED
+      {/* 4. LONGEVITY MYTHS */}
+      <section id="longevity-myths" className="py-16 sm:py-24 px-4 sm:px-6 max-w-7xl mx-auto scroll-mt-28">
+        <div className="text-center mb-12 sm:mb-16 space-y-2.5">
+          <span className="text-[#1E50A2] font-bold uppercase tracking-[0.25em] text-[10px] inline-flex items-center justify-center gap-2">
+            <HelpCircle size={13} /> Biological Myths Debunked
           </span>
-          <h2 className="text-2xl sm:text-3xl md:text-5xl font-extrabold text-[#0a192f] uppercase tracking-tight font-serif">
+          <h2 className="text-3xl sm:text-4xl md:text-5xl font-semibold text-[#111827] tracking-tight">
             Longevity Myths
           </h2>
-          <p className="text-xs sm:text-sm text-slate-600 font-medium max-w-xl mx-auto leading-relaxed font-sans">
-            Deconstructing common misconceptions surrounding cellular aging through rigorous clinical biotechnology.
+          <p className="text-sm text-[#525E70] max-w-xl mx-auto leading-relaxed">
+            Clarifying common misconceptions surrounding bioavailability and cellular nutrition.
           </p>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
           {myths.map((item, i) => (
-            <div key={i} className="bg-white border border-[#0a192f]/10 rounded-2xl sm:rounded-[2.5rem] p-6 sm:p-8 shadow-sm flex flex-col justify-between hover:shadow-md transition-shadow duration-300">
-              <div className="space-y-4 sm:space-y-6">
-                {/* Topic Header */}
-                <div className="flex justify-between items-center pb-3 sm:pb-4 border-b border-[#0a192f]/5">
-                  <span className="text-[9.5px] sm:text-[10px] font-bold text-[#b89047] uppercase tracking-widest">
+            <div key={i} className="bg-white border border-[#DCE5F2] rounded-3xl p-7 sm:p-8 shadow-2xs flex flex-col justify-between">
+              <div className="space-y-5">
+                <div className="flex justify-between items-center pb-4 border-b border-[#EBF2FC]">
+                  <span className="text-[10px] font-bold text-[#1E50A2] uppercase tracking-widest">
                     {item.topic}
                   </span>
-                  <span className="w-6 h-6 rounded-full bg-rose-50 flex items-center justify-center text-rose-500 font-extrabold text-xs">
+                  <span className="w-6 h-6 rounded-full bg-rose-50 flex items-center justify-center text-rose-500 font-bold text-xs">
                     ✕
                   </span>
                 </div>
 
-                {/* The Myth */}
-                <div className="space-y-1.5 sm:space-y-2">
-                  <span className="text-[8.5px] sm:text-[9px] font-black uppercase tracking-wider text-rose-500 block">
+                <div className="space-y-1.5">
+                  <span className="text-[10px] font-bold uppercase tracking-wider text-rose-600 block">
                     The Myth
                   </span>
-                  <h4 className="text-sm sm:text-base font-bold text-slate-600 italic leading-relaxed font-serif">
-                    "{item.myth}"
+                  <h4 className="text-sm sm:text-base font-semibold text-[#4B5563] leading-relaxed">
+                    &ldquo;{item.myth}&rdquo;
                   </h4>
                 </div>
 
-                {/* The Science */}
-                <div className="space-y-1.5 sm:space-y-2 pt-3 sm:pt-4 border-t border-dashed border-slate-100">
-                  <span className="text-[8.5px] sm:text-[9px] font-black uppercase tracking-wider text-emerald-600 flex items-center gap-1">
-                    <span className="w-4 h-4 rounded-full bg-emerald-50 text-emerald-600 flex items-center justify-center text-[9px]">✓</span> 
-                    The Clinical Science
+                <div className="space-y-1.5 pt-4 border-t border-dashed border-[#DCE5F2]">
+                  <span className="text-[10px] font-bold uppercase tracking-wider text-emerald-700 flex items-center gap-1.5">
+                    <span className="w-4 h-4 rounded-full bg-emerald-50 text-emerald-600 flex items-center justify-center text-[10px]">✓</span>
+                    Clinical Science
                   </span>
-                  <p className="text-xs text-slate-600 leading-relaxed font-sans">
+                  <p className="text-xs sm:text-sm text-[#525E70] leading-relaxed">
                     {item.fact}
                   </p>
                 </div>
@@ -429,43 +414,44 @@ const Science = () => {
       </section>
 
       {/* 5. CLINICAL REFERENCES */}
-      <section id="clinical-references" className="py-14 sm:py-20 md:py-24 px-4 sm:px-6 bg-[#faf9f6] border-t border-[#0a192f]/5 scroll-mt-20">
+      <section id="clinical-references" className="py-16 sm:py-24 px-4 sm:px-6 bg-white border-t border-[#E5E1D8] scroll-mt-28">
         <div className="max-w-4xl mx-auto space-y-8 sm:space-y-10">
-          <div className="text-center space-y-2">
-            <span className="text-[#b89047] font-bold uppercase tracking-[0.25em] text-[9px] block">BIBLIOGRAPHY & SOURCES</span>
-            <h2 className="text-2xl sm:text-3xl font-extrabold text-[#0a192f] uppercase tracking-tight font-serif">
+          <div className="text-center space-y-2.5">
+            <span className="text-[#1E50A2] font-bold uppercase tracking-[0.25em] text-[10px] block">
+              Bibliography &amp; Sources
+            </span>
+            <h2 className="text-3xl sm:text-4xl font-semibold text-[#111827] tracking-tight">
               Clinical References
             </h2>
-            <p className="text-xs text-slate-500 font-medium max-w-md mx-auto leading-relaxed">
-              Verify the biological assay parameters and double-blind clinical trials using directly indexed publication links.
+            <p className="text-sm text-[#525E70] max-w-md mx-auto leading-relaxed">
+              Indexed peer-reviewed clinical studies and pharmacological reviews on PubMed.
             </p>
           </div>
 
-          <div className="space-y-3 sm:space-y-4">
+          <div className="space-y-3.5">
             {citations.map((cite, i) => (
-              <div key={i} className="bg-white border border-[#0a192f]/10 p-4 sm:p-6 rounded-xl sm:rounded-2xl flex justify-between items-center gap-4 sm:gap-6 hover:border-[#b89047]/30 transition-all duration-300 shadow-xs">
+              <div key={i} className="bg-[#FAF9F6] border border-[#DCE5F2] p-5 sm:p-6 rounded-2xl flex justify-between items-center gap-4 hover:border-[#1E50A2]/40 transition-all duration-300">
                 <div className="space-y-1 text-left">
-                  <h4 className="text-xs sm:text-sm font-bold text-[#0a192f] leading-snug font-serif">
+                  <h4 className="text-sm font-semibold text-[#111827] leading-snug">
                     {cite.title}
                   </h4>
-                  <p className="text-[9px] sm:text-[10px] text-slate-500 font-semibold uppercase tracking-wider font-sans">
-                    {cite.authors} — <span className="text-[#b89047]">{cite.source}</span>
+                  <p className="text-[11px] text-[#64748B] font-medium">
+                    {cite.authors} — <span className="text-[#1E50A2] font-semibold">{cite.source}</span>
                   </p>
                 </div>
-                <a 
-                  href={`https://pubmed.ncbi.nlm.nih.gov/?term=${cite.pmid.replace("PMID: ", "")}`} 
-                  target="_blank" 
+                <a
+                  href={`https://pubmed.ncbi.nlm.nih.gov/?term=${cite.pmid.replace('PMID: ', '')}`}
+                  target="_blank"
                   rel="noopener noreferrer"
-                  className="w-8 h-8 sm:w-10 sm:h-10 bg-[#faf9f6] hover:bg-[#b89047] text-[#0a192f] hover:text-[#071324] border border-[#0a192f]/5 rounded-full flex items-center justify-center shrink-0 transition-all duration-300 cursor-pointer"
+                  className="w-10 h-10 bg-white hover:bg-[#1E50A2] text-[#1E50A2] hover:text-white border border-[#DCE5F2] rounded-full flex items-center justify-center shrink-0 transition-all duration-300"
                 >
-                  <ChevronRight size={14} />
+                  <ChevronRight size={15} />
                 </a>
               </div>
             ))}
           </div>
         </div>
       </section>
-
     </div>
   );
 };

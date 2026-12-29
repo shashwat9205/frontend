@@ -138,33 +138,42 @@ const Register = () => {
   };
 
   return (
-    <div className="min-h-screen bg-white flex items-center justify-center py-20 px-6">
-      <div className="max-w-md w-full">
+    <div className="min-h-screen bg-[#FAF9F6] flex items-center justify-center py-16 sm:py-24 px-4 sm:px-6 text-[#111827]">
+      <div className="max-w-md w-full space-y-6">
         {/* Header */}
-        <div className="text-center mb-10">
-          <h2 className="text-3xl font-black uppercase tracking-tighter mb-2">Create Account</h2>
-          <p className="text-gray-500 text-sm font-medium">Join the Biohacker's Fuel community</p>
+        <div className="text-center space-y-2">
+          <span className="text-[10px] font-bold uppercase tracking-[0.25em] text-[#1E50A2] block">
+            Join Us
+          </span>
+          <h1 className="text-3xl sm:text-4xl font-semibold tracking-tight text-[#111827]">
+            Create Account
+          </h1>
+          <p className="text-[#64748B] text-sm">
+            Join the Biohacker&apos;s Fuel community
+          </p>
         </div>
 
         {/* Form */}
-        <div className="bg-gray-50 p-10 rounded-3xl border border-gray-100">
+        <div className="bg-white p-7 sm:p-9 rounded-3xl border border-[#DCE5F2] shadow-2xs">
           {error && (
-            <div className="mb-6 p-4 bg-red-50 text-red-800 border border-red-200 rounded-xl text-sm font-bold text-center">
+            <div className="mb-5 p-3.5 bg-rose-50 text-rose-800 border border-rose-200 rounded-xl text-xs font-semibold text-center">
               {error}
             </div>
           )}
 
           {infoMessage && (
-            <div className="mb-6 p-4 bg-green-50 text-green-800 border border-green-200 rounded-xl text-sm font-bold text-center">
+            <div className="mb-5 p-3.5 bg-emerald-50 text-emerald-800 border border-emerald-200 rounded-xl text-xs font-semibold text-center">
               {infoMessage}
             </div>
           )}
 
           <div id="msg91-captcha-container" className="mb-2" />
 
-          <form onSubmit={handleSubmit} className="space-y-6">
-            <div className="space-y-2">
-              <label className="text-[10px] font-black uppercase tracking-widest text-gray-500">Full Name</label>
+          <form onSubmit={handleSubmit} className="space-y-5">
+            <div className="space-y-1.5">
+              <label className="text-[11px] font-semibold uppercase tracking-wider text-[#4B5563]">
+                Full Name
+              </label>
               <input
                 type="text"
                 name="name"
@@ -172,12 +181,14 @@ const Register = () => {
                 onChange={handleChange}
                 required
                 disabled={otpSent}
-                className="w-full bg-white text-black border border-gray-200 p-4 rounded-xl outline-none focus:border-primary transition-all text-sm font-medium disabled:opacity-50 disabled:bg-gray-100"
+                className="w-full bg-[#F8FAFC] text-[#111827] border border-[#DCE5F2] px-4 py-3.5 rounded-xl outline-none focus:bg-white focus:border-[#1E50A2] transition-all text-sm disabled:opacity-50"
               />
             </div>
 
-            <div className="space-y-2">
-              <label className="text-[10px] font-black uppercase tracking-widest text-gray-500">Email Address</label>
+            <div className="space-y-1.5">
+              <label className="text-[11px] font-semibold uppercase tracking-wider text-[#4B5563]">
+                Email Address
+              </label>
               <input
                 type="email"
                 name="email"
@@ -185,12 +196,14 @@ const Register = () => {
                 onChange={handleChange}
                 required
                 disabled={otpSent}
-                className="w-full bg-white text-black border border-gray-200 p-4 rounded-xl outline-none focus:border-primary transition-all text-sm font-medium disabled:opacity-50 disabled:bg-gray-100"
+                className="w-full bg-[#F8FAFC] text-[#111827] border border-[#DCE5F2] px-4 py-3.5 rounded-xl outline-none focus:bg-white focus:border-[#1E50A2] transition-all text-sm disabled:opacity-50"
               />
             </div>
 
-            <div className="space-y-2">
-              <label className="text-[10px] font-black uppercase tracking-widest text-gray-500">Password</label>
+            <div className="space-y-1.5">
+              <label className="text-[11px] font-semibold uppercase tracking-wider text-[#4B5563]">
+                Password
+              </label>
               <input
                 type="password"
                 name="password"
@@ -198,12 +211,14 @@ const Register = () => {
                 onChange={handleChange}
                 required
                 disabled={otpSent}
-                className="w-full bg-white border text-black border-gray-200 p-4 rounded-xl outline-none focus:border-primary transition-all text-sm font-medium disabled:opacity-50 disabled:bg-gray-100"
+                className="w-full bg-[#F8FAFC] border text-[#111827] border-[#DCE5F2] px-4 py-3.5 rounded-xl outline-none focus:bg-white focus:border-[#1E50A2] transition-all text-sm disabled:opacity-50"
               />
             </div>
 
-            <div className="space-y-2">
-              <label className="text-[10px] font-black uppercase tracking-widest text-gray-500">Mobile Number</label>
+            <div className="space-y-1.5">
+              <label className="text-[11px] font-semibold uppercase tracking-wider text-[#4B5563]">
+                Mobile Number
+              </label>
               <input
                 type="tel"
                 name="phone"
@@ -212,9 +227,9 @@ const Register = () => {
                 onChange={handleChange}
                 required
                 disabled={otpSent}
-                className="w-full bg-white border text-black border-gray-200 p-4 rounded-xl outline-none focus:border-primary transition-all text-sm font-medium disabled:opacity-50 disabled:bg-gray-100"
+                className="w-full bg-[#F8FAFC] border text-[#111827] border-[#DCE5F2] px-4 py-3.5 rounded-xl outline-none focus:bg-white focus:border-[#1E50A2] transition-all text-sm disabled:opacity-50"
               />
-              <p className="text-[9px] text-gray-400 font-bold uppercase tracking-wider">
+              <p className="text-[11px] text-[#64748B]">
                 10-digit Indian numbers default to +91 automatically
               </p>
             </div>
@@ -224,23 +239,27 @@ const Register = () => {
                 type="button"
                 onClick={handleSendOtp}
                 disabled={otpLoading}
-                className={`w-full bg-black text-white py-5 rounded-xl font-black uppercase tracking-widest text-[10px] hover:bg-primary transition-all shadow-xl mt-4 ${
-                  otpLoading ? 'opacity-70 cursor-not-allowed' : 'cursor-pointer'
+                className={`w-full bg-[#1E50A2] hover:bg-[#163C7D] text-white py-4 rounded-full font-semibold uppercase tracking-[0.18em] text-xs transition-all shadow-sm shadow-[#1E50A2]/20 mt-2 ${
+                  otpLoading ? 'opacity-60 cursor-not-allowed' : 'cursor-pointer'
                 }`}
               >
                 {otpLoading ? 'Sending Verification OTP...' : 'Send Verification OTP'}
               </button>
             ) : (
               <>
-                <div className="space-y-2 animate-pulse-once">
+                <div className="space-y-1.5">
                   <div className="flex justify-between items-center">
-                    <label className="text-[10px] font-black uppercase tracking-widest text-gray-500">OTP Code</label>
+                    <label className="text-[11px] font-semibold uppercase tracking-wider text-[#4B5563]">
+                      OTP Code
+                    </label>
                     <button
                       type="button"
                       onClick={handleResendOtp}
                       disabled={resendTimer > 0 || otpLoading}
-                      className={`text-[10px] font-black uppercase tracking-widest ${
-                        resendTimer > 0 ? 'text-gray-400 cursor-not-allowed' : 'text-black hover:text-primary cursor-pointer'
+                      className={`text-xs font-semibold ${
+                        resendTimer > 0
+                          ? 'text-[#94A3B8] cursor-not-allowed'
+                          : 'text-[#1E50A2] hover:underline cursor-pointer'
                       }`}
                     >
                       {resendTimer > 0 ? `Resend in ${resendTimer}s` : 'Resend OTP'}
@@ -255,40 +274,40 @@ const Register = () => {
                     required
                     placeholder="Enter OTP"
                     maxLength={8}
-                    className="w-full bg-white border text-black border-gray-200 p-4 rounded-xl outline-none focus:border-primary transition-all text-sm font-bold text-center tracking-widest"
+                    className="w-full bg-[#F8FAFC] border text-[#111827] border-[#DCE5F2] p-4 rounded-xl outline-none focus:bg-white focus:border-[#1E50A2] transition-all text-base font-bold text-center tracking-widest"
                   />
                 </div>
 
-                <div className="flex gap-2 mt-4">
+                <div className="flex gap-2.5 pt-1">
                   <button
                     type="button"
                     onClick={() => {
                       setOtpSent(false);
                       setInfoMessage('');
                     }}
-                    className="w-1/3 bg-gray-200 text-black py-5 rounded-xl font-black uppercase tracking-widest text-[9px] hover:bg-gray-300 transition-all cursor-pointer"
+                    className="w-1/3 bg-white border border-[#DCE5F2] text-[#4B5563] py-4 rounded-full font-semibold uppercase tracking-wider text-[11px] hover:border-[#1E50A2] transition-all cursor-pointer"
                   >
-                    Change Info
+                    Change
                   </button>
                   <button
                     type="submit"
                     disabled={loading}
-                    className={`w-2/3 bg-black text-white py-5 rounded-xl font-black uppercase tracking-widest text-[10px] hover:bg-primary transition-all shadow-xl ${
-                      loading ? 'opacity-70 cursor-not-allowed' : 'cursor-pointer'
+                    className={`w-2/3 bg-[#1E50A2] hover:bg-[#163C7D] text-white py-4 rounded-full font-semibold uppercase tracking-[0.16em] text-xs transition-all shadow-sm shadow-[#1E50A2]/20 ${
+                      loading ? 'opacity-60 cursor-not-allowed' : 'cursor-pointer'
                     }`}
                   >
-                    {loading ? 'Verifying & Registering...' : 'Verify & Sign Up'}
+                    {loading ? 'Verifying...' : 'Verify & Sign Up'}
                   </button>
                 </div>
               </>
             )}
 
-            <div className="text-center pt-6">
-              <p className="text-xs text-gray-500 font-medium">
+            <div className="text-center pt-5 border-t border-[#EBF2FC]">
+              <p className="text-xs text-[#64748B]">
                 Already have an account?{' '}
                 <Link
                   to="/login"
-                  className="text-black font-bold border-b border-black pb-0.5 hover:text-primary hover:border-primary transition-colors"
+                  className="text-[#1E50A2] font-semibold hover:underline no-underline"
                 >
                   Sign in
                 </Link>

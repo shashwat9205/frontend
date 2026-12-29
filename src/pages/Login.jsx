@@ -210,21 +210,30 @@ const Login = () => {
   };
 
   return (
-    <div className="min-h-screen bg-white flex items-center justify-center py-20 px-6">
-      <div className="max-w-md w-full">
+    <div className="min-h-screen bg-[#FAF9F6] flex items-center justify-center py-16 sm:py-24 px-4 sm:px-6 text-[#111827]">
+      <div className="max-w-md w-full space-y-6">
         {/* Header */}
-        <div className="text-center mb-8">
-          <h2 className="text-3xl font-black uppercase tracking-tighter mb-2 text-primary">Welcome Back</h2>
-          <p className="text-gray-500 text-sm font-medium text-primary">Sign in to your Biohacker's Fuel account</p>
+        <div className="text-center space-y-2">
+          <span className="text-[10px] font-bold uppercase tracking-[0.25em] text-[#1E50A2] block">
+            Account Access
+          </span>
+          <h1 className="text-3xl sm:text-4xl font-semibold tracking-tight text-[#111827]">
+            Welcome Back
+          </h1>
+          <p className="text-[#64748B] text-sm">
+            Sign in to your Biohacker&apos;s Fuel account
+          </p>
         </div>
 
         {/* Mode Switch Tabs */}
-        <div className="grid grid-cols-2 gap-2 bg-gray-100 p-1.5 rounded-2xl mb-6">
+        <div className="grid grid-cols-2 gap-1.5 bg-white border border-[#DCE5F2] p-1.5 rounded-full shadow-2xs">
           <button
             type="button"
             onClick={() => switchMode('otp')}
-            className={`py-3 rounded-xl text-[10px] font-black uppercase tracking-widest transition-all cursor-pointer ${
-              loginMode === 'otp' ? 'bg-black text-white shadow-sm' : 'text-gray-500 hover:text-black'
+            className={`py-2.5 rounded-full text-xs font-semibold transition-all cursor-pointer ${
+              loginMode === 'otp'
+                ? 'bg-[#1E50A2] text-white shadow-xs'
+                : 'text-[#64748B] hover:text-[#1E50A2]'
             }`}
           >
             Mobile OTP
@@ -232,8 +241,10 @@ const Login = () => {
           <button
             type="button"
             onClick={() => switchMode('password')}
-            className={`py-3 rounded-xl text-[10px] font-black uppercase tracking-widest transition-all cursor-pointer ${
-              loginMode === 'password' ? 'bg-black text-white shadow-sm' : 'text-gray-500 hover:text-black'
+            className={`py-2.5 rounded-full text-xs font-semibold transition-all cursor-pointer ${
+              loginMode === 'password'
+                ? 'bg-[#1E50A2] text-white shadow-xs'
+                : 'text-[#64748B] hover:text-[#1E50A2]'
             }`}
           >
             Email &amp; Password
@@ -241,15 +252,15 @@ const Login = () => {
         </div>
 
         {/* Form Card */}
-        <div className="bg-gray-50 p-8 sm:p-10 rounded-3xl border border-gray-100">
+        <div className="bg-white p-7 sm:p-9 rounded-3xl border border-[#DCE5F2] shadow-2xs">
           {error && (
-            <div className="mb-6 p-4 bg-red-50 text-red-800 border border-red-200 rounded-xl text-xs font-bold text-center">
+            <div className="mb-5 p-3.5 bg-rose-50 text-rose-800 border border-rose-200 rounded-xl text-xs font-semibold text-center">
               {error}
             </div>
           )}
 
           {infoMessage && (
-            <div className="mb-6 p-4 bg-green-50 text-green-800 border border-green-200 rounded-xl text-xs font-bold text-center">
+            <div className="mb-5 p-3.5 bg-emerald-50 text-emerald-800 border border-emerald-200 rounded-xl text-xs font-semibold text-center">
               {infoMessage}
             </div>
           )}
@@ -259,16 +270,16 @@ const Login = () => {
               <div id="msg91-captcha-container" className="mb-2" />
 
               {otpStep === 'phone' && (
-                <form onSubmit={handleSendLoginOtp} className="space-y-6">
-                  <div className="space-y-2">
-                    <label className="text-[10px] font-black uppercase tracking-widest text-gray-500">
+                <form onSubmit={handleSendLoginOtp} className="space-y-5">
+                  <div className="space-y-1.5">
+                    <label className="text-[11px] font-semibold uppercase tracking-wider text-[#4B5563]">
                       Mobile Number
                     </label>
                     <div className="flex gap-2">
                       <select
                         value={countryCode}
                         onChange={(e) => setCountryCode(e.target.value)}
-                        className="bg-white text-black border border-gray-200 px-3 py-4 rounded-xl outline-none focus:border-primary text-sm font-bold"
+                        className="bg-[#F8FAFC] text-[#111827] border border-[#DCE5F2] px-3 py-3.5 rounded-xl outline-none focus:border-[#1E50A2] text-sm font-semibold"
                       >
                         <option value="+91">+91 (IN)</option>
                         <option value="+1">+1 (US)</option>
@@ -281,10 +292,10 @@ const Login = () => {
                         onChange={(e) => setPhoneInput(e.target.value)}
                         placeholder="98765 43210"
                         required
-                        className="flex-1 text-black bg-white border border-gray-200 p-4 rounded-xl outline-none focus:border-primary transition-all text-sm font-medium"
+                        className="flex-1 text-[#111827] bg-[#F8FAFC] border border-[#DCE5F2] px-4 py-3.5 rounded-xl outline-none focus:bg-white focus:border-[#1E50A2] transition-all text-sm"
                       />
                     </div>
-                    <p className="text-[10px] text-gray-400 font-semibold">
+                    <p className="text-[11px] text-[#64748B]">
                       Works for all users — existing customers or quick 1-step signup.
                     </p>
                   </div>
@@ -292,8 +303,8 @@ const Login = () => {
                   <button
                     type="submit"
                     disabled={loading}
-                    className={`w-full bg-black text-white py-5 rounded-xl font-black uppercase tracking-widest text-[10px] hover:bg-primary transition-all shadow-xl ${
-                      loading ? 'opacity-70 cursor-not-allowed' : 'cursor-pointer'
+                    className={`w-full bg-[#1E50A2] hover:bg-[#163C7D] text-white py-4 rounded-full font-semibold uppercase tracking-[0.18em] text-xs transition-all shadow-sm shadow-[#1E50A2]/20 ${
+                      loading ? 'opacity-60 cursor-not-allowed' : 'cursor-pointer'
                     }`}
                   >
                     {loading ? 'Sending OTP...' : 'Send Login OTP'}
@@ -302,16 +313,16 @@ const Login = () => {
               )}
 
               {otpStep === 'verify' && (
-                <form onSubmit={handleVerifyLoginOtp} className="space-y-6">
+                <form onSubmit={handleVerifyLoginOtp} className="space-y-5">
                   <div className="text-center">
-                    <p className="text-xs text-gray-500 font-medium">
+                    <p className="text-xs text-[#64748B]">
                       Enter the verification code sent to{' '}
-                      <span className="font-bold text-black">{normalizedPhone}</span>
+                      <span className="font-semibold text-[#111827]">{normalizedPhone}</span>
                     </p>
                   </div>
 
-                  <div className="space-y-2">
-                    <label className="text-[10px] font-black uppercase tracking-widest text-gray-500">
+                  <div className="space-y-1.5">
+                    <label className="text-[11px] font-semibold uppercase tracking-wider text-[#4B5563]">
                       OTP Code
                     </label>
                     <input
@@ -322,21 +333,21 @@ const Login = () => {
                       placeholder="Enter OTP"
                       maxLength={8}
                       required
-                      className="w-full bg-white border text-black border-gray-200 p-4 rounded-xl outline-none focus:border-primary transition-all text-base font-black text-center tracking-[0.35em]"
+                      className="w-full bg-[#F8FAFC] border text-[#111827] border-[#DCE5F2] p-4 rounded-xl outline-none focus:bg-white focus:border-[#1E50A2] transition-all text-base font-bold text-center tracking-[0.35em]"
                     />
                   </div>
 
                   <button
                     type="submit"
                     disabled={loading}
-                    className={`w-full bg-black text-white py-5 rounded-xl font-black uppercase tracking-widest text-[10px] hover:bg-primary transition-all shadow-xl ${
-                      loading ? 'opacity-70 cursor-not-allowed' : 'cursor-pointer'
+                    className={`w-full bg-[#1E50A2] hover:bg-[#163C7D] text-white py-4 rounded-full font-semibold uppercase tracking-[0.18em] text-xs transition-all shadow-sm shadow-[#1E50A2]/20 ${
+                      loading ? 'opacity-60 cursor-not-allowed' : 'cursor-pointer'
                     }`}
                   >
                     {loading ? 'Verifying...' : 'Verify & Sign In'}
                   </button>
 
-                  <div className="flex items-center justify-between pt-2 text-[10px] font-black uppercase tracking-widest">
+                  <div className="flex items-center justify-between pt-2 text-xs font-semibold">
                     <button
                       type="button"
                       onClick={() => {
@@ -345,7 +356,7 @@ const Login = () => {
                         setError('');
                         setInfoMessage('');
                       }}
-                      className="text-gray-500 hover:text-black cursor-pointer"
+                      className="text-[#64748B] hover:text-[#111827] cursor-pointer"
                     >
                       Change Number
                     </button>
@@ -354,7 +365,9 @@ const Login = () => {
                       onClick={handleResendOtp}
                       disabled={resendTimer > 0 || loading}
                       className={`${
-                        resendTimer > 0 ? 'text-gray-400 cursor-not-allowed' : 'text-black hover:text-primary cursor-pointer'
+                        resendTimer > 0
+                          ? 'text-[#94A3B8] cursor-not-allowed'
+                          : 'text-[#1E50A2] hover:underline cursor-pointer'
                       }`}
                     >
                       {resendTimer > 0 ? `Resend in ${resendTimer}s` : 'Resend OTP'}
@@ -364,9 +377,9 @@ const Login = () => {
               )}
 
               {otpStep === 'complete_profile' && (
-                <form onSubmit={handleCompleteProfile} className="space-y-6">
-                  <div className="space-y-2">
-                    <label className="text-[10px] font-black uppercase tracking-widest text-gray-500">
+                <form onSubmit={handleCompleteProfile} className="space-y-5">
+                  <div className="space-y-1.5">
+                    <label className="text-[11px] font-semibold uppercase tracking-wider text-[#4B5563]">
                       Full Name
                     </label>
                     <input
@@ -375,12 +388,12 @@ const Login = () => {
                       onChange={(e) => setProfileName(e.target.value)}
                       placeholder="Your full name"
                       required
-                      className="w-full bg-white text-black border border-gray-200 p-4 rounded-xl outline-none focus:border-primary transition-all text-sm font-medium"
+                      className="w-full bg-[#F8FAFC] text-[#111827] border border-[#DCE5F2] px-4 py-3.5 rounded-xl outline-none focus:bg-white focus:border-[#1E50A2] transition-all text-sm"
                     />
                   </div>
 
-                  <div className="space-y-2">
-                    <label className="text-[10px] font-black uppercase tracking-widest text-gray-500">
+                  <div className="space-y-1.5">
+                    <label className="text-[11px] font-semibold uppercase tracking-wider text-[#4B5563]">
                       Email Address (For Order Invoices)
                     </label>
                     <input
@@ -389,15 +402,15 @@ const Login = () => {
                       onChange={(e) => setProfileEmail(e.target.value)}
                       placeholder="you@example.com"
                       required
-                      className="w-full bg-white text-black border border-gray-200 p-4 rounded-xl outline-none focus:border-primary transition-all text-sm font-medium"
+                      className="w-full bg-[#F8FAFC] text-[#111827] border border-[#DCE5F2] px-4 py-3.5 rounded-xl outline-none focus:bg-white focus:border-[#1E50A2] transition-all text-sm"
                     />
                   </div>
 
                   <button
                     type="submit"
                     disabled={loading}
-                    className={`w-full bg-black text-white py-5 rounded-xl font-black uppercase tracking-widest text-[10px] hover:bg-primary transition-all shadow-xl ${
-                      loading ? 'opacity-70 cursor-not-allowed' : 'cursor-pointer'
+                    className={`w-full bg-[#1E50A2] hover:bg-[#163C7D] text-white py-4 rounded-full font-semibold uppercase tracking-[0.18em] text-xs transition-all shadow-sm shadow-[#1E50A2]/20 ${
+                      loading ? 'opacity-60 cursor-not-allowed' : 'cursor-pointer'
                     }`}
                   >
                     {loading ? 'Finishing Setup...' : 'Continue to Account'}
@@ -406,26 +419,30 @@ const Login = () => {
               )}
             </>
           ) : (
-            <form onSubmit={handlePasswordSubmit} className="space-y-6">
-              <div className="space-y-2">
-                <label className="text-[10px] font-black uppercase tracking-widest text-gray-500">Email Address</label>
+            <form onSubmit={handlePasswordSubmit} className="space-y-5">
+              <div className="space-y-1.5">
+                <label className="text-[11px] font-semibold uppercase tracking-wider text-[#4B5563]">
+                  Email Address
+                </label>
                 <input
                   type="email"
                   name="email"
                   value={formData.email}
                   onChange={handleChange}
                   required
-                  className="text-black w-full bg-white border border-gray-200 p-4 rounded-xl outline-none focus:border-primary transition-all text-sm font-medium"
+                  className="text-[#111827] w-full bg-[#F8FAFC] border border-[#DCE5F2] px-4 py-3.5 rounded-xl outline-none focus:bg-white focus:border-[#1E50A2] transition-all text-sm"
                 />
               </div>
 
-              <div className="space-y-2">
+              <div className="space-y-1.5">
                 <div className="flex justify-between items-center">
-                  <label className="text-[10px] font-black uppercase tracking-widest text-gray-500">Password</label>
+                  <label className="text-[11px] font-semibold uppercase tracking-wider text-[#4B5563]">
+                    Password
+                  </label>
                   <button
                     type="button"
                     onClick={() => switchMode('otp')}
-                    className="text-[10px] font-bold text-gray-400 hover:text-primary cursor-pointer"
+                    className="text-xs font-semibold text-[#1E50A2] hover:underline cursor-pointer"
                   >
                     Use Mobile OTP instead
                   </button>
@@ -436,15 +453,15 @@ const Login = () => {
                   value={formData.password}
                   onChange={handleChange}
                   required
-                  className="w-full bg-white border text-black border-gray-200 p-4 rounded-xl outline-none focus:border-primary transition-all text-sm font-medium"
+                  className="w-full bg-[#F8FAFC] border text-[#111827] border-[#DCE5F2] px-4 py-3.5 rounded-xl outline-none focus:bg-white focus:border-[#1E50A2] transition-all text-sm"
                 />
               </div>
 
               <button
                 type="submit"
                 disabled={loading}
-                className={`w-full bg-black text-white py-5 rounded-xl font-black uppercase tracking-widest text-[10px] hover:bg-primary transition-all shadow-xl mt-4 ${
-                  loading ? 'opacity-70 cursor-not-allowed' : 'cursor-pointer'
+                className={`w-full bg-[#1E50A2] hover:bg-[#163C7D] text-white py-4 rounded-full font-semibold uppercase tracking-[0.18em] text-xs transition-all shadow-sm shadow-[#1E50A2]/20 mt-2 ${
+                  loading ? 'opacity-60 cursor-not-allowed' : 'cursor-pointer'
                 }`}
               >
                 {loading ? 'Signing in...' : 'Sign In'}
@@ -452,12 +469,12 @@ const Login = () => {
             </form>
           )}
 
-          <div className="text-center pt-6 mt-6 border-t border-gray-200/70">
-            <p className="text-xs text-gray-500 font-medium">
-              Don't have an account?{' '}
+          <div className="text-center pt-5 mt-5 border-t border-[#EBF2FC]">
+            <p className="text-xs text-[#64748B]">
+              Don&apos;t have an account?{' '}
               <Link
                 to="/register"
-                className="text-black font-bold border-b border-black pb-0.5 hover:text-primary hover:border-primary transition-colors"
+                className="text-[#1E50A2] font-semibold hover:underline no-underline"
               >
                 Create one
               </Link>

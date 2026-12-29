@@ -47,7 +47,7 @@ const LongevityRadarChart = ({ subScores = [] }) => {
               key={ring}
               points={pts}
               fill="none"
-              stroke="rgba(10, 25, 47, 0.1)"
+              stroke="rgba(30, 80, 162, 0.12)"
               strokeWidth="1"
             />
           );
@@ -64,7 +64,7 @@ const LongevityRadarChart = ({ subScores = [] }) => {
                 y1={cy}
                 x2={outer.x}
                 y2={outer.y}
-                stroke="rgba(10, 25, 47, 0.12)"
+                stroke="rgba(30, 80, 162, 0.14)"
                 strokeWidth="1"
               />
               <text
@@ -72,7 +72,7 @@ const LongevityRadarChart = ({ subScores = [] }) => {
                 y={labelPt.y}
                 textAnchor="middle"
                 dominantBaseline="middle"
-                className="fill-[#0a192f] font-bold text-[10px] uppercase tracking-wider"
+                className="fill-[#111827] font-bold text-[10px] uppercase tracking-wider"
               >
                 {s.label}
               </text>
@@ -81,7 +81,7 @@ const LongevityRadarChart = ({ subScores = [] }) => {
                 y={labelPt.y + 13}
                 textAnchor="middle"
                 dominantBaseline="middle"
-                className="fill-[#b89047] font-extrabold text-[10px] font-mono"
+                className="fill-[#1E50A2] font-extrabold text-[10px] font-mono"
               >
                 {s.score}/100
               </text>
@@ -92,8 +92,8 @@ const LongevityRadarChart = ({ subScores = [] }) => {
         {/* Score polygon */}
         <polygon
           points={polygonPoints}
-          fill="rgba(184, 144, 71, 0.28)"
-          stroke="#b89047"
+          fill="rgba(30, 80, 162, 0.2)"
+          stroke="#1E50A2"
           strokeWidth="2.5"
           strokeLinejoin="round"
         />
@@ -107,8 +107,8 @@ const LongevityRadarChart = ({ subScores = [] }) => {
               cx={pt.x}
               cy={pt.y}
               r="4"
-              fill="#0a192f"
-              stroke="#b89047"
+              fill="#FFFFFF"
+              stroke="#1E50A2"
               strokeWidth="2"
             />
           );

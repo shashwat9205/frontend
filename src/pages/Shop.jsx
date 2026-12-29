@@ -1,13 +1,8 @@
 import { API_BASE_URL } from '../config';
-// src/pages/Shop.jsx
-// eslint-disable-next-line no-unused-vars
-import React, { useState, useEffect } from 'react';
-import ProductList from '../components/ProductList';
-// eslint-disable-next-line no-unused-vars
-import { motion } from 'framer-motion';
+import { useState, useEffect } from 'react';
 import { useLocation } from 'react-router-dom';
-import PriceFilter from "../components/PriceFilter";
-
+import ProductList from '../components/ProductList';
+import PriceFilter from '../components/PriceFilter';
 
 const Shop = () => {
   const [priceRange, setPriceRange] = useState([200, 15000]);
@@ -21,49 +16,45 @@ const Shop = () => {
   const [categories, setCategories] = useState([]);
 
   useEffect(() => {
-    // Ensure default brand is active
     localStorage.setItem('activeBrand', 'Brand 1');
-
-    // Fetch Categories for Filter
     fetch(API_BASE_URL + 'api/categories.php')
-      .then(res => res.json())
-      .then(data => {
+      .then((res) => res.json())
+      .then((data) => {
         if (data.status === 'success') {
           setCategories(data.data);
         }
       })
-      .catch(err => console.error('Error fetching categories:', err));
+      .catch((err) => console.error('Error fetching categories:', err));
   }, []);
 
-  // Update selected category and search if URL changes (e.g. clicking from home, footer, or navbar)
   useEffect(() => {
-    // eslint-disable-next-line react-hooks/set-state-in-effect
-    setSelectedCategory(urlCategory || 'all');
-    if (urlSearch !== null) {
-      setSearchQuery(urlSearch);
-    }
+    Promise.resolve().then(() => {
+      setSelectedCategory(urlCategory || 'all');
+      if (urlSearch !== null) {
+        setSearchQuery(urlSearch);
+      }
+    });
   }, [urlCategory, urlSearch]);
 
   return (
-    <div className="bg-[#faf9f6] min-h-screen">
-      {/* Compact Header Section */}
-      <section className="pt-6 pb-2 md:pt-12 md:pb-6">
-        <div className="container mx-auto px-6 max-w-7xl">
+    <div className="bg-[#FAF9F6] min-h-screen text-[#111827]">
+      {/* Airy Header Section */}
+      <section className="pt-12 pb-8 md:pt-16 md:pb-10">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-8">
             <div className="max-w-xl space-y-2.5">
-              <h4 className="text-accent-gold font-bold uppercase tracking-wider text-[10px] font-sans">
+              <span className="inline-block text-[10px] font-bold uppercase tracking-[0.25em] text-[#1E50A2]">
                 {selectedCategory !== 'all' ? selectedCategory : 'Clinical Protocols'}
-              </h4>
-              <h1 className="text-3xl md:text-5xl font-semibold tracking-tight text-[#1e2925] font-serif leading-none">
+              </span>
+              <h1 className="text-3xl md:text-5xl font-semibold tracking-tight text-[#111827] leading-tight">
                 Shop Collection
               </h1>
-              <p className="text-stone-400 text-sm font-medium leading-relaxed font-sans">
-                Elite formulas scientifically formulated to fuel your recovery and power your progress.
+              <p className="text-[#525E70] text-sm sm:text-base leading-relaxed">
+                Targeted liposomal and chelated formulations engineered for cellular longevity and daily vitality.
               </p>
             </div>
 
-            {/* Compact Search Bar - Desktop Side */}
-            <div className='flex flex-col md:flex-row items-center gap-4 w-full md:w-100'>
+            <div className="w-full md:w-80 shrink-0">
               <PriceFilter
                 min={200}
                 max={15000}
@@ -74,21 +65,31 @@ const Shop = () => {
         </div>
       </section>
 
-      {/* Category Filter Bar */}
-      <section className="sticky top-[80px] z-40 bg-white/75 rounded-4xl backdrop-blur-md border-b border-primary/5 py-4">
-        <div className="container mx-auto px-6 max-w-7xl">
-          <div className="flex items-center gap-4 overflow-x-auto no-scrollbar">
+      {/* Clean Sticky Category Pill Bar */}
+      <section className="sticky top-[106px] z-30 bg-[#FAF9F6]/92 backdrop-blur-md border-y border-[#E5E1D8] py-4">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="flex items-center gap-2.5 overflow-x-auto no-scrollbar">
             <button
+              type="button"
               onClick={() => setSelectedCategory('all')}
-              className={`whitespace-nowrap text-xs font-semibold tracking-wide px-5 py-2.5 rounded-full transition-all cursor-pointer border ${selectedCategory === 'all' ? 'bg-primary text-white border-primary shadow-sm' : 'bg-white text-stone-600 border-primary/5 hover:bg-[#f4f3ee]'}`}
+              className={`whitespace-nowrap text-xs font-semibold tracking-wide px-5 py-2.5 rounded-full transition-all cursor-pointer border ${
+                selectedCategory === 'all'
+                  ? 'bg-[#1E50A2] text-white border-[#1E50A2] shadow-xs'
+                  : 'bg-white text-[#4B5563] border-[#DCE5F2] hover:border-[#1E50A2]/40 hover:text-[#1E50A2]'
+              }`}
             >
               All Products
             </button>
             {categories.map((cat) => (
               <button
                 key={cat.id}
+                type="button"
                 onClick={() => setSelectedCategory(cat.name)}
-                className={`whitespace-nowrap text-xs font-semibold tracking-wide px-5 py-2.5 rounded-full transition-all cursor-pointer border ${selectedCategory === cat.name ? 'bg-primary text-white border-primary shadow-sm' : 'bg-white text-stone-600 border-primary/5 hover:bg-[#f4f3ee]'}`}
+                className={`whitespace-nowrap text-xs font-semibold tracking-wide px-5 py-2.5 rounded-full transition-all cursor-pointer border ${
+                  selectedCategory === cat.name
+                    ? 'bg-[#1E50A2] text-white border-[#1E50A2] shadow-xs'
+                    : 'bg-white text-[#4B5563] border-[#DCE5F2] hover:border-[#1E50A2]/40 hover:text-[#1E50A2]'
+                }`}
               >
                 {cat.name}
               </button>
@@ -97,9 +98,13 @@ const Shop = () => {
         </div>
       </section>
 
-      <section className="py-6 md:py-20">
-        <div className="container mx-auto px-6 max-w-7xl">
-          <ProductList category={selectedCategory} search={searchQuery} priceRange={priceRange} />
+      <section className="py-10 md:py-16">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <ProductList
+            category={selectedCategory}
+            search={searchQuery}
+            priceRange={priceRange}
+          />
         </div>
       </section>
     </div>

@@ -1,19 +1,38 @@
 import { API_BASE_URL } from "../config";
-import React, { useState, useEffect } from "react";
+import { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import { useCart } from "../context/CartContext";
 
 const Checkout = () => {
   const { cart, cartTotal, clearCart } = useCart();
   const navigate = useNavigate();
-  const [formData, setFormData] = useState({
-    firstName: "",
-    lastName: "",
-    email: "",
-    address: "",
-    city: "",
-    zip: "",
-    phone: "",
+  const [formData, setFormData] = useState(() => {
+    try {
+      const userStr = localStorage.getItem("customer_user");
+      const user = userStr ? JSON.parse(userStr) : null;
+      return {
+        firstName: user?.name ? user.name.split(" ")[0] : "",
+        lastName:
+          user?.name && user.name.split(" ").length > 1
+            ? user.name.split(" ").slice(1).join(" ")
+            : "",
+        email: user?.email || "",
+        address: user?.address || "",
+        city: user?.city || "",
+        zip: user?.zip || "",
+        phone: user?.phone || "",
+      };
+    } catch {
+      return {
+        firstName: "",
+        lastName: "",
+        email: "",
+        address: "",
+        city: "",
+        zip: "",
+        phone: "",
+      };
+    }
   });
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
@@ -42,21 +61,6 @@ const Checkout = () => {
     const userStr = localStorage.getItem("customer_user");
     if (!userStr) {
       navigate("/login?redirect=/checkout");
-    } else {
-      const user = JSON.parse(userStr);
-      setFormData((prev) => ({
-        ...prev,
-        firstName: user.name ? user.name.split(" ")[0] : "",
-        lastName:
-          user.name && user.name.split(" ").length > 1
-            ? user.name.split(" ").slice(1).join(" ")
-            : "",
-        email: user.email || "",
-        address: user.address || "",
-        city: user.city || "",
-        zip: user.zip || "",
-        phone: user.phone || "",
-      }));
     }
   }, [navigate]);
 
@@ -103,11 +107,11 @@ const Checkout = () => {
       if (data.status === "success") {
         if (paymentMethod === "ONLINE") {
           const options = {
-            key: "rzp_test_SwHDwTn8mGkDmv",
+            key: data.razorpay_key_id || "rzp_live_UF9CeraPZxdAim",
             amount: finalTotal * 100,
             currency: "INR",
-            name: "Biohacker's",
-            description: "Premium Marketplace Checkout",
+            name: "Biohacker's Fuel",
+            description: "Precision Longevity Checkout",
             order_id: data.razorpay_order_id,
             handler: async function (response) {
               console.log("Payment ID:", response.razorpay_payment_id);
@@ -170,7 +174,7 @@ const Checkout = () => {
           };
 
           const rzp = new window.Razorpay(options);
-          rzp.on("payment.failed", function (response) {
+          rzp.on("payment.failed", function () {
             setError("Payment failed or cancelled. Please try again.");
           });
           rzp.open();
@@ -226,7 +230,7 @@ const Checkout = () => {
       } else {
         setCouponError(data.message || "Invalid coupon.");
       }
-    } catch (err) {
+    } catch {
       setCouponError("Failed to verify coupon.");
     } finally {
       setApplyingCoupon(false);
@@ -266,12 +270,11 @@ const Checkout = () => {
           </div>
 
           <div className="space-y-3">
-            <h1 className="text-3xl md:text-4xl font-semibold tracking-tight text-[#1e2925] font-serif">
+            <h1 className="text-3xl md:text-4xl font-semibold tracking-tight text-[#111827]">
               Order Placed Successfully!
             </h1>
-            <p className="text-stone-400 text-sm font-medium leading-relaxed font-sans max-w-md mx-auto">
-              Thank you for shopping with us. Your items are being prepared for
-              dispatch!
+            <p className="text-[#64748B] text-sm leading-relaxed max-w-md mx-auto">
+              Thank you for ordering with Biohacker&apos;s Fuel. Your items are being prepared for dispatch.
             </p>
           </div>
 
@@ -350,26 +353,26 @@ const Checkout = () => {
               : `Your invoice for ${formData.email} is ready below.`}
           </div>
 
-          <div className="flex flex-col sm:flex-row gap-4 justify-center pt-2">
+          <div className="flex flex-col sm:flex-row gap-3.5 justify-center pt-2">
             {invoiceUrl && (
               <a
                 href={invoiceUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="bg-[#b89047] hover:bg-[#9c7838] text-white font-extrabold uppercase tracking-widest text-[10px] py-4 px-8 rounded-2xl shadow-lg transition-all cursor-pointer inline-flex items-center justify-center"
+                className="bg-[#B89047] hover:bg-[#9C7838] text-white font-semibold uppercase tracking-wider text-xs py-4 px-7 rounded-full shadow-md transition-all cursor-pointer inline-flex items-center justify-center no-underline"
               >
                 View / Download Invoice
               </a>
             )}
             <button
               onClick={() => navigate("/")}
-              className="bg-black hover:bg-emerald-700 text-white font-extrabold uppercase tracking-widest text-[10px] py-4 px-8 rounded-2xl shadow-xl shadow-stone-200 transition-all cursor-pointer"
+              className="bg-[#1E50A2] hover:bg-[#163C7D] text-white font-semibold uppercase tracking-wider text-xs py-4 px-7 rounded-full shadow-md transition-all cursor-pointer"
             >
               Continue Shopping
             </button>
             <button
               onClick={() => navigate("/profile")}
-              className="bg-white hover:bg-stone-50 border border-stone-200 text-[#1e2925] font-extrabold uppercase tracking-widest text-[10px] py-4 px-8 rounded-2xl transition-all cursor-pointer"
+              className="bg-white hover:bg-[#F4F7FC] border border-[#DCE5F2] text-[#111827] font-semibold uppercase tracking-wider text-xs py-4 px-7 rounded-full transition-all cursor-pointer"
             >
               View Order History
             </button>
@@ -380,22 +383,36 @@ const Checkout = () => {
   }
 
   return (
-    <div className="min-h-screen bg-gray-50 pt-10 pb-16">
-      <div className="container mx-auto px-6 max-w-6xl">
-        <h1 className="text-4xl font-black uppercase tracking-tighter text-black mb-12">
-          Checkout
-        </h1>
+    <div className="min-h-screen bg-[#FAF9F6] pt-12 pb-20 text-[#111827]">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="flex flex-col md:flex-row justify-between items-start md:items-end mb-10 gap-6 pb-8 border-b border-[#E5E1D8]">
+          <div className="space-y-1.5">
+            <span className="text-[#1E50A2] font-bold uppercase tracking-[0.25em] text-[10px]">
+              Secure Delivery &amp; Payment
+            </span>
+            <h1 className="text-3xl md:text-5xl font-semibold tracking-tight text-[#111827]">
+              Checkout
+            </h1>
+          </div>
+          <div className="flex items-center gap-4 text-[11px] font-semibold uppercase tracking-widest text-[#94A3B8]">
+            <span>01. Bag</span>
+            <span className="text-[#1E50A2] border-b-2 border-[#1E50A2] pb-1">
+              02. Checkout
+            </span>
+            <span>03. Confirmed</span>
+          </div>
+        </div>
 
-        <div className="flex flex-col lg:flex-row gap-12">
+        <div className="flex flex-col lg:flex-row gap-10">
           {/* Form */}
-          <div className="w-full lg:w-[65%]">
-            <div className="bg-white p-8 rounded-3xl border border-gray-100 shadow-sm">
-              <h2 className="text-xl font-black uppercase tracking-widest text-gray-800 mb-8">
+          <div className="w-full lg:w-[62%]">
+            <div className="bg-white p-7 sm:p-10 rounded-3xl border border-[#DCE5F2] shadow-2xs">
+              <h2 className="text-base font-bold uppercase tracking-[0.18em] text-[#111827] mb-7 pb-4 border-b border-[#EBF2FC]">
                 Shipping Details
               </h2>
 
               {error && (
-                <div className="mb-6 p-4 bg-red-50 text-red-600 rounded-xl text-xs font-bold tracking-widest uppercase">
+                <div className="mb-6 p-4 bg-rose-50 text-rose-700 border border-rose-200 rounded-xl text-xs font-semibold">
                   {error}
                 </div>
               )}
@@ -403,11 +420,11 @@ const Checkout = () => {
               <form
                 id="checkout-form"
                 onSubmit={handleSubmit}
-                className="space-y-6"
+                className="space-y-5"
               >
-                <div className="grid grid-cols-2 gap-6">
-                  <div className="space-y-2">
-                    <label className="text-[9px] font-black uppercase tracking-widest text-gray-400">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                  <div className="space-y-1.5">
+                    <label className="text-[11px] font-semibold uppercase tracking-wider text-[#4B5563]">
                       First Name
                     </label>
                     <input
@@ -415,11 +432,11 @@ const Checkout = () => {
                       name="firstName"
                       value={formData.firstName}
                       onChange={handleChange}
-                      className="w-full bg-gray-50 text-black border border-gray-200 p-4 rounded-xl outline-none focus:border-primary transition-all text-sm font-medium"
+                      className="w-full bg-[#F8FAFC] text-[#111827] border border-[#DCE5F2] p-3.5 rounded-xl outline-none focus:bg-white focus:border-[#1E50A2] transition-all text-sm"
                     />
                   </div>
-                  <div className="space-y-2">
-                    <label className="text-[9px] font-black uppercase tracking-widest text-gray-400">
+                  <div className="space-y-1.5">
+                    <label className="text-[11px] font-semibold uppercase tracking-wider text-[#4B5563]">
                       Last Name
                     </label>
                     <input
@@ -427,13 +444,13 @@ const Checkout = () => {
                       name="lastName"
                       value={formData.lastName}
                       onChange={handleChange}
-                      className="w-full bg-gray-50 text-black border border-gray-200 p-4 rounded-xl outline-none focus:border-primary transition-all text-sm font-medium"
+                      className="w-full bg-[#F8FAFC] text-[#111827] border border-[#DCE5F2] p-3.5 rounded-xl outline-none focus:bg-white focus:border-[#1E50A2] transition-all text-sm"
                     />
                   </div>
                 </div>
 
-                <div className="space-y-2">
-                  <label className="text-[9px] font-black uppercase tracking-widest text-gray-400">
+                <div className="space-y-1.5">
+                  <label className="text-[11px] font-semibold uppercase tracking-wider text-[#4B5563]">
                     Email Address
                   </label>
                   <input
@@ -442,12 +459,12 @@ const Checkout = () => {
                     name="email"
                     value={formData.email}
                     onChange={handleChange}
-                    className="w-full bg-gray-50 text-black border border-gray-200 p-4 rounded-xl outline-none focus:border-primary transition-all text-sm font-medium"
+                    className="w-full bg-[#F8FAFC] text-[#111827] border border-[#DCE5F2] p-3.5 rounded-xl outline-none focus:bg-white focus:border-[#1E50A2] transition-all text-sm"
                   />
                 </div>
 
-                <div className="space-y-2">
-                  <label className="text-[9px] font-black uppercase tracking-widest text-gray-400">
+                <div className="space-y-1.5">
+                  <label className="text-[11px] font-semibold uppercase tracking-wider text-[#4B5563]">
                     Street Address
                   </label>
                   <input
@@ -455,13 +472,13 @@ const Checkout = () => {
                     name="address"
                     value={formData.address}
                     onChange={handleChange}
-                    className="w-full bg-gray-50 text-black border border-gray-200 p-4 rounded-xl outline-none focus:border-primary transition-all text-sm font-medium"
+                    className="w-full bg-[#F8FAFC] text-[#111827] border border-[#DCE5F2] p-3.5 rounded-xl outline-none focus:bg-white focus:border-[#1E50A2] transition-all text-sm"
                   />
                 </div>
 
-                <div className="grid grid-cols-2 gap-6">
-                  <div className="space-y-2">
-                    <label className="text-[9px] font-black uppercase tracking-widest text-gray-400">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                  <div className="space-y-1.5">
+                    <label className="text-[11px] font-semibold uppercase tracking-wider text-[#4B5563]">
                       City
                     </label>
                     <input
@@ -469,11 +486,11 @@ const Checkout = () => {
                       name="city"
                       value={formData.city}
                       onChange={handleChange}
-                      className="w-full bg-gray-50 text-black border border-gray-200 p-4 rounded-xl outline-none focus:border-primary transition-all text-sm font-medium"
+                      className="w-full bg-[#F8FAFC] text-[#111827] border border-[#DCE5F2] p-3.5 rounded-xl outline-none focus:bg-white focus:border-[#1E50A2] transition-all text-sm"
                     />
                   </div>
-                  <div className="space-y-2">
-                    <label className="text-[9px] font-black uppercase tracking-widest text-gray-400">
+                  <div className="space-y-1.5">
+                    <label className="text-[11px] font-semibold uppercase tracking-wider text-[#4B5563]">
                       Postal Code
                     </label>
                     <input
@@ -481,13 +498,13 @@ const Checkout = () => {
                       name="zip"
                       value={formData.zip}
                       onChange={handleChange}
-                      className="w-full bg-gray-50 text-black border border-gray-200 p-4 rounded-xl outline-none focus:border-primary transition-all text-sm font-medium"
+                      className="w-full bg-[#F8FAFC] text-[#111827] border border-[#DCE5F2] p-3.5 rounded-xl outline-none focus:bg-white focus:border-[#1E50A2] transition-all text-sm"
                     />
                   </div>
                 </div>
 
-                <div className="space-y-2">
-                  <label className="text-[9px] font-black uppercase tracking-widest text-gray-400">
+                <div className="space-y-1.5">
+                  <label className="text-[11px] font-semibold uppercase tracking-wider text-[#4B5563]">
                     Phone Number
                   </label>
                   <input
@@ -495,7 +512,7 @@ const Checkout = () => {
                     name="phone"
                     value={formData.phone}
                     onChange={handleChange}
-                    className="w-full bg-gray-50 text-black border border-gray-200 p-4 rounded-xl outline-none focus:border-primary transition-all text-sm font-medium"
+                    className="w-full bg-[#F8FAFC] text-[#111827] border border-[#DCE5F2] p-3.5 rounded-xl outline-none focus:bg-white focus:border-[#1E50A2] transition-all text-sm"
                   />
                 </div>
               </form>
@@ -503,9 +520,9 @@ const Checkout = () => {
           </div>
 
           {/* Order Summary */}
-          <div className="w-full lg:w-[35%]">
-            <div className="bg-white p-8 rounded-3xl border border-gray-100 shadow-sm sticky top-32">
-              <h2 className="text-xl font-black uppercase tracking-widest text-gray-800 mb-6">
+          <div className="w-full lg:w-[38%]">
+            <div className="bg-white p-7 sm:p-8 rounded-3xl border border-[#DCE5F2] shadow-sm sticky top-32">
+              <h2 className="text-base font-bold uppercase tracking-[0.18em] text-[#111827] mb-6 pb-4 border-b border-[#EBF2FC]">
                 Your Order
               </h2>
 
@@ -743,16 +760,16 @@ const Checkout = () => {
                 </label>
               </div>
 
-              <button
-                type="submit"
-                form="checkout-form"
-                disabled={loading}
-                className={`w-full bg-black text-white py-5 rounded-2xl font-black uppercase tracking-widest text-[10px] hover:bg-primary transition-all shadow-xl ${loading ? "opacity-70 cursor-not-allowed" : ""}`}
-              >
-                {loading
-                  ? "Processing..."
-                  : `Place Order (${paymentMethod === "ONLINE" ? "Razorpay" : "COD"})`}
-              </button>
+                <button
+                  type="submit"
+                  form="checkout-form"
+                  disabled={loading}
+                  className={`w-full bg-[#1E50A2] hover:bg-[#163C7D] text-white py-4 rounded-full font-semibold uppercase tracking-[0.18em] text-xs transition-all shadow-md shadow-[#1E50A2]/20 cursor-pointer ${loading ? "opacity-60 cursor-not-allowed" : ""}`}
+                >
+                  {loading
+                    ? "Processing..."
+                    : `Place Order (${paymentMethod === "ONLINE" ? "Razorpay" : "COD"})`}
+                </button>
 
               {/* Trust & Payment Badges */}
               <div className="mt-8 pt-6 border-t border-gray-100 text-center space-y-4">

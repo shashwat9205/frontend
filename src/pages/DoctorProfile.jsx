@@ -1,5 +1,5 @@
 import { API_BASE_URL } from '../config';
-import React, { useEffect, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useParams, Link } from 'react-router-dom';
 import ProductCard from '../components/ProductCard';
 import {
@@ -8,13 +8,6 @@ import {
   Plus,
   Minus,
   Stethoscope,
-  Activity,
-  Heart,
-  Award,
-  MapPin,
-  Clock,
-  Mail,
-  Phone
 } from 'lucide-react';
 
 const DoctorProfile = () => {
@@ -65,19 +58,22 @@ const DoctorProfile = () => {
 
   useEffect(() => {
     if (doctor && doctor.recommended_products) {
-      setProductsLoading(true);
+      let active = true;
       fetch(`${API_BASE_URL}api/products.php?ids=${doctor.recommended_products}`)
-        .then(res => res.json())
-        .then(data => {
-          if (data.status === 'success') {
+        .then((res) => res.json())
+        .then((data) => {
+          if (active && data.status === 'success') {
             setRecommendedProducts(data.data);
           }
-          setProductsLoading(false);
+          if (active) setProductsLoading(false);
         })
-        .catch(err => {
-          console.error("Failed to load products", err);
-          setProductsLoading(false);
+        .catch((err) => {
+          console.error('Failed to load products', err);
+          if (active) setProductsLoading(false);
         });
+      return () => {
+        active = false;
+      };
     }
   }, [doctor]);
 
@@ -123,35 +119,17 @@ const DoctorProfile = () => {
     { q: "How often should I visit the center for optimal results?", a: "This depends entirely on your personalized plan. Some patients visit weekly, while others have monthly check-ins." }
   ];
 
-  const services = [
-    {
-      icon: <Activity className="w-6 h-6 text-emerald-500" />,
-      title: "Advanced Wellness Testing",
-      desc: "Comprehensive diagnostic profiling to uncover your unique biological needs and optimize your health trajectory."
-    },
-    {
-      icon: <Stethoscope className="w-6 h-6 text-blue-500" />,
-      title: "Expert Medical Consultations",
-      desc: "One-on-one sessions with specialists dedicated to building a proactive, personalized care plan."
-    },
-    {
-      icon: <Heart className="w-6 h-6 text-rose-500" />,
-      title: "Women's Health Services",
-      desc: "Compassionate, specialized care designed to support and empower women through every stage of life."
-    }
-  ];
-
   return (
-    <div className="min-h-screen bg-[#fafafa] font-sans selection:bg-slate-200 selection:text-slate-900">
+    <div className="min-h-screen bg-[#FAF9F6] text-[#111827]">
 
       {/* Hero Section */}
-      <section className="relative w-full overflow-hidden bg-slate-100 border-b border-slate-200">
-        <div className="container mx-auto px-6 py-20 lg:py-28 relative flex flex-col lg:flex-row items-center justify-center gap-12 lg:gap-16">
+      <section className="relative w-full overflow-hidden bg-gradient-to-b from-[#EEF4FD] to-[#FAF9F6] border-b border-[#E5E1D8]">
+        <div className="max-w-6xl mx-auto px-6 py-16 lg:py-24 flex flex-col lg:flex-row items-center justify-center gap-12 lg:gap-16">
 
           {/* Image (Left) */}
-          <div className="w-full lg:w-[45%] flex justify-center lg:justify-end">
-            <div className="relative w-[320px] h-[400px] lg:w-[420px] lg:h-[520px]">
-              <div className="w-full h-full bg-white border border-slate-200 rounded-[2rem] shadow-xl overflow-hidden z-10">
+          <div className="w-full lg:w-[44%] flex justify-center lg:justify-end">
+            <div className="relative w-[300px] h-[380px] lg:w-[400px] lg:h-[490px]">
+              <div className="w-full h-full bg-white border border-[#DCE5F2] rounded-3xl shadow-md overflow-hidden z-10">
                 {doctor.image_url ? (
                   <img
                     src={`${API_BASE_URL}admin/${doctor.image_url}`}
@@ -170,25 +148,28 @@ const DoctorProfile = () => {
           </div>
 
           {/* Text (Right) */}
-          <div className="w-full lg:w-[45%] flex flex-col items-center lg:items-start text-center lg:text-left">
-            <h1 className="text-5xl lg:text-7xl font-bold text-slate-900 mb-2 tracking-tight">
+          <div className="w-full lg:w-[48%] flex flex-col items-center lg:items-start text-center lg:text-left">
+            <span className="text-[11px] font-semibold uppercase tracking-[0.24em] text-[#1E50A2] mb-3">
+              Verified Clinician Storefront
+            </span>
+            <h1 className="text-4xl lg:text-6xl font-semibold text-[#111827] mb-2 tracking-tight">
               {doctor.name}
             </h1>
             {(doctor.degree || doctor.specialty) && (
-              <h2 className="text-2xl lg:text-3xl text-slate-400 font-light mb-8 tracking-tight">
+              <h2 className="text-xl lg:text-2xl text-[#64748B] font-medium mb-6 tracking-tight">
                 {doctor.degree || doctor.specialty}
               </h2>
             )}
             {doctor.bio && (
-              <p className="text-lg text-slate-500 max-w-lg mb-10 leading-relaxed font-light line-clamp-2">
+              <p className="text-base text-[#4B5563] max-w-lg mb-8 leading-relaxed line-clamp-2">
                 {doctor.bio}
               </p>
             )}
-            <div className="flex gap-4">
-              <button onClick={() => handleTabClick('about')} className="px-8 py-3.5 bg-slate-900 text-white rounded-full text-sm font-medium hover:bg-slate-800 transition-colors shadow-md hover:shadow-lg cursor-pointer">
+            <div className="flex flex-wrap gap-3.5 justify-center lg:justify-start">
+              <button onClick={() => handleTabClick('about')} className="px-7 py-3.5 bg-[#1E50A2] hover:bg-[#163C7D] text-white rounded-full text-xs font-semibold uppercase tracking-[0.16em] transition-colors shadow-sm cursor-pointer">
                 View Profile
               </button>
-              <button onClick={() => handleTabClick('recommended-stack')} className="px-8 py-3.5 bg-white text-slate-700 border border-slate-200 rounded-full text-sm font-medium hover:bg-slate-50 transition-colors shadow-sm cursor-pointer">
+              <button onClick={() => handleTabClick('recommended-stack')} className="px-7 py-3.5 bg-white text-[#111827] border border-[#DCE5F2] hover:border-[#1E50A2] hover:text-[#1E50A2] rounded-full text-xs font-semibold uppercase tracking-[0.16em] transition-colors cursor-pointer">
                 Recommended Stack
               </button>
             </div>
@@ -198,9 +179,9 @@ const DoctorProfile = () => {
       </section>
 
       {/* Pill Navigation Tabs */}
-      <div className="sticky top-30 z-40  py-4">
-        <div className="container mx-auto px-6">
-          <div className="flex justify-center md:justify-center gap-2 overflow-x-auto no-scrollbar">
+      <div className="sticky top-28 z-30 py-4 bg-[#FAF9F6]/85 backdrop-blur-md border-b border-[#EAE6DD]">
+        <div className="max-w-6xl mx-auto px-6">
+          <div className="flex justify-center gap-2 overflow-x-auto no-scrollbar">
             {[
               { label: 'Home', id: 'home' },
               { label: 'About', id: 'about' },
@@ -209,9 +190,9 @@ const DoctorProfile = () => {
               <button
                 key={tab.id}
                 onClick={() => handleTabClick(tab.id)}
-                className={`px-6 py-2.5 rounded-full text-sm font-medium transition-all duration-300 whitespace-nowrap cursor-pointer ${activeTab === tab.id
-                  ? 'bg-slate-900 text-white shadow-md'
-                  : 'bg-white text-slate-500 hover:bg-slate-100 border border-transparent hover:border-slate-200'
+                className={`px-6 py-2 rounded-full text-xs font-semibold uppercase tracking-wider transition-all duration-300 whitespace-nowrap cursor-pointer ${activeTab === tab.id
+                  ? 'bg-[#1E50A2] text-white shadow-xs'
+                  : 'bg-white text-[#64748B] hover:text-[#1E50A2] border border-[#DCE5F2]'
                   }`}
               >
                 {tab.label}
@@ -221,7 +202,7 @@ const DoctorProfile = () => {
         </div>
       </div>
 
-      <div className="container mx-auto px-6 lg:px-8 max-w-6xl py-24 space-y-32">
+      <div className="max-w-6xl mx-auto px-6 lg:px-8 py-16 sm:py-24 space-y-24">
 
         {/* Services Grid (Commented out per request)
         <div>
@@ -267,7 +248,7 @@ const DoctorProfile = () => {
                     <ul className="space-y-4">
                       {certificationsList.map((cert, idx) => (
                         <li key={idx} className="flex items-start pb-4 border-b border-slate-50 last:border-0">
-                          <CheckCircle2 className="w-5 h-5 mr-4 text-emerald-400 shrink-0 mt-0.5" strokeWidth={1.5} />
+                          <CheckCircle2 className="w-5 h-5 mr-4 text-[#1E50A2] shrink-0 mt-0.5" strokeWidth={1.75} />
                           <span className="text-slate-700 font-light">{cert}</span>
                         </li>
                       ))}
@@ -281,7 +262,7 @@ const DoctorProfile = () => {
                     <ul className="space-y-4">
                       {achievementsList.map((achievement, idx) => (
                         <li key={idx} className="flex items-start pb-4 border-b border-slate-50 last:border-0">
-                          <CheckCircle2 className="w-5 h-5 mr-4 text-emerald-400 shrink-0 mt-0.5" strokeWidth={1.5} />
+                          <CheckCircle2 className="w-5 h-5 mr-4 text-[#1E50A2] shrink-0 mt-0.5" strokeWidth={1.75} />
                           <span className="text-slate-700 font-light">{achievement}</span>
                         </li>
                       ))}
@@ -389,13 +370,13 @@ const DoctorProfile = () => {
           <div className="max-w-3xl mx-auto">
             <div className="space-y-4">
               {faqs.map((faq, index) => (
-                <div key={index} className="bg-white border border-slate-100 rounded-2xl overflow-hidden transition-all duration-300 hover:border-slate-200">
+                <div key={index} className="bg-white border border-[#DCE5F2] rounded-2xl overflow-hidden transition-all duration-300 hover:border-[#1E50A2]/40">
                   <button
                     onClick={() => setOpenFaq(openFaq === index ? null : index)}
-                    className="w-full flex justify-between items-center text-left p-6 group"
+                    className="w-full flex justify-between items-center text-left p-6 group cursor-pointer"
                   >
-                    <span className="text-sm font-medium text-slate-700 group-hover:text-slate-900 transition-colors pr-8">{faq.q}</span>
-                    <div className={`shrink-0 transition-transform duration-300 text-slate-400 ${openFaq === index ? 'rotate-180 text-slate-900' : ''}`}>
+                    <span className="text-sm font-semibold text-[#111827] group-hover:text-[#1E50A2] transition-colors pr-8">{faq.q}</span>
+                    <div className={`shrink-0 transition-transform duration-300 text-[#1E50A2] ${openFaq === index ? 'rotate-180' : ''}`}>
                       {openFaq === index ? <Minus className="w-5 h-5" strokeWidth={1.5} /> : <Plus className="w-5 h-5" strokeWidth={1.5} />}
                     </div>
                   </button>

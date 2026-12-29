@@ -1,30 +1,45 @@
 import { API_BASE_URL } from '../config';
-// eslint-disable-next-line no-unused-vars
-import React from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useCart } from '../context/CartContext';
 import { motion, AnimatePresence } from 'framer-motion';
-import { FaTrashAlt, FaMinus, FaPlus, FaLock, FaTruck, FaShieldAlt, FaArrowRight } from 'react-icons/fa';
- 
+import {
+  Trash2,
+  Minus,
+  Plus,
+  Lock,
+  Truck,
+  ShieldCheck,
+  ArrowRight,
+  ShoppingBag,
+} from 'lucide-react';
+
 const Cart = () => {
   const { cart, updateQuantity, removeFromCart, cartTotal } = useCart();
   const navigate = useNavigate();
 
   if (cart.length === 0) {
     return (
-      <div className="min-h-screen flex flex-col items-center justify-center bg-white text-center px-6">
-        <motion.div 
-          initial={{ opacity: 0, y: 20 }}
+      <div className="min-h-screen flex flex-col items-center justify-center bg-[#FAF9F6] text-center px-6">
+        <motion.div
+          initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
-          className="max-w-md"
+          className="max-w-md bg-white rounded-3xl border border-[#DCE5F2] p-12 shadow-2xs"
         >
-          <div className="w-24 h-24 bg-gray-50 rounded-full flex items-center justify-center mx-auto mb-8">
-            <i className="fa-solid fa-cart-shopping text-4xl text-gray-200"></i>
+          <div className="w-20 h-20 bg-[#EBF2FC] rounded-full flex items-center justify-center mx-auto mb-6 text-[#1E50A2]">
+            <ShoppingBag size={34} strokeWidth={1.6} />
           </div>
-          <h2 className="text-4xl font-black uppercase tracking-tighter text-black mb-4">Empty Selection</h2>
-          <p className="text-gray-400 mb-10 font-medium leading-relaxed">Your curated selection is currently empty. Explore our latest drops and elite formulas to fuel your progress.</p>
-          <Link to="/shop" className="inline-block bg-black text-white px-12 py-5 rounded-full font-black uppercase tracking-widest text-[10px] hover:bg-primary transition-all shadow-2xl no-underline">
-            Begin Shopping
+          <h1 className="text-3xl font-semibold text-[#111827] mb-3 tracking-tight">
+            Your Bag Is Empty
+          </h1>
+          <p className="text-[#64748B] mb-8 text-sm leading-relaxed">
+            Your daily longevity stack hasn&apos;t been curated yet. Explore our doctor-led formulations to begin.
+          </p>
+          <Link
+            to="/shop"
+            className="inline-flex items-center gap-2 bg-[#1E50A2] hover:bg-[#163C7D] text-white px-8 py-4 rounded-full font-semibold uppercase tracking-[0.18em] text-xs transition-all shadow-sm no-underline"
+          >
+            <span>Explore Formulations</span>
+            <ArrowRight size={14} />
           </Link>
         </motion.div>
       </div>
@@ -32,86 +47,111 @@ const Cart = () => {
   }
 
   return (
-    <div className="min-h-screen bg-[#fcfcfc] pt-6 pb-12">
-      <div className="container mx-auto px-6 max-w-7xl">
-        {/* Header with Progress */}
-        <div className="flex flex-col md:flex-row justify-between items-start md:items-end mb-10 gap-6">
-          <div className="space-y-1">
-            <h4 className="text-primary font-black uppercase tracking-[0.4em] text-[10px]">Your Selection</h4>
-            <h1 className="text-4xl md:text-5xl font-black tracking-tighter text-black uppercase leading-none">
-              Shopping <br /> Bag
+    <div className="min-h-screen bg-[#FAF9F6] pt-12 pb-24 text-[#111827]">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        {/* Clean Header + Step Progress */}
+        <div className="flex flex-col md:flex-row justify-between items-start md:items-end mb-10 gap-6 pb-8 border-b border-[#E5E1D8]">
+          <div className="space-y-1.5">
+            <span className="text-[#1E50A2] font-bold uppercase tracking-[0.25em] text-[10px]">
+              Your Selection
+            </span>
+            <h1 className="text-3xl md:text-5xl font-semibold tracking-tight text-[#111827]">
+              Shopping Bag
             </h1>
           </div>
-          <div className="flex items-center gap-4 text-[9px] font-black uppercase tracking-widest text-gray-300">
-            <span className="text-black border-b-2 border-primary pb-1">01. Bag</span>
+          <div className="flex items-center gap-4 text-[11px] font-semibold uppercase tracking-widest text-[#94A3B8]">
+            <span className="text-[#1E50A2] border-b-2 border-[#1E50A2] pb-1">
+              01. Bag
+            </span>
             <span>02. Checkout</span>
-            <span>03. Success</span>
+            <span>03. Confirmed</span>
           </div>
         </div>
 
         <div className="flex flex-col lg:flex-row gap-10 items-start">
-          
-          {/* Cart Items List */}
-          <div className="w-full lg:w-[65%] space-y-6">
+          {/* Cart Items */}
+          <div className="w-full lg:w-[64%] space-y-5">
             <AnimatePresence>
               {cart.map((item, index) => {
-                const imageUrl = item.image_url 
-                  ? (item.image_url.startsWith('http') ? item.image_url : `${API_BASE_URL}admin/${item.image_url}`)
+                const imageUrl = item.image_url
+                  ? item.image_url.startsWith('http')
+                    ? item.image_url
+                    : `${API_BASE_URL}admin/${item.image_url}`
                   : 'https://images.unsplash.com/photo-1593095948071-474c5cc2989d?auto=format&fit=crop&q=80&w=600';
 
                 return (
-                  <motion.div 
-                    initial={{ opacity: 0, x: -20 }}
-                    animate={{ opacity: 1, x: 0 }}
-                    exit={{ opacity: 0, x: -50 }}
-                    transition={{ delay: index * 0.1 }}
-                    key={item.id} 
-                    className="flex flex-col sm:flex-row gap-8 pb-8 border-b border-gray-100 group"
+                  <motion.div
+                    initial={{ opacity: 0, y: 12 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={{ opacity: 0, y: -12 }}
+                    transition={{ delay: index * 0.05 }}
+                    key={item.id}
+                    className="bg-white rounded-3xl border border-[#DCE5F2] p-5 sm:p-6 flex flex-col sm:flex-row gap-6 items-center sm:items-stretch group shadow-2xs"
                   >
-                    {/* Product Image */}
-                    <Link to={`/product/${item.slug}`} className="w-full sm:w-40 aspect-square bg-gray-50 rounded-3xl p-6 overflow-hidden relative shrink-0">
-                      <img 
-                        src={imageUrl} 
-                        alt={item.name} 
-                        className="w-full h-full object-contain mix-blend-multiply group-hover:scale-110 transition-transform duration-700" 
+                    <Link
+                      to={`/product/${item.slug}`}
+                      className="w-full sm:w-36 aspect-square bg-[#F2F6FB] rounded-2xl overflow-hidden shrink-0 block"
+                    >
+                      <img
+                        src={imageUrl}
+                        alt={item.name}
+                        className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                       />
                     </Link>
-                    
-                    {/* Product Details */}
-                    <div className="flex-1 flex flex-col justify-between py-2">
+
+                    <div className="flex-1 w-full flex flex-col justify-between gap-4">
                       <div className="flex justify-between items-start gap-4">
                         <div className="space-y-1">
-                          <p className="text-primary font-black uppercase tracking-[0.2em] text-[9px]">{item.category || 'Nutrition'}</p>
-                          <Link to={`/product/${item.slug}`} className="no-underline text-black group-hover:text-primary transition-colors">
-                            <h3 className="text-2xl font-black tracking-tighter uppercase leading-tight max-w-md">{item.name}</h3>
+                          <p className="text-[#1E50A2] font-semibold uppercase tracking-[0.18em] text-[10px]">
+                            {item.category || 'Longevity Formula'}
+                          </p>
+                          <Link
+                            to={`/product/${item.slug}`}
+                            className="no-underline text-[#111827] hover:text-[#1E50A2] transition-colors"
+                          >
+                            <h3 className="text-lg sm:text-xl font-semibold tracking-tight leading-snug max-w-md">
+                              {item.name}
+                            </h3>
                           </Link>
                         </div>
-                        <button 
+                        <button
+                          type="button"
                           onClick={() => removeFromCart(item.id)}
-                          className="w-10 h-10 flex items-center justify-center rounded-full bg-gray-50 text-gray-300 hover:bg-red-50 hover:text-red-500 transition-all"
+                          aria-label="Remove item"
+                          className="w-9 h-9 flex items-center justify-center rounded-full bg-[#F8FAFC] text-[#94A3B8] hover:bg-rose-50 hover:text-rose-600 transition-colors cursor-pointer shrink-0"
                         >
-                          <FaTrashAlt size={14} />
+                          <Trash2 size={15} />
                         </button>
                       </div>
 
-                      <div className="flex flex-wrap items-center justify-between gap-6 mt-8">
-                        {/* Quantity Controls */}
-                        <div className="flex items-center bg-white border border-gray-100 rounded-2xl p-1 shadow-sm">
-                          <button 
+                      <div className="flex flex-wrap items-center justify-between gap-4 pt-2">
+                        <div className="flex items-center bg-[#F8FAFC] border border-[#DCE5F2] rounded-full p-1">
+                          <button
+                            type="button"
                             onClick={() => updateQuantity(item.id, item.qty - 1)}
-                            className="w-10 h-10 flex items-center justify-center text-gray-400 hover:text-black transition-colors"
-                          ><FaMinus size={10} /></button>
-                          <span className="w-10 text-center font-black text-black text-xs">{item.qty}</span>
-                          <button 
+                            className="w-8 h-8 flex items-center justify-center text-[#4B5563] hover:text-[#1E50A2] transition-colors cursor-pointer"
+                          >
+                            <Minus size={13} />
+                          </button>
+                          <span className="w-9 text-center font-bold text-[#111827] text-xs">
+                            {item.qty}
+                          </span>
+                          <button
+                            type="button"
                             onClick={() => updateQuantity(item.id, item.qty + 1)}
-                            className="w-10 h-10 flex items-center justify-center text-gray-400 hover:text-black transition-colors"
-                          ><FaPlus size={10} /></button>
+                            className="w-8 h-8 flex items-center justify-center text-[#4B5563] hover:text-[#1E50A2] transition-colors cursor-pointer"
+                          >
+                            <Plus size={13} />
+                          </button>
                         </div>
 
-                        {/* Price */}
                         <div className="text-right">
-                          <p className="text-[10px] font-black uppercase tracking-widest text-gray-300 mb-1">Unit Price</p>
-                          <p className="text-xl font-black text-black tracking-tight">₹{parseFloat(item.price).toLocaleString('en-IN')}</p>
+                          <p className="text-[10px] font-semibold uppercase tracking-wider text-[#94A3B8]">
+                            Subtotal
+                          </p>
+                          <p className="text-lg font-bold text-[#111827]">
+                            ₹{(parseFloat(item.price) * item.qty).toLocaleString('en-IN')}
+                          </p>
                         </div>
                       </div>
                     </div>
@@ -121,28 +161,37 @@ const Cart = () => {
             </AnimatePresence>
           </div>
 
-          {/* Order Summary Sidebar */}
-          <div className="w-full lg:w-[35%] lg:sticky lg:top-24">
-            <div className="bg-white p-8 rounded-4xl border border-gray-100 shadow-[0_15px_40px_rgba(0,0,0,0.03)] space-y-8">
-              <h2 className="text-xl font-black uppercase tracking-[0.2em] text-black">Summary</h2>
-              
-              <div className="space-y-6">
-                <div className="flex justify-between text-xs font-bold uppercase tracking-widest text-gray-400">
+          {/* Summary Sidebar */}
+          <div className="w-full lg:w-[36%] lg:sticky lg:top-32">
+            <div className="bg-white p-7 sm:p-8 rounded-3xl border border-[#DCE5F2] shadow-sm space-y-6">
+              <h2 className="text-base font-bold uppercase tracking-[0.18em] text-[#111827] pb-4 border-b border-[#EBF2FC]">
+                Order Summary
+              </h2>
+
+              <div className="space-y-4 text-sm">
+                <div className="flex justify-between text-[#525E70]">
                   <span>Subtotal</span>
-                  <span className="text-black font-black">₹{cartTotal.toLocaleString('en-IN')}</span>
+                  <span className="font-semibold text-[#111827]">
+                    ₹{cartTotal.toLocaleString('en-IN')}
+                  </span>
                 </div>
-                <div className="flex justify-between text-xs font-bold uppercase tracking-widest text-gray-400">
+                <div className="flex justify-between text-[#525E70]">
                   <span>Shipping</span>
-                  <span className="text-green-500 font-black">Complementary</span>
+                  <span className="text-emerald-600 font-semibold">Complimentary</span>
                 </div>
-                <div className="pt-6 border-t border-gray-50 flex justify-between items-end">
-                  <span className="text-[10px] font-black uppercase tracking-[0.3em] text-gray-300">Total Amount</span>
-                  <span className="text-4xl font-black text-black leading-none tracking-tighter">₹{cartTotal.toLocaleString('en-IN')}</span>
+                <div className="pt-4 border-t border-[#EBF2FC] flex justify-between items-baseline">
+                  <span className="text-xs font-bold uppercase tracking-wider text-[#64748B]">
+                    Total Amount
+                  </span>
+                  <span className="text-3xl font-bold text-[#111827] tracking-tight">
+                    ₹{cartTotal.toLocaleString('en-IN')}
+                  </span>
                 </div>
               </div>
 
-              <div className="space-y-4">
-                <button 
+              <div className="space-y-3 pt-1">
+                <button
+                  type="button"
                   onClick={() => {
                     const userStr = localStorage.getItem('customer_user');
                     if (!userStr) {
@@ -151,38 +200,43 @@ const Cart = () => {
                       navigate('/checkout');
                     }
                   }}
-                  className="w-full bg-black text-white py-6 rounded-2xl font-black uppercase tracking-[0.3em] text-[10px] hover:bg-primary transition-all shadow-xl flex items-center justify-center gap-3 group"
+                  className="w-full bg-[#1E50A2] hover:bg-[#163C7D] text-white py-4 rounded-full font-semibold uppercase tracking-[0.18em] text-xs transition-all shadow-md shadow-[#1E50A2]/20 flex items-center justify-center gap-2.5 cursor-pointer"
                 >
-                  Proceed to Checkout
-                  <motion.span animate={{ x: [0, 5, 0] }} transition={{ repeat: Infinity, duration: 1.5 }}>
-                    <FaArrowRight />
-                  </motion.span>
+                  <span>Proceed to Checkout</span>
+                  <ArrowRight size={15} />
                 </button>
-                <p className="text-center text-[9px] font-bold text-gray-400 uppercase tracking-widest flex items-center justify-center gap-2">
-                  <FaLock className="text-primary" /> Secure encrypted checkout
+                <p className="text-center text-[11px] font-medium text-[#64748B] flex items-center justify-center gap-1.5">
+                  <Lock className="w-3.5 h-3.5 text-[#1E50A2]" />
+                  <span>256-bit Encrypted Checkout</span>
                 </p>
               </div>
 
-              {/* Trust Badges */}
-              <div className="grid grid-cols-2 gap-4 pt-4">
-                <div className="flex items-center gap-3 p-4 bg-gray-50 rounded-2xl">
-                  <FaTruck className="text-primary" />
-                  <div className="flex flex-col">
-                    <span className="text-[8px] font-black uppercase">Fast Delivery</span>
-                    <span className="text-[7px] text-gray-400 uppercase font-bold text-nowrap">3-5 Business Days</span>
+              <div className="grid grid-cols-2 gap-3 pt-2">
+                <div className="flex items-center gap-2.5 p-3.5 bg-[#F8FAFC] border border-[#EBF2FC] rounded-2xl">
+                  <Truck className="w-4 h-4 text-[#1E50A2] shrink-0" />
+                  <div className="min-w-0">
+                    <span className="block text-[10px] font-bold text-[#111827]">
+                      Fast Dispatch
+                    </span>
+                    <span className="block text-[10px] text-[#64748B] truncate">
+                      3–5 Business Days
+                    </span>
                   </div>
                 </div>
-                <div className="flex items-center gap-3 p-4 bg-gray-50 rounded-2xl">
-                  <FaShieldAlt className="text-primary" />
-                  <div className="flex flex-col">
-                    <span className="text-[8px] font-black uppercase">Premium Lab</span>
-                    <span className="text-[7px] text-gray-400 uppercase font-bold text-nowrap">Tested & Certified</span>
+                <div className="flex items-center gap-2.5 p-3.5 bg-[#F8FAFC] border border-[#EBF2FC] rounded-2xl">
+                  <ShieldCheck className="w-4 h-4 text-[#1E50A2] shrink-0" />
+                  <div className="min-w-0">
+                    <span className="block text-[10px] font-bold text-[#111827]">
+                      Lab Verified
+                    </span>
+                    <span className="block text-[10px] text-[#64748B] truncate">
+                      HPLC Purity Tested
+                    </span>
                   </div>
                 </div>
               </div>
             </div>
           </div>
-
         </div>
       </div>
     </div>

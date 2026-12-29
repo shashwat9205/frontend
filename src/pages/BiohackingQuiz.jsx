@@ -1,4 +1,4 @@
-// src/pages/BiohackingQuiz.jsx
+﻿// src/pages/BiohackingQuiz.jsx
 import { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
@@ -104,15 +104,15 @@ const BiohackingQuiz = () => {
       return;
     }
     if (!height || height < 100 || height > 240) {
-      setBasicsError('Please enter your height in cm (100–240).');
+      setBasicsError('Please enter your height in cm (100â€“240).');
       return;
     }
     if (!weight || weight < 30 || weight > 250) {
-      setBasicsError('Please enter your weight in kg (30–250).');
+      setBasicsError('Please enter your weight in kg (30â€“250).');
       return;
     }
     if (!waist || waist < 40 || waist > 200) {
-      setBasicsError('Please enter your waist measurement in cm (40–200).');
+      setBasicsError('Please enter your waist measurement in cm (40â€“200).');
       return;
     }
     setBasicsError('');
@@ -185,14 +185,14 @@ const BiohackingQuiz = () => {
   const suggestedProducts = report ? getRecommendedSuggestions(report, allProducts) : [];
 
   return (
-    <div className="bg-[#faf9f6] text-[#0a192f] min-h-screen py-8 sm:py-12 px-4 sm:px-6">
+    <div className="bg-[#faf9f6] text-[#111827] min-h-screen py-8 sm:py-12 px-4 sm:px-6">
       <div className="max-w-4xl mx-auto">
         {/* Quiz Page Header */}
         <div className="text-center mb-8 space-y-2.5">
-          <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#0a192f] text-[#d4af37] text-[9px] font-bold uppercase tracking-[0.22em]">
+          <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#1E50A2] text-[#d4af37] text-[9px] font-bold uppercase tracking-[0.22em]">
             <Dna size={12} /> 2-Minute Longevity Score Assessment
           </span>
-          <h1 className="text-2xl sm:text-4xl md:text-5xl font-extrabold text-[#0a192f] uppercase tracking-tight font-serif">
+          <h1 className="text-2xl sm:text-4xl md:text-5xl font-extrabold text-[#111827] uppercase tracking-tight font-serif">
             Longevity Score Quiz
           </h1>
           <p className="text-xs sm:text-sm text-slate-600 max-w-xl mx-auto font-medium">
@@ -202,13 +202,13 @@ const BiohackingQuiz = () => {
 
         {/* Progress Bar during Quiz Steps */}
         {(stage === 'basics' || stage === 'questions' || stage === 'selfTests') && (
-          <div className="bg-white border border-[#0a192f]/10 rounded-2xl p-4 mb-6 shadow-xs">
+          <div className="bg-white border border-[#DCE5F2] rounded-2xl p-4 mb-6 shadow-xs">
             <div className="flex justify-between items-center text-[10px] font-bold uppercase tracking-widest text-slate-500 mb-2">
               <span>
-                {stage === 'basics' && 'Step 1 of 3 · Basics (30 seconds)'}
+                {stage === 'basics' && 'Step 1 of 3 Â· Basics (30 seconds)'}
                 {stage === 'questions' &&
-                  `Step 2 of 3 · Lifestyle Question ${questionIndex + 1} of ${QUIZ_QUESTIONS.length}`}
-                {stage === 'selfTests' && 'Step 3 of 3 · Optional Self-Tests'}
+                  `Step 2 of 3 Â· Lifestyle Question ${questionIndex + 1} of ${QUIZ_QUESTIONS.length}`}
+                {stage === 'selfTests' && 'Step 3 of 3 Â· Optional Self-Tests'}
               </span>
               <span className="text-[#b89047] font-mono">{progressPercent}%</span>
             </div>
@@ -227,10 +227,10 @@ const BiohackingQuiz = () => {
             initial={{ opacity: 0, y: 15 }}
             animate={{ opacity: 1, y: 0 }}
             onSubmit={handleBasicsContinue}
-            className="bg-white border border-[#0a192f]/10 rounded-3xl p-6 sm:p-10 shadow-sm space-y-6"
+            className="bg-white border border-[#DCE5F2] rounded-3xl p-6 sm:p-10 shadow-sm space-y-6"
           >
             <div>
-              <h2 className="text-xl sm:text-2xl font-extrabold text-[#0a192f] font-serif uppercase tracking-tight">
+              <h2 className="text-xl sm:text-2xl font-extrabold text-[#111827] font-serif uppercase tracking-tight">
                 Step 1: Your Basics
               </h2>
               <p className="text-xs text-slate-500 mt-1">
@@ -257,7 +257,7 @@ const BiohackingQuiz = () => {
                   placeholder="e.g. 36"
                   value={basics.age}
                   onChange={(e) => setBasics({ ...basics, age: e.target.value })}
-                  className="w-full bg-[#faf9f6] border border-[#0a192f]/15 rounded-xl px-4 py-3 text-sm font-bold text-[#0a192f] outline-none focus:border-[#b89047]"
+                  className="w-full bg-[#faf9f6] border border-[#C9DCF6] rounded-xl px-4 py-3 text-sm font-bold text-[#111827] outline-none focus:border-[#1E50A2]"
                 />
               </div>
 
@@ -276,8 +276,8 @@ const BiohackingQuiz = () => {
                       onClick={() => setBasics({ ...basics, sex: s.id })}
                       className={`py-3 rounded-xl text-xs font-bold uppercase tracking-wider border transition-all cursor-pointer ${
                         basics.sex === s.id
-                          ? 'bg-[#0a192f] text-white border-[#0a192f]'
-                          : 'bg-[#faf9f6] text-slate-600 border-[#0a192f]/15 hover:border-[#b89047]'
+                          ? 'bg-[#1E50A2] text-white border-[#1E50A2]'
+                          : 'bg-[#faf9f6] text-slate-600 border-[#C9DCF6] hover:border-[#b89047]'
                       }`}
                     >
                       {s.label}
@@ -299,7 +299,7 @@ const BiohackingQuiz = () => {
                   placeholder="e.g. 172"
                   value={basics.height}
                   onChange={(e) => setBasics({ ...basics, height: e.target.value })}
-                  className="w-full bg-[#faf9f6] border border-[#0a192f]/15 rounded-xl px-4 py-3 text-sm font-bold text-[#0a192f] outline-none focus:border-[#b89047]"
+                  className="w-full bg-[#faf9f6] border border-[#C9DCF6] rounded-xl px-4 py-3 text-sm font-bold text-[#111827] outline-none focus:border-[#1E50A2]"
                 />
               </div>
 
@@ -316,7 +316,7 @@ const BiohackingQuiz = () => {
                   placeholder="e.g. 72"
                   value={basics.weight}
                   onChange={(e) => setBasics({ ...basics, weight: e.target.value })}
-                  className="w-full bg-[#faf9f6] border border-[#0a192f]/15 rounded-xl px-4 py-3 text-sm font-bold text-[#0a192f] outline-none focus:border-[#b89047]"
+                  className="w-full bg-[#faf9f6] border border-[#C9DCF6] rounded-xl px-4 py-3 text-sm font-bold text-[#111827] outline-none focus:border-[#1E50A2]"
                 />
               </div>
 
@@ -334,7 +334,7 @@ const BiohackingQuiz = () => {
                   placeholder="e.g. 84"
                   value={basics.waist}
                   onChange={(e) => setBasics({ ...basics, waist: e.target.value })}
-                  className="w-full bg-[#faf9f6] border border-[#0a192f]/15 rounded-xl px-4 py-3 text-sm font-bold text-[#0a192f] outline-none focus:border-[#b89047]"
+                  className="w-full bg-[#faf9f6] border border-[#C9DCF6] rounded-xl px-4 py-3 text-sm font-bold text-[#111827] outline-none focus:border-[#1E50A2]"
                 />
               </div>
 
@@ -350,7 +350,7 @@ const BiohackingQuiz = () => {
                   placeholder="Optional (for waist-to-hip ratio)"
                   value={basics.hip}
                   onChange={(e) => setBasics({ ...basics, hip: e.target.value })}
-                  className="w-full bg-[#faf9f6] border border-[#0a192f]/15 rounded-xl px-4 py-3 text-sm font-bold text-[#0a192f] outline-none focus:border-[#b89047]"
+                  className="w-full bg-[#faf9f6] border border-[#C9DCF6] rounded-xl px-4 py-3 text-sm font-bold text-[#111827] outline-none focus:border-[#1E50A2]"
                 />
               </div>
             </div>
@@ -358,7 +358,7 @@ const BiohackingQuiz = () => {
             <div className="pt-2 flex justify-end">
               <button
                 type="submit"
-                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-[#0a192f] hover:bg-[#b89047] text-white hover:text-[#071324] px-8 py-4 rounded-xl text-xs font-bold uppercase tracking-widest transition-all cursor-pointer shadow-md"
+                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-[#1E50A2] hover:bg-[#163C7D] text-white hover:text-white px-8 py-4 rounded-xl text-xs font-bold uppercase tracking-widest transition-all cursor-pointer shadow-md"
               >
                 Continue to 10 Questions <ArrowRight size={14} />
               </button>
@@ -368,7 +368,7 @@ const BiohackingQuiz = () => {
 
         {/* STEP 2: 10 LIFESTYLE QUESTIONS */}
         {stage === 'questions' && currentQuestion && (
-          <div className="bg-white border border-[#0a192f]/10 rounded-3xl p-6 sm:p-10 shadow-sm space-y-6">
+          <div className="bg-white border border-[#DCE5F2] rounded-3xl p-6 sm:p-10 shadow-sm space-y-6">
             <AnimatePresence mode="wait">
               <motion.div
                 key={currentQuestion.id}
@@ -379,11 +379,11 @@ const BiohackingQuiz = () => {
               >
                 <div className="flex items-center justify-between flex-wrap gap-2">
                   <span className="text-[10px] font-bold uppercase tracking-widest text-[#b89047]">
-                    {currentQuestion.category} · Q{questionIndex + 1} / {QUIZ_QUESTIONS.length}
+                    {currentQuestion.category} Â· Q{questionIndex + 1} / {QUIZ_QUESTIONS.length}
                   </span>
                 </div>
 
-                <h2 className="text-xl sm:text-2xl font-extrabold text-[#0a192f] font-serif leading-snug">
+                <h2 className="text-xl sm:text-2xl font-extrabold text-[#111827] font-serif leading-snug">
                   {currentQuestion.question}
                 </h2>
 
@@ -397,13 +397,13 @@ const BiohackingQuiz = () => {
                         onClick={() => handleSelectOption(currentQuestion.id, opt.points, opt.label)}
                         className={`p-4 rounded-2xl border text-left flex items-center justify-between gap-3 transition-all cursor-pointer ${
                           isSelected
-                            ? 'border-[#b89047] bg-[#b89047]/10 text-[#0a192f]'
-                            : 'border-[#0a192f]/10 bg-[#faf9f6] hover:border-[#b89047]/50 text-[#0a192f]'
+                            ? 'border-[#b89047] bg-[#b89047]/10 text-[#111827]'
+                            : 'border-[#DCE5F2] bg-[#faf9f6] hover:border-[#b89047]/50 text-[#111827]'
                         }`}
                       >
                         <span className="text-xs sm:text-sm font-bold">{opt.label}</span>
-                        <span className="w-5 h-5 rounded-full border border-[#0a192f]/20 flex items-center justify-center text-[10px] shrink-0">
-                          {isSelected ? '✓' : ''}
+                        <span className="w-5 h-5 rounded-full border border-[#1E50A2]/20 flex items-center justify-center text-[10px] shrink-0">
+                          {isSelected ? 'âœ“' : ''}
                         </span>
                       </button>
                     );
@@ -412,8 +412,8 @@ const BiohackingQuiz = () => {
 
                 {/* Optional Skin or Hair Health Interest question on Q10 */}
                 {questionIndex === QUIZ_QUESTIONS.length - 1 && (
-                  <div className="pt-4 border-t border-[#0a192f]/10 space-y-2.5">
-                    <p className="text-xs font-bold text-[#0a192f]">
+                  <div className="pt-4 border-t border-[#DCE5F2] space-y-2.5">
+                    <p className="text-xs font-bold text-[#111827]">
                       Optional: Are you interested in supporting skin or hair health?
                     </p>
                     <div className="flex gap-3">
@@ -427,8 +427,8 @@ const BiohackingQuiz = () => {
                           onClick={() => setSkinInterest(opt.id)}
                           className={`px-4 py-2.5 rounded-xl text-xs font-bold border transition-all cursor-pointer ${
                             skinInterest === opt.id
-                              ? 'bg-[#0a192f] text-white border-[#0a192f]'
-                              : 'bg-[#faf9f6] text-slate-600 border-[#0a192f]/15'
+                              ? 'bg-[#1E50A2] text-white border-[#1E50A2]'
+                              : 'bg-[#faf9f6] text-slate-600 border-[#C9DCF6]'
                           }`}
                         >
                           {opt.label}
@@ -440,14 +440,14 @@ const BiohackingQuiz = () => {
               </motion.div>
             </AnimatePresence>
 
-            <div className="pt-4 border-t border-[#0a192f]/10 flex items-center justify-between gap-3">
+            <div className="pt-4 border-t border-[#DCE5F2] flex items-center justify-between gap-3">
               <button
                 type="button"
                 onClick={() => {
                   if (questionIndex > 0) setQuestionIndex(questionIndex - 1);
                   else setStage('basics');
                 }}
-                className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-slate-500 hover:text-[#0a192f] cursor-pointer"
+                className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-slate-500 hover:text-[#111827] cursor-pointer"
               >
                 <ArrowLeft size={14} /> Back
               </button>
@@ -457,7 +457,7 @@ const BiohackingQuiz = () => {
                   type="button"
                   disabled={answers[currentQuestion.id] === undefined}
                   onClick={() => setQuestionIndex(questionIndex + 1)}
-                  className="inline-flex items-center gap-1.5 bg-[#0a192f] disabled:opacity-40 text-white px-6 py-3 rounded-xl text-xs font-bold uppercase tracking-wider cursor-pointer"
+                  className="inline-flex items-center gap-1.5 bg-[#1E50A2] disabled:opacity-40 text-white px-6 py-3 rounded-xl text-xs font-bold uppercase tracking-wider cursor-pointer"
                 >
                   Next <ArrowRight size={14} />
                 </button>
@@ -469,7 +469,7 @@ const BiohackingQuiz = () => {
                     setStage('selfTests');
                     window.scrollTo({ top: 0, behavior: 'smooth' });
                   }}
-                  className="inline-flex items-center gap-1.5 bg-[#b89047] hover:bg-[#cba463] disabled:opacity-40 text-[#071324] px-6 py-3 rounded-xl text-xs font-bold uppercase tracking-wider cursor-pointer shadow-sm"
+                  className="inline-flex items-center gap-1.5 bg-[#b89047] hover:bg-[#cba463] disabled:opacity-40 text-white px-6 py-3 rounded-xl text-xs font-bold uppercase tracking-wider cursor-pointer shadow-sm"
                 >
                   Continue to Optional Self-Tests <ArrowRight size={14} />
                 </button>
@@ -483,13 +483,13 @@ const BiohackingQuiz = () => {
           <motion.div
             initial={{ opacity: 0, y: 15 }}
             animate={{ opacity: 1, y: 0 }}
-            className="bg-white border border-[#0a192f]/10 rounded-3xl p-6 sm:p-10 shadow-sm space-y-6"
+            className="bg-white border border-[#DCE5F2] rounded-3xl p-6 sm:p-10 shadow-sm space-y-6"
           >
             <div className="space-y-2">
               <span className="text-[10px] font-bold uppercase tracking-widest text-[#b89047]">
-                Extra Credit · Improves Accuracy
+                Extra Credit Â· Improves Accuracy
               </span>
-              <h2 className="text-xl sm:text-2xl font-extrabold text-[#0a192f] font-serif uppercase">
+              <h2 className="text-xl sm:text-2xl font-extrabold text-[#111827] font-serif uppercase">
                 Step 3: Optional Self-Tests
               </h2>
               <div className="p-3.5 rounded-xl bg-amber-50 border border-amber-200 text-amber-900 text-xs font-semibold flex items-center gap-2">
@@ -499,12 +499,12 @@ const BiohackingQuiz = () => {
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              <div className="p-4 rounded-2xl bg-[#faf9f6] border border-[#0a192f]/10 space-y-2">
-                <label className="text-xs font-bold text-[#0a192f] block">
+              <div className="p-4 rounded-2xl bg-[#faf9f6] border border-[#DCE5F2] space-y-2">
+                <label className="text-xs font-bold text-[#111827] block">
                   1. Resting Heart Rate (bpm)
                 </label>
                 <p className="text-[11px] text-slate-500">
-                  Count your pulse for 60 seconds on waking. Estimates VO₂max for your age & sex.
+                  Count your pulse for 60 seconds on waking. Estimates VOâ‚‚max for your age & sex.
                 </p>
                 <input
                   type="number"
@@ -513,12 +513,12 @@ const BiohackingQuiz = () => {
                   placeholder="Optional (e.g. 64 bpm)"
                   value={selfTests.restingHr}
                   onChange={(e) => setSelfTests({ ...selfTests, restingHr: e.target.value })}
-                  className="w-full bg-white border border-[#0a192f]/15 rounded-xl px-3.5 py-2.5 text-sm font-bold text-[#0a192f] outline-none focus:border-[#b89047]"
+                  className="w-full bg-white border border-[#C9DCF6] rounded-xl px-3.5 py-2.5 text-sm font-bold text-[#111827] outline-none focus:border-[#1E50A2]"
                 />
               </div>
 
-              <div className="p-4 rounded-2xl bg-[#faf9f6] border border-[#0a192f]/10 space-y-2">
-                <label className="text-xs font-bold text-[#0a192f] block">
+              <div className="p-4 rounded-2xl bg-[#faf9f6] border border-[#DCE5F2] space-y-2">
+                <label className="text-xs font-bold text-[#111827] block">
                   2. Sit-to-Stand Score (0 to 10)
                 </label>
                 <p className="text-[11px] text-slate-500">
@@ -528,15 +528,15 @@ const BiohackingQuiz = () => {
                   type="number"
                   min="0"
                   max="10"
-                  placeholder="Optional (0–10)"
+                  placeholder="Optional (0â€“10)"
                   value={selfTests.sitToStand}
                   onChange={(e) => setSelfTests({ ...selfTests, sitToStand: e.target.value })}
-                  className="w-full bg-white border border-[#0a192f]/15 rounded-xl px-3.5 py-2.5 text-sm font-bold text-[#0a192f] outline-none focus:border-[#b89047]"
+                  className="w-full bg-white border border-[#C9DCF6] rounded-xl px-3.5 py-2.5 text-sm font-bold text-[#111827] outline-none focus:border-[#1E50A2]"
                 />
               </div>
 
-              <div className="p-4 rounded-2xl bg-[#faf9f6] border border-[#0a192f]/10 space-y-2">
-                <label className="text-xs font-bold text-[#0a192f] block">
+              <div className="p-4 rounded-2xl bg-[#faf9f6] border border-[#DCE5F2] space-y-2">
+                <label className="text-xs font-bold text-[#111827] block">
                   3. One-Leg Balance (seconds, up to 60)
                 </label>
                 <p className="text-[11px] text-slate-500">
@@ -546,15 +546,15 @@ const BiohackingQuiz = () => {
                   type="number"
                   min="0"
                   max="60"
-                  placeholder="Optional (0–60 sec)"
+                  placeholder="Optional (0â€“60 sec)"
                   value={selfTests.oneLegBalance}
                   onChange={(e) => setSelfTests({ ...selfTests, oneLegBalance: e.target.value })}
-                  className="w-full bg-white border border-[#0a192f]/15 rounded-xl px-3.5 py-2.5 text-sm font-bold text-[#0a192f] outline-none focus:border-[#b89047]"
+                  className="w-full bg-white border border-[#C9DCF6] rounded-xl px-3.5 py-2.5 text-sm font-bold text-[#111827] outline-none focus:border-[#1E50A2]"
                 />
               </div>
 
-              <div className="p-4 rounded-2xl bg-[#faf9f6] border border-[#0a192f]/10 space-y-2">
-                <label className="text-xs font-bold text-[#0a192f] block">
+              <div className="p-4 rounded-2xl bg-[#faf9f6] border border-[#DCE5F2] space-y-2">
+                <label className="text-xs font-bold text-[#111827] block">
                   4. Push-ups or Wall-Sit Time
                 </label>
                 <div className="flex gap-2 mb-1">
@@ -563,8 +563,8 @@ const BiohackingQuiz = () => {
                     onClick={() => setSelfTests({ ...selfTests, strengthType: 'pushups' })}
                     className={`px-3 py-1 rounded-lg text-[10px] font-bold uppercase cursor-pointer ${
                       selfTests.strengthType === 'pushups'
-                        ? 'bg-[#0a192f] text-white'
-                        : 'bg-white border border-[#0a192f]/15 text-slate-600'
+                        ? 'bg-[#1E50A2] text-white'
+                        : 'bg-white border border-[#C9DCF6] text-slate-600'
                     }`}
                   >
                     Push-ups (reps)
@@ -574,8 +574,8 @@ const BiohackingQuiz = () => {
                     onClick={() => setSelfTests({ ...selfTests, strengthType: 'wall_sit' })}
                     className={`px-3 py-1 rounded-lg text-[10px] font-bold uppercase cursor-pointer ${
                       selfTests.strengthType === 'wall_sit'
-                        ? 'bg-[#0a192f] text-white'
-                        : 'bg-white border border-[#0a192f]/15 text-slate-600'
+                        ? 'bg-[#1E50A2] text-white'
+                        : 'bg-white border border-[#C9DCF6] text-slate-600'
                     }`}
                   >
                     Wall-Sit (sec)
@@ -588,16 +588,16 @@ const BiohackingQuiz = () => {
                   placeholder={selfTests.strengthType === 'wall_sit' ? 'Optional (seconds)' : 'Optional (rep count)'}
                   value={selfTests.strengthTest}
                   onChange={(e) => setSelfTests({ ...selfTests, strengthTest: e.target.value })}
-                  className="w-full bg-white border border-[#0a192f]/15 rounded-xl px-3.5 py-2.5 text-sm font-bold text-[#0a192f] outline-none focus:border-[#b89047]"
+                  className="w-full bg-white border border-[#C9DCF6] rounded-xl px-3.5 py-2.5 text-sm font-bold text-[#111827] outline-none focus:border-[#1E50A2]"
                 />
               </div>
             </div>
 
-            <div className="pt-4 border-t border-[#0a192f]/10 flex flex-col sm:flex-row justify-between items-center gap-3">
+            <div className="pt-4 border-t border-[#DCE5F2] flex flex-col sm:flex-row justify-between items-center gap-3">
               <button
                 type="button"
                 onClick={() => setStage('questions')}
-                className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-slate-500 hover:text-[#0a192f] cursor-pointer self-start sm:self-auto"
+                className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-slate-500 hover:text-[#111827] cursor-pointer self-start sm:self-auto"
               >
                 <ArrowLeft size={14} /> Back to Questions
               </button>
@@ -606,14 +606,14 @@ const BiohackingQuiz = () => {
                 <button
                   type="button"
                   onClick={finalizeTeaser}
-                  className="px-6 py-3.5 rounded-xl border border-[#0a192f]/20 text-[#0a192f] hover:bg-slate-50 text-xs font-bold uppercase tracking-wider cursor-pointer"
+                  className="px-6 py-3.5 rounded-xl border border-[#1E50A2]/20 text-[#111827] hover:bg-slate-50 text-xs font-bold uppercase tracking-wider cursor-pointer"
                 >
                   Skip Self-Tests & View Result
                 </button>
                 <button
                   type="button"
                   onClick={finalizeTeaser}
-                  className="inline-flex items-center justify-center gap-2 bg-[#b89047] hover:bg-[#cba463] text-[#071324] px-8 py-3.5 rounded-xl text-xs font-bold uppercase tracking-widest cursor-pointer shadow-md"
+                  className="inline-flex items-center justify-center gap-2 bg-[#b89047] hover:bg-[#cba463] text-white px-8 py-3.5 rounded-xl text-xs font-bold uppercase tracking-widest cursor-pointer shadow-md"
                 >
                   Calculate My Longevity Score <ArrowRight size={14} />
                 </button>
@@ -629,9 +629,9 @@ const BiohackingQuiz = () => {
             animate={{ opacity: 1, scale: 1 }}
             className="space-y-6"
           >
-            <div className="bg-[#071324] text-white rounded-3xl p-6 sm:p-12 border border-white/10 shadow-2xl text-center space-y-6">
+            <div className="bg-gradient-to-br from-[#0F2750] via-[#173E82] to-[#1E50A2] text-white rounded-3xl p-6 sm:p-12 border border-white/10 shadow-2xl text-center space-y-6">
               <span className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white/10 text-[#d4af37] text-[9px] font-bold uppercase tracking-widest">
-                <Sparkles size={12} /> Teaser Summary · {report.band.label}
+                <Sparkles size={12} /> Teaser Summary Â· {report.band.label}
               </span>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 max-w-2xl mx-auto items-center">
@@ -692,7 +692,7 @@ const BiohackingQuiz = () => {
                 <button
                   type="button"
                   onClick={() => setShowUnlockModal(true)}
-                  className="inline-flex items-center justify-center gap-2 bg-[#b89047] hover:bg-[#cba463] text-[#071324] px-9 py-4 rounded-xl text-xs font-black uppercase tracking-widest shadow-xl transition-all cursor-pointer"
+                  className="inline-flex items-center justify-center gap-2 bg-[#b89047] hover:bg-[#cba463] text-white px-9 py-4 rounded-xl text-xs font-black uppercase tracking-widest shadow-xl transition-all cursor-pointer"
                 >
                   <Unlock size={14} /> Unlock Your Full Report
                 </button>
@@ -708,7 +708,7 @@ const BiohackingQuiz = () => {
         {/* STEP 5 MODAL: EMAIL OR WHATSAPP GATE WITH PRIVACY CONSENT */}
         {showUnlockModal && (
           <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-xs flex items-center justify-center p-4">
-            <div className="bg-white rounded-3xl max-w-md w-full p-6 sm:p-8 shadow-2xl border border-[#0a192f]/10 space-y-5">
+            <div className="bg-white rounded-3xl max-w-md w-full p-6 sm:p-8 shadow-2xl border border-[#DCE5F2] space-y-5">
               <div className="flex items-center justify-between">
                 <span className="text-[10px] font-bold uppercase tracking-widest text-[#b89047] flex items-center gap-1.5">
                   <Lock size={12} /> Free Full Breakdown
@@ -723,7 +723,7 @@ const BiohackingQuiz = () => {
               </div>
 
               <div>
-                <h3 className="text-xl font-extrabold text-[#0a192f] font-serif">
+                <h3 className="text-xl font-extrabold text-[#111827] font-serif">
                   Unlock Your Full Longevity Report
                 </h3>
                 <p className="text-xs text-slate-500 mt-1">
@@ -743,21 +743,21 @@ const BiohackingQuiz = () => {
                   placeholder="Your Name (optional)"
                   value={leadData.name}
                   onChange={(e) => setLeadData({ ...leadData, name: e.target.value })}
-                  className="w-full bg-[#faf9f6] border border-[#0a192f]/15 rounded-xl px-4 py-3 text-xs font-bold text-[#0a192f] outline-none focus:border-[#b89047]"
+                  className="w-full bg-[#faf9f6] border border-[#C9DCF6] rounded-xl px-4 py-3 text-xs font-bold text-[#111827] outline-none focus:border-[#1E50A2]"
                 />
                 <input
                   type="email"
                   placeholder="Email Address"
                   value={leadData.email}
                   onChange={(e) => setLeadData({ ...leadData, email: e.target.value })}
-                  className="w-full bg-[#faf9f6] border border-[#0a192f]/15 rounded-xl px-4 py-3 text-xs font-bold text-[#0a192f] outline-none focus:border-[#b89047]"
+                  className="w-full bg-[#faf9f6] border border-[#C9DCF6] rounded-xl px-4 py-3 text-xs font-bold text-[#111827] outline-none focus:border-[#1E50A2]"
                 />
                 <input
                   type="tel"
                   placeholder="Or WhatsApp Number (e.g. +91 98...)"
                   value={leadData.whatsapp}
                   onChange={(e) => setLeadData({ ...leadData, whatsapp: e.target.value })}
-                  className="w-full bg-[#faf9f6] border border-[#0a192f]/15 rounded-xl px-4 py-3 text-xs font-bold text-[#0a192f] outline-none focus:border-[#b89047]"
+                  className="w-full bg-[#faf9f6] border border-[#C9DCF6] rounded-xl px-4 py-3 text-xs font-bold text-[#111827] outline-none focus:border-[#1E50A2]"
                 />
 
                 <label className="flex items-start gap-2.5 text-[11px] text-slate-600 cursor-pointer pt-1">
@@ -768,13 +768,13 @@ const BiohackingQuiz = () => {
                     className="mt-0.5 w-4 h-4 accent-[#b89047] rounded shrink-0"
                   />
                   <span>
-                    <strong className="text-[#0a192f]">Privacy Notice & Consent:</strong> I consent to Biohacker&apos;s Fuel storing my email/WhatsApp number and quiz inputs to provide my wellness report.
+                    <strong className="text-[#111827]">Privacy Notice & Consent:</strong> I consent to Biohacker&apos;s Fuel storing my email/WhatsApp number and quiz inputs to provide my wellness report.
                   </span>
                 </label>
 
                 <button
                   type="submit"
-                  className="w-full bg-[#0a192f] hover:bg-[#b89047] text-white hover:text-[#071324] py-3.5 rounded-xl text-xs font-bold uppercase tracking-widest transition-all cursor-pointer shadow-md"
+                  className="w-full bg-[#1E50A2] hover:bg-[#163C7D] text-white hover:text-white py-3.5 rounded-xl text-xs font-bold uppercase tracking-widest transition-all cursor-pointer shadow-md"
                 >
                   View Full Report
                 </button>
@@ -791,18 +791,18 @@ const BiohackingQuiz = () => {
             className="space-y-8"
           >
             {/* Top Summary Banner */}
-            <div className="bg-[#071324] text-white rounded-3xl p-6 sm:p-10 border border-white/10 shadow-xl">
+            <div className="bg-gradient-to-br from-[#0F2750] via-[#173E82] to-[#1E50A2] text-white rounded-3xl p-6 sm:p-10 border border-white/10 shadow-xl">
               <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-6">
                 <div className="space-y-2">
                   <span className="text-[10px] font-bold uppercase tracking-widest text-[#d4af37] flex items-center gap-1.5">
-                    <CheckCircle2 size={13} /> Full Longevity Report{leadData.name ? ` · ${leadData.name}` : ''}
+                    <CheckCircle2 size={13} /> Full Longevity Report{leadData.name ? ` Â· ${leadData.name}` : ''}
                   </span>
                   <h2 className="text-2xl sm:text-4xl font-extrabold font-serif uppercase">
                     Overall Score: {report.overallScore}/100{' '}
                     <span className="text-[#b89047]">({report.band.label})</span>
                   </h2>
                   <p className="text-xs sm:text-sm text-slate-300">
-                    Lifestyle age (estimate): <strong className="text-white">{report.lifestyleAge} years</strong> · Actual age: <strong className="text-white">{report.actualAge}</strong> · Compared against <span className="text-[#d4af37]">your age group guideline</span>.
+                    Lifestyle age (estimate): <strong className="text-white">{report.lifestyleAge} years</strong> Â· Actual age: <strong className="text-white">{report.actualAge}</strong> Â· Compared against <span className="text-[#d4af37]">your age group guideline</span>.
                   </p>
                 </div>
 
@@ -821,9 +821,9 @@ const BiohackingQuiz = () => {
             </div>
 
             {/* 5 Sub-Scores + Radar Chart */}
-            <div className="bg-white border border-[#0a192f]/10 rounded-3xl p-6 sm:p-10 shadow-xs grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+            <div className="bg-white border border-[#DCE5F2] rounded-3xl p-6 sm:p-10 shadow-xs grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
               <div className="lg:col-span-6 flex flex-col items-center">
-                <h3 className="text-sm font-extrabold uppercase tracking-widest text-[#0a192f] mb-4">
+                <h3 className="text-sm font-extrabold uppercase tracking-widest text-[#111827] mb-4">
                   Five Sub-Scores Breakdown
                 </h3>
                 <LongevityRadarChart subScores={report.subScores} />
@@ -833,10 +833,10 @@ const BiohackingQuiz = () => {
                 {report.subScores.map((s) => (
                   <div key={s.key} className="space-y-1.5">
                     <div className="flex justify-between items-center text-xs font-bold">
-                      <span className="text-[#0a192f]">
+                      <span className="text-[#111827]">
                         {s.label} <span className="text-[10px] text-slate-400">({s.weight})</span>
                       </span>
-                      <span className="font-mono text-[#0a192f]">{s.score}/100</span>
+                      <span className="font-mono text-[#111827]">{s.score}/100</span>
                     </div>
                     <div className="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden">
                       <div
@@ -859,16 +859,16 @@ const BiohackingQuiz = () => {
             <div className="space-y-4">
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                 {/* BMI Card */}
-                <div className="bg-white border border-[#0a192f]/10 rounded-3xl p-6 shadow-xs space-y-2">
+                <div className="bg-white border border-[#DCE5F2] rounded-3xl p-6 shadow-xs space-y-2">
                   <span className="text-[10px] font-bold uppercase tracking-widest text-slate-400">
                     Body Mass Index (BMI)
                   </span>
-                  <div className="text-3xl font-black font-mono text-[#0a192f]">
-                    {report.metrics.bmi} <span className="text-xs font-sans text-slate-500">kg/m²</span>
+                  <div className="text-3xl font-black font-mono text-[#111827]">
+                    {report.metrics.bmi} <span className="text-xs font-sans text-slate-500">kg/mÂ²</span>
                   </div>
                   <p className="text-xs text-slate-500">
-                    Body fat estimate: <strong className="text-[#0a192f]">{report.metrics.bodyFatEstimate}%</strong>
-                    {report.metrics.whr ? ` · Waist-to-hip ratio: ${report.metrics.whr}` : ''}
+                    Body fat estimate: <strong className="text-[#111827]">{report.metrics.bodyFatEstimate}%</strong>
+                    {report.metrics.whr ? ` Â· Waist-to-hip ratio: ${report.metrics.whr}` : ''}
                   </p>
                 </div>
 
@@ -882,7 +882,7 @@ const BiohackingQuiz = () => {
                       Metabolic: {report.subScores.find((s) => s.key === 'metabolic')?.score}/100
                     </span>
                   </div>
-                  <div className="text-3xl font-black font-mono text-[#0a192f]">
+                  <div className="text-3xl font-black font-mono text-[#111827]">
                     {report.metrics.whtr}
                   </div>
                   <p className="text-xs text-slate-600 font-medium">
@@ -895,11 +895,11 @@ const BiohackingQuiz = () => {
               {(report.vo2Card || report.sitToStandScore !== null) && (
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                   {report.vo2Card && (
-                    <div className="bg-white border border-[#0a192f]/10 rounded-3xl p-6 shadow-xs space-y-2">
+                    <div className="bg-white border border-[#DCE5F2] rounded-3xl p-6 shadow-xs space-y-2">
                       <span className="text-[10px] font-bold uppercase tracking-widest text-[#b89047] flex items-center gap-1.5">
-                        <HeartPulse size={13} /> Estimated VO₂max (from Resting HR)
+                        <HeartPulse size={13} /> Estimated VOâ‚‚max (from Resting HR)
                       </span>
-                      <div className="text-3xl font-black font-mono text-[#0a192f]">
+                      <div className="text-3xl font-black font-mono text-[#111827]">
                         {report.vo2Card.vo2Max}{' '}
                         <span className="text-xs font-sans text-slate-500">mL/kg/min</span>
                       </div>
@@ -910,11 +910,11 @@ const BiohackingQuiz = () => {
                   )}
 
                   {report.sitToStandScore !== null && (
-                    <div className="bg-white border border-[#0a192f]/10 rounded-3xl p-6 shadow-xs space-y-2">
+                    <div className="bg-white border border-[#DCE5F2] rounded-3xl p-6 shadow-xs space-y-2">
                       <span className="text-[10px] font-bold uppercase tracking-widest text-[#b89047] flex items-center gap-1.5">
                         <Activity size={13} /> Sit-to-Stand Mobility Score
                       </span>
-                      <div className="text-3xl font-black font-mono text-[#0a192f]">
+                      <div className="text-3xl font-black font-mono text-[#111827]">
                         {report.sitToStandScore}{' '}
                         <span className="text-sm font-sans text-slate-400">/ 10</span>
                       </div>
@@ -928,21 +928,21 @@ const BiohackingQuiz = () => {
             </div>
 
             {/* Three Simple Habit Tips Per Weak Area */}
-            <div className="bg-white border border-[#0a192f]/10 rounded-3xl p-6 sm:p-8 shadow-xs space-y-5">
+            <div className="bg-white border border-[#DCE5F2] rounded-3xl p-6 sm:p-8 shadow-xs space-y-5">
               <div>
                 <span className="text-[10px] font-bold uppercase tracking-widest text-[#b89047]">
                   Practical Next Habits
                 </span>
-                <h3 className="text-xl sm:text-2xl font-extrabold text-[#0a192f] font-serif uppercase">
+                <h3 className="text-xl sm:text-2xl font-extrabold text-[#111827] font-serif uppercase">
                   Simple Daily Focus Areas
                 </h3>
               </div>
 
               <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
                 {(weakAreas.length > 0 ? weakAreas : [report.weakest]).map((area) => (
-                  <div key={area.key} className="p-5 rounded-2xl bg-[#faf9f6] border border-[#0a192f]/10 space-y-3">
+                  <div key={area.key} className="p-5 rounded-2xl bg-[#faf9f6] border border-[#DCE5F2] space-y-3">
                     <div className="flex justify-between items-center">
-                      <span className="text-xs font-extrabold uppercase tracking-wider text-[#0a192f]">
+                      <span className="text-xs font-extrabold uppercase tracking-wider text-[#111827]">
                         {area.label}
                       </span>
                       <span className="text-[10px] font-mono font-bold text-[#b89047]">
@@ -962,14 +962,14 @@ const BiohackingQuiz = () => {
               </div>
             </div>
 
-            {/* Section 7: "Areas to explore" — Capped at 2 Soft Product Suggestions */}
+            {/* Section 7: "Areas to explore" â€” Capped at 2 Soft Product Suggestions */}
             {suggestedProducts.length > 0 && (
-              <div className="bg-white border border-[#0a192f]/10 rounded-3xl p-6 sm:p-8 shadow-xs space-y-5">
+              <div className="bg-white border border-[#DCE5F2] rounded-3xl p-6 sm:p-8 shadow-xs space-y-5">
                 <div>
                   <span className="text-[10px] font-bold uppercase tracking-widest text-[#b89047]">
-                    Areas to Explore · Guidance
+                    Areas to Explore Â· Guidance
                   </span>
-                  <h3 className="text-xl sm:text-2xl font-extrabold text-[#0a192f] font-serif uppercase">
+                  <h3 className="text-xl sm:text-2xl font-extrabold text-[#111827] font-serif uppercase">
                     Complementary Biohacker&apos;s Fuel Options
                   </h3>
                   <p className="text-xs text-slate-500 mt-1">
@@ -990,15 +990,15 @@ const BiohackingQuiz = () => {
                     return (
                       <div
                         key={idx}
-                        className="p-5 rounded-2xl bg-[#faf9f6] border border-[#0a192f]/10 flex flex-col justify-between gap-4"
+                        className="p-5 rounded-2xl bg-[#faf9f6] border border-[#DCE5F2] flex flex-col justify-between gap-4"
                       >
                         <div className="flex gap-4 items-start">
                           {imgUrl ? (
-                            <div className="w-20 h-20 rounded-xl bg-white border border-[#0a192f]/10 p-2 shrink-0 flex items-center justify-center">
+                            <div className="w-20 h-20 rounded-xl bg-white border border-[#DCE5F2] p-2 shrink-0 flex items-center justify-center">
                               <img src={imgUrl} alt={item.name} className="max-h-full max-w-full object-contain" />
                             </div>
                           ) : (
-                            <div className="w-16 h-16 rounded-xl bg-[#0a192f] text-[#b89047] shrink-0 flex items-center justify-center">
+                            <div className="w-16 h-16 rounded-xl bg-[#1E50A2] text-[#b89047] shrink-0 flex items-center justify-center">
                               <Sun size={22} />
                             </div>
                           )}
@@ -1006,19 +1006,19 @@ const BiohackingQuiz = () => {
                             <span className="text-[9px] font-bold uppercase tracking-widest text-[#b89047]">
                               For {item.area}
                             </span>
-                            <h4 className="text-sm font-extrabold text-[#0a192f] leading-snug">
+                            <h4 className="text-sm font-extrabold text-[#111827] leading-snug">
                               {prod ? prod.name : item.name}
                             </h4>
                             <p className="text-xs text-slate-600">{item.safeFraming}</p>
                             {pricing && (
                               <div className="flex items-baseline gap-2 pt-1">
-                                <span className="text-xs font-extrabold text-[#0a192f]">
-                                  ₹{pricing.sellingPrice.toLocaleString('en-IN')}
+                                <span className="text-xs font-extrabold text-[#111827]">
+                                  â‚¹{pricing.sellingPrice.toLocaleString('en-IN')}
                                 </span>
                                 {pricing.hasDiscount && (
                                   <>
                                     <span className="text-[10px] text-slate-400 line-through">
-                                      ₹{pricing.mrp.toLocaleString('en-IN')}
+                                      â‚¹{pricing.mrp.toLocaleString('en-IN')}
                                     </span>
                                     <span className="text-[9px] font-bold text-[#b89047]">
                                       {pricing.discountPercent}% OFF
@@ -1035,13 +1035,13 @@ const BiohackingQuiz = () => {
                             <button
                               type="button"
                               onClick={() => addToCart(prod, 1)}
-                              className="flex-1 bg-[#0a192f] hover:bg-[#b89047] text-white hover:text-[#071324] py-2.5 rounded-xl text-[10px] font-bold uppercase tracking-wider flex items-center justify-center gap-1.5 cursor-pointer transition-colors"
+                              className="flex-1 bg-[#1E50A2] hover:bg-[#163C7D] text-white hover:text-white py-2.5 rounded-xl text-[10px] font-bold uppercase tracking-wider flex items-center justify-center gap-1.5 cursor-pointer transition-colors"
                             >
                               <ShoppingBag size={12} /> Add to Cart
                             </button>
                             <Link
                               to={`/product/${prod.slug}`}
-                              className="px-4 py-2.5 rounded-xl border border-[#0a192f]/15 text-[10px] font-bold uppercase tracking-wider text-[#0a192f] hover:border-[#b89047] no-underline flex items-center"
+                              className="px-4 py-2.5 rounded-xl border border-[#C9DCF6] text-[10px] font-bold uppercase tracking-wider text-[#111827] hover:border-[#b89047] no-underline flex items-center"
                             >
                               Details
                             </Link>
@@ -1049,7 +1049,7 @@ const BiohackingQuiz = () => {
                         ) : (
                           <Link
                             to="/science"
-                            className="inline-flex items-center justify-center gap-1.5 py-2.5 rounded-xl border border-[#0a192f]/15 text-[10px] font-bold uppercase tracking-wider text-[#0a192f] hover:border-[#b89047] no-underline"
+                            className="inline-flex items-center justify-center gap-1.5 py-2.5 rounded-xl border border-[#C9DCF6] text-[10px] font-bold uppercase tracking-wider text-[#111827] hover:border-[#b89047] no-underline"
                           >
                             <FlaskConical size={12} /> View Ingredient Science
                           </Link>
@@ -1062,13 +1062,13 @@ const BiohackingQuiz = () => {
             )}
 
             {/* Step 6: Optional Lab Report Tier */}
-            <div className="bg-white border border-[#0a192f]/10 rounded-3xl p-6 sm:p-8 shadow-xs space-y-5">
+            <div className="bg-white border border-[#DCE5F2] rounded-3xl p-6 sm:p-8 shadow-xs space-y-5">
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                 <div>
                   <span className="text-[10px] font-bold uppercase tracking-widest text-[#b89047] flex items-center gap-1.5">
                     <ClipboardList size={12} /> Optional Deeper View
                   </span>
-                  <h3 className="text-lg sm:text-xl font-extrabold text-[#0a192f] font-serif uppercase">
+                  <h3 className="text-lg sm:text-xl font-extrabold text-[#111827] font-serif uppercase">
                     Add Your Latest Lab Report
                   </h3>
                   <p className="text-xs text-slate-500">
@@ -1078,7 +1078,7 @@ const BiohackingQuiz = () => {
                 <button
                   type="button"
                   onClick={() => setShowLabTier(!showLabTier)}
-                  className="px-5 py-2.5 rounded-xl bg-[#0a192f] text-white text-xs font-bold uppercase tracking-wider cursor-pointer self-start sm:self-auto"
+                  className="px-5 py-2.5 rounded-xl bg-[#1E50A2] text-white text-xs font-bold uppercase tracking-wider cursor-pointer self-start sm:self-auto"
                 >
                   {showLabTier ? 'Hide Lab Inputs' : 'Enter Lab Values'}
                 </button>
@@ -1093,8 +1093,8 @@ const BiohackingQuiz = () => {
                     const inRange = hasVal ? marker.check(num) : null;
 
                     return (
-                      <div key={marker.id} className="p-4 rounded-2xl bg-[#faf9f6] border border-[#0a192f]/10 space-y-2">
-                        <label className="text-xs font-bold text-[#0a192f] block">
+                      <div key={marker.id} className="p-4 rounded-2xl bg-[#faf9f6] border border-[#DCE5F2] space-y-2">
+                        <label className="text-xs font-bold text-[#111827] block">
                           {marker.label} <span className="text-slate-400">({marker.unit})</span>
                         </label>
                         <input
@@ -1103,10 +1103,10 @@ const BiohackingQuiz = () => {
                           placeholder={marker.placeholder}
                           value={raw}
                           onChange={(e) => setLabInputs({ ...labInputs, [marker.id]: e.target.value })}
-                          className="w-full bg-white border border-[#0a192f]/15 rounded-xl px-3 py-2 text-xs font-bold text-[#0a192f] outline-none focus:border-[#b89047]"
+                          className="w-full bg-white border border-[#C9DCF6] rounded-xl px-3 py-2 text-xs font-bold text-[#111827] outline-none focus:border-[#1E50A2]"
                         />
                         <div className="text-[10px] text-slate-500">
-                          Reference: <strong className="text-[#0a192f]">{marker.rangeLabel}</strong>
+                          Reference: <strong className="text-[#111827]">{marker.rangeLabel}</strong>
                         </div>
                         {hasVal && (
                           <div
@@ -1116,7 +1116,7 @@ const BiohackingQuiz = () => {
                                 : 'bg-amber-50 text-amber-800 border-amber-200'
                             }`}
                           >
-                            {inRange ? 'Within range' : 'Outside range — discuss with your doctor'}
+                            {inRange ? 'Within range' : 'Outside range â€” discuss with your doctor'}
                           </div>
                         )}
                       </div>
@@ -1132,7 +1132,7 @@ const BiohackingQuiz = () => {
               <button
                 type="button"
                 onClick={resetQuiz}
-                className="text-xs font-bold uppercase tracking-widest text-[#0a192f] hover:text-[#b89047] border-b border-[#0a192f]/20 pb-1 cursor-pointer"
+                className="text-xs font-bold uppercase tracking-widest text-[#111827] hover:text-[#b89047] border-b border-[#1E50A2]/20 pb-1 cursor-pointer"
               >
                 Retake Longevity Score Quiz
               </button>
