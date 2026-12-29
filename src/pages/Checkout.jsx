@@ -41,6 +41,7 @@ const Checkout = () => {
   const [paymentTotal, setPaymentTotal] = useState(0);
   const [invoiceUrl, setInvoiceUrl] = useState("");
   const [invoiceEmailSent, setInvoiceEmailSent] = useState(false);
+  const [toastMsg, setToastMsg] = useState("");
 
   // Payment State
   const [paymentMethod, setPaymentMethod] = useState("ONLINE");
@@ -63,6 +64,12 @@ const Checkout = () => {
       navigate("/login?redirect=/checkout");
     }
   }, [navigate]);
+
+  useEffect(() => {
+    if (!toastMsg) return;
+    const t = setTimeout(() => setToastMsg(""), 5000);
+    return () => clearTimeout(t);
+  }, [toastMsg]);
 
   useEffect(() => {
     if (cart.length === 0 && !isSuccess) {
@@ -123,6 +130,7 @@ const Checkout = () => {
               console.error("Cancel payment cleanup error:", cancelErr);
             }
             setError(message);
+            setToastMsg(message);
           };
 
           const options = {
@@ -160,14 +168,17 @@ const Checkout = () => {
                   clearCart();
                   localStorage.removeItem("doctor_referral");
                 } else {
-                  setError(
+                  const errMsg =
                     verifyData.message ||
-                      "Payment verification failed. Please contact support."
-                  );
+                    "Payment verification failed. Please contact support.";
+                  setError(errMsg);
+                  setToastMsg(errMsg);
                 }
               } catch (verifyErr) {
                 console.error("Payment verify error:", verifyErr);
-                setError("Unable to verify payment. Please contact support.");
+                const errMsg = "Unable to verify payment. Please contact support.";
+                setError(errMsg);
+                setToastMsg(errMsg);
               }
             },
             modal: {
@@ -419,6 +430,27 @@ const Checkout = () => {
 
   return (
     <div className="min-h-screen bg-[#FAF9F6] pt-12 pb-20 text-[#111827]">
+      {toastMsg && (
+        <div
+          role="alert"
+          className="fixed top-24 left-1/2 -translate-x-1/2 z-50 w-[92%] max-w-md bg-white border border-rose-200 shadow-xl shadow-rose-900/10 rounded-2xl px-4 py-3.5 flex items-center justify-between gap-3"
+        >
+          <div className="flex items-center gap-2.5 min-w-0">
+            <span className="w-2 h-2 rounded-full bg-rose-500 shrink-0" />
+            <p className="text-xs font-semibold text-rose-700 leading-snug">
+              {toastMsg}
+            </p>
+          </div>
+          <button
+            type="button"
+            onClick={() => setToastMsg("")}
+            aria-label="Dismiss notification"
+            className="text-rose-400 hover:text-rose-700 text-sm font-bold px-1.5 cursor-pointer shrink-0"
+          >
+            ✕
+          </button>
+        </div>
+      )}
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col md:flex-row justify-between items-start md:items-end mb-10 gap-6 pb-8 border-b border-[#E5E1D8]">
           <div className="space-y-1.5">
@@ -794,6 +826,20 @@ const Checkout = () => {
                   </span>
                 </label>
               </div>
+
+              {error && (
+                <div className="mb-4 p-3.5 bg-rose-50 text-rose-700 border border-rose-200 rounded-xl text-xs font-semibold flex items-start justify-between gap-2">
+                  <span>{error}</span>
+                  <button
+                    type="button"
+                    onClick={() => setError("")}
+                    aria-label="Dismiss error"
+                    className="text-rose-400 hover:text-rose-700 font-bold cursor-pointer shrink-0"
+                  >
+                    ✕
+                  </button>
+                </div>
+              )}
 
                 <button
                   type="submit"
