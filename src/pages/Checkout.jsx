@@ -106,6 +106,25 @@ const Checkout = () => {
 
       if (data.status === "success") {
         if (paymentMethod === "ONLINE") {
+          let paymentHandled = false;
+          const cleanupCancelledOnlineOrder = async (message) => {
+            if (paymentHandled) return;
+            paymentHandled = true;
+            try {
+              await fetch(API_BASE_URL + "api/cancel_payment.php", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({
+                  order_id: data.order_id,
+                  razorpay_order_id: data.razorpay_order_id,
+                }),
+              });
+            } catch (cancelErr) {
+              console.error("Cancel payment cleanup error:", cancelErr);
+            }
+            setError(message);
+          };
+
           const options = {
             key: data.razorpay_key_id || "rzp_live_UF9CeraPZxdAim",
             amount: finalTotal * 100,
@@ -114,6 +133,7 @@ const Checkout = () => {
             description: "Precision Longevity Checkout",
             order_id: data.razorpay_order_id,
             handler: async function (response) {
+              paymentHandled = true;
               console.log("Payment ID:", response.razorpay_payment_id);
               try {
                 const verifyRes = await fetch(
@@ -134,18 +154,28 @@ const Checkout = () => {
                 if (verifyData.status === "success") {
                   setInvoiceUrl(verifyData.invoice_url || data.invoice_url || "");
                   setInvoiceEmailSent(Boolean(verifyData.invoice_email_sent));
+                  setPlacedOrderId(data.order_id);
+                  setIsSuccess(true);
+                  setPaymentTotal(finalTotal);
+                  clearCart();
+                  localStorage.removeItem("doctor_referral");
                 } else {
-                  setInvoiceUrl(data.invoice_url || "");
+                  setError(
+                    verifyData.message ||
+                      "Payment verification failed. Please contact support."
+                  );
                 }
               } catch (verifyErr) {
                 console.error("Payment verify error:", verifyErr);
-                setInvoiceUrl(data.invoice_url || "");
+                setError("Unable to verify payment. Please contact support.");
               }
-              setPlacedOrderId(data.order_id);
-              setIsSuccess(true);
-              setPaymentTotal(finalTotal);
-              clearCart();
-              localStorage.removeItem("doctor_referral");
+            },
+            modal: {
+              ondismiss: function () {
+                cleanupCancelledOnlineOrder(
+                  "Payment was cancelled. No order was placed."
+                );
+              },
             },
             prefill: {
               name: formData.firstName + " " + formData.lastName,
@@ -174,8 +204,13 @@ const Checkout = () => {
           };
 
           const rzp = new window.Razorpay(options);
-          rzp.on("payment.failed", function () {
-            setError("Payment failed or cancelled. Please try again.");
+          rzp.on("payment.failed", function (failRes) {
+            const desc = failRes?.error?.description;
+            cleanupCancelledOnlineOrder(
+              desc
+                ? `Payment failed: ${desc}. No order was placed.`
+                : "Payment failed or cancelled. Please try again."
+            );
           });
           rzp.open();
         } else {
