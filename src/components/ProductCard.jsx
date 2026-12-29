@@ -48,6 +48,8 @@ const ProductCard = ({ product }) => {
         <img
           src={imageUrl}
           alt={product.name}
+          loading="lazy"
+          decoding="async"
           onError={(e) => {
             e.target.src =
               'https://images.unsplash.com/photo-1593095948071-474c5cc2989d?auto=format&fit=crop&q=80&w=600';

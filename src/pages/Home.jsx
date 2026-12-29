@@ -272,6 +272,8 @@ const Home = () => {
                       <img
                         src={imageUrl}
                         alt={product.name}
+                        loading="lazy"
+                        decoding="async"
                         onError={(e) => {
                           e.target.src =
                             'https://images.unsplash.com/photo-1593095948071-474c5cc2989d?auto=format&fit=crop&q=80&w=600';
@@ -502,6 +504,8 @@ const Home = () => {
                   <img
                     src={doc.img}
                     alt={doc.name}
+                    loading="lazy"
+                    decoding="async"
                     className={`w-full h-full object-cover ${
                       doc.imgPosition || 'object-top'
                     } group-hover:scale-105 transition-transform duration-700`}
@@ -755,6 +759,8 @@ const Home = () => {
             >
               <img
                 src={`${img}?auto=format&fit=crop&q=80&w=500`}
+                loading="lazy"
+                decoding="async"
                 className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
                 alt="Biohacker's Fuel Community"
               />
