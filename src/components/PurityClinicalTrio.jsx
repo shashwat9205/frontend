@@ -10,7 +10,7 @@ import {
   FlaskConical,
   ArrowRight,
 } from 'lucide-react';
-import bottleTrioWhite from '../assets/generated/bottle-trio-white.jpg';
+import bottlesLineupImg from '../assets/generated/bottles-lineup-dark.jpg';
 
 const LEFT_PILLS = [
   {
@@ -74,7 +74,7 @@ const PurityClinicalTrio = () => {
         {/* Center Bottle Trio Flanked by 6 Floating Feature Pills */}
         <div className="relative grid grid-cols-1 lg:grid-cols-12 items-center gap-6 lg:gap-4 py-2 sm:py-4">
           {/* Left Floating Pills (Desktop) */}
-          <div className="hidden lg:flex lg:col-span-3 flex-col items-end gap-10 z-10">
+          <div className="hidden lg:flex lg:col-span-3 flex-col items-end gap-7 z-10">
             {LEFT_PILLS.map((pill, i) => (
               <motion.div
                 key={pill.label}
@@ -95,7 +95,7 @@ const PurityClinicalTrio = () => {
             ))}
           </div>
 
-          {/* Center Product Trio Image */}
+          {/* Center Product Lineup Showcase */}
           <motion.div
             initial={{ opacity: 0, scale: 0.96 }}
             whileInView={{ opacity: 1, scale: 1 }}
@@ -103,15 +103,19 @@ const PurityClinicalTrio = () => {
             transition={{ duration: 0.7 }}
             className="lg:col-span-6 flex items-center justify-center"
           >
-            <img
-              src={bottleTrioWhite}
-              alt="Biohacker's Fuel Cobalt Glass Supplement Trio"
-              className="w-full max-w-[560px] h-auto object-contain select-none"
-            />
+            <div className="w-full max-w-[600px] rounded-[2rem] overflow-hidden bg-[#081426] border border-[#DCE5F2] shadow-[0_24px_60px_-15px_rgba(14,37,77,0.22)] group">
+              <img
+                src={bottlesLineupImg}
+                alt="Biohacker's Fuel Six-Formula Lineup"
+                loading="lazy"
+                decoding="async"
+                className="w-full h-auto block object-cover group-hover:scale-[1.02] transition-transform duration-700 ease-out select-none"
+              />
+            </div>
           </motion.div>
 
           {/* Right Floating Pills (Desktop) */}
-          <div className="hidden lg:flex lg:col-span-3 flex-col items-start gap-10 z-10">
+          <div className="hidden lg:flex lg:col-span-3 flex-col items-start gap-7 z-10">
             {RIGHT_PILLS.map((pill, i) => (
               <motion.div
                 key={pill.label}

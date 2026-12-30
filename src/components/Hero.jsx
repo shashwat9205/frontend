@@ -311,11 +311,12 @@ const Hero = () => {
 
       {/* CLINICAL STANDARDS TRUST STRIP + PATHWAYS (Highseller inspired) */}
       <section className="bg-white border-b border-[#E5E1D8]">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 border-b border-[#EFECE5] flex flex-wrap items-center justify-center sm:justify-between gap-4 text-[11px] font-semibold text-[#4B5563]">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 border-b border-[#EFECE5] flex flex-col sm:flex-row flex-wrap items-center justify-center gap-3 sm:gap-8 text-[11px] font-semibold text-[#4B5563] text-center">
           <span className="uppercase tracking-[0.2em] text-[#94A3B8] text-[9.5px]">
             Clinical Standards
           </span>
-          <div className="flex flex-wrap items-center justify-center gap-6 sm:gap-10">
+          <span className="hidden sm:inline-block w-[1px] h-3.5 bg-[#E5E1D8]" />
+          <div className="flex flex-wrap items-center justify-center gap-5 sm:gap-8">
             <span className="inline-flex items-center gap-1.5 text-[#111827]">
               <span className="w-1.5 h-1.5 rounded-full bg-[#1E50A2]" /> Third-Party HPLC Tested
             </span>

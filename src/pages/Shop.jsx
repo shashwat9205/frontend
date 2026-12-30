@@ -2,10 +2,8 @@ import { API_BASE_URL } from '../config';
 import { useState, useEffect } from 'react';
 import { useLocation } from 'react-router-dom';
 import ProductList from '../components/ProductList';
-import PriceFilter from '../components/PriceFilter';
 
 const Shop = () => {
-  const [priceRange, setPriceRange] = useState([0, 15000]);
   const location = useLocation();
   const queryParams = new URLSearchParams(location.search);
   const urlCategory = queryParams.get('category');
@@ -41,26 +39,16 @@ const Shop = () => {
       {/* Airy Header Section */}
       <section className="pt-12 pb-8 md:pt-16 md:pb-10">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-8">
-            <div className="max-w-xl space-y-2.5">
-              <span className="inline-block text-[10px] font-bold uppercase tracking-[0.25em] text-[#1E50A2]">
-                {selectedCategory !== 'all' ? selectedCategory : 'Clinical Protocols'}
-              </span>
-              <h1 className="text-3xl md:text-5xl font-semibold tracking-tight text-[#111827] leading-tight">
-                Shop Collection
-              </h1>
-              <p className="text-[#525E70] text-sm sm:text-base leading-relaxed">
-                Targeted liposomal and chelated formulations engineered for cellular longevity and daily vitality.
-              </p>
-            </div>
-
-            <div className="w-full md:w-80 shrink-0">
-              <PriceFilter
-                min={0}
-                max={15000}
-                onPriceChange={(newRange) => setPriceRange(newRange)}
-              />
-            </div>
+          <div className="max-w-2xl space-y-2.5">
+            <span className="inline-block text-[10px] font-bold uppercase tracking-[0.25em] text-[#1E50A2]">
+              {selectedCategory !== 'all' ? selectedCategory : 'Clinical Protocols'}
+            </span>
+            <h1 className="text-3xl md:text-5xl font-semibold tracking-tight text-[#111827] leading-tight">
+              Shop Collection
+            </h1>
+            <p className="text-[#525E70] text-sm sm:text-base leading-relaxed">
+              Targeted liposomal and chelated formulations engineered for cellular longevity and daily vitality.
+            </p>
           </div>
         </div>
       </section>
@@ -103,7 +91,6 @@ const Shop = () => {
           <ProductList
             category={selectedCategory}
             search={searchQuery}
-            priceRange={priceRange}
           />
         </div>
       </section>
