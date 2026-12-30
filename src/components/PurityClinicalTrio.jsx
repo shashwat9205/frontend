@@ -10,7 +10,7 @@ import {
   FlaskConical,
   ArrowRight,
 } from 'lucide-react';
-import bottlesLineupImg from '../assets/generated/bottles-lineup-dark.jpg';
+import bottlesLineupWhite from '../assets/generated/bottles-lineup-white.jpg';
 
 const LEFT_PILLS = [
   {
@@ -95,7 +95,7 @@ const PurityClinicalTrio = () => {
             ))}
           </div>
 
-          {/* Center Product Lineup Showcase */}
+          {/* Center Product Lineup Showcase (Seamless Pure White) */}
           <motion.div
             initial={{ opacity: 0, scale: 0.96 }}
             whileInView={{ opacity: 1, scale: 1 }}
@@ -103,15 +103,13 @@ const PurityClinicalTrio = () => {
             transition={{ duration: 0.7 }}
             className="lg:col-span-6 flex items-center justify-center"
           >
-            <div className="w-full max-w-[600px] rounded-[2rem] overflow-hidden bg-[#081426] border border-[#DCE5F2] shadow-[0_24px_60px_-15px_rgba(14,37,77,0.22)] group">
-              <img
-                src={bottlesLineupImg}
-                alt="Biohacker's Fuel Six-Formula Lineup"
-                loading="lazy"
-                decoding="async"
-                className="w-full h-auto block object-cover group-hover:scale-[1.02] transition-transform duration-700 ease-out select-none"
-              />
-            </div>
+            <img
+              src={bottlesLineupWhite}
+              alt="Biohacker's Fuel Six-Formula Lineup"
+              loading="lazy"
+              decoding="async"
+              className="w-full max-w-[600px] h-auto object-contain select-none"
+            />
           </motion.div>
 
           {/* Right Floating Pills (Desktop) */}
